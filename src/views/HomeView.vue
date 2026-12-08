@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { computed, useTemplateRef, markRaw, ref, watch } from 'vue'
+import { computed, markRaw, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import AppHeader from '@/components/layout/AppHeader.vue'
-import AppFooter from '@/components/layout/AppFooter.vue'
 
 import SlideStage from '@/components/layout/SlideStage.vue'
 import SlideHero from '@/components/slides/SlideHero.vue'
@@ -12,7 +10,6 @@ import SlideProjects from '@/components/slides/SlideProjects.vue'
 import SlideExperience from '@/components/slides/SlideExperience.vue'
 import SlideContact from '@/components/slides/SlideContact.vue'
 import { useSlideNavigation } from '@/composables/useSlideNavigation'
-import { useEntryTimeline } from '@/composables/useEntryTimeline'
 import { provideNavigation } from '@/composables/useNavigation'
 
 type SectionId = 'hero' | 'about' | 'skills' | 'projects' | 'experience' | 'contact'
@@ -37,22 +34,9 @@ const slideComponents = [
   { id: 'contact' as SectionId, component: markRaw(SlideContact) },
 ]
 
-const headerRef = useTemplateRef<InstanceType<typeof AppHeader>>('headerRef')
-const footerRef = useTemplateRef<InstanceType<typeof AppFooter>>('footerRef')
-
-const headerEl = computed<HTMLElement | null>(() => headerRef.value?.root ?? null)
-const headerItemsEl = computed<HTMLElement | null>(() => headerRef.value?.items ?? null)
-const footerEl = computed<HTMLElement | null>(() => footerRef.value?.root ?? null)
-
-const { enabled: navEnabled } = useEntryTimeline({
-  header: headerEl,
-  headerItems: headerItemsEl,
-  footer: footerEl,
-})
-
 const nav = useSlideNavigation({
   count: sections.length,
-  enabled: navEnabled,
+  enabled: ref(true),
   transitionDuration: 1.0,
   wheelSensitivity: 0.004,
   touchThreshold: 50,
@@ -90,7 +74,7 @@ const skipTarget = computed(() => sections[1]?.id ?? 'about')
 </script>
 
 <template>
-  <div class="flex h-full flex-col">
+  <div class="relative flex-1">
     <a
       :href="`#${skipTarget}`"
       class="focus:bg-ctp-mantle focus:text-ctp-text sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:px-3 focus:py-2 focus:text-sm"
@@ -99,13 +83,7 @@ const skipTarget = computed(() => sections[1]?.id ?? 'about')
       {{ t('nav.skipToContent') }}
     </a>
 
-    <AppHeader
-      ref="headerRef"
-      :active="activeId"
-      @jump="jumpById"
-    />
-
-    <main class="relative flex-1 overflow-hidden">
+    <main class="relative overflow-hidden">
       <SlideStage
         :components="slideComponents"
         :index="activeIndex"
@@ -117,10 +95,5 @@ const skipTarget = computed(() => sections[1]?.id ?? 'about')
         :on-stage-ref="onStageRef"
       />
     </main>
-
-    <AppFooter
-      ref="footerRef"
-      :progress="nav.progress.value"
-    />
   </div>
 </template>

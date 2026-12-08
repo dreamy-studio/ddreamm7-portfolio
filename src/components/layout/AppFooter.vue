@@ -28,7 +28,7 @@ defineExpose({ root })
 
       <div class="bg-ctp-surface0/40 relative h-0.75 flex-1 overflow-hidden rounded-full">
         <div
-          class="from-accent to-accent-strong absolute inset-y-0 left-0 bg-linear-to-r transition-[width] duration-1000 ease-in-out"
+          class="from-accent to-accent-strong absolute inset-y-0 left-0 bg-linear-to-r transition-[width] duration-150 ease-out"
           :style="{ width: `${progress * 100}%` }"
         />
       </div>

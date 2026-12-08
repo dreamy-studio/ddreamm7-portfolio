@@ -6,7 +6,9 @@ import AccentPicker from '@/components/ui/AccentPicker.vue'
 import type { NavSection } from '@/types'
 import { useTemplateRef } from 'vue'
 
-const props = defineProps<{ active: string }>()
+const props = withDefaults(defineProps<{ active?: string }>(), {
+  active: 'hero',
+})
 const emit = defineEmits<{ jump: [id: string] }>()
 
 const { t } = useI18n()
@@ -23,12 +25,10 @@ function go(id: string) {
   emit('jump', id)
 }
 
-void props
-
 const root = useTemplateRef<HTMLElement>('root')
-const items = useTemplateRef<HTMLElement>('items')
+const controls = useTemplateRef<HTMLElement>('controls')
 
-defineExpose({ root, items })
+defineExpose({ root, controls })
 </script>
 
 <template>
@@ -86,7 +86,7 @@ defineExpose({ root, items })
     </nav>
 
     <div
-      ref="items"
+      ref="controls"
       class="flex items-center gap-2"
     >
       <div data-entry-item>
