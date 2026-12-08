@@ -2,7 +2,6 @@
 import { onMounted } from 'vue'
 import { inject } from '@vercel/analytics'
 import { injectSpeedInsights } from '@vercel/speed-insights'
-import HomeView from '@/views/HomeView.vue'
 import CustomCursor from '@/components/ui/CustomCursor.vue'
 
 onMounted(() => {
@@ -12,6 +11,6 @@ onMounted(() => {
 </script>
 
 <template>
-  <HomeView />
+  <RouterView />
   <CustomCursor />
 </template>
