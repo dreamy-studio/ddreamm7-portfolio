@@ -520,3 +520,76 @@ git revert <sha1>..<shaN>   # whole plan, back to the pre-refresh state
 ## Out of scope
 
 Automatic dependency updates (Renovate/Dependabot) — there is no CI yet; that is plan 02's job to create and this plan's non-goal to assume. TypeScript 7 project references, `tsgo` as a separate binary, `oxlint`, file-based routing from Vue Router 5, and any source refactor are all explicitly out (spec, Non-goals).
+
+---
+
+## Follow-ups (review, 2026-12-08)
+
+Reviewed against the repo, not against the report. Tasks 1–3, 5, 6 and 7 landed; the gate is green on
+this branch. Three things remain, and one of them blocks plan 01.
+
+**Task 4 did not apply.** On `main`, `vue-router` was not a dependency, so there was nothing to bump;
+the version arrived instead through plan 01's Task 1 (`a12220c`) at `^5.6.1`, and it type-checks.
+Recorded here so nobody goes looking for a missing commit.
+
+### F1: Fix the feature branch's lint error (blocking)
+
+`feat/native-scroll-nav` passes `pnpm build` but fails `pnpm lint:check`:
+
+```
+src/components/layout/AppLayout.vue
+  40:6  error  Must use `.value` to read or write the value wrapped by `useTemplateRef()`  vue/no-ref-as-operand
+```
+
+Line 40 is `void mainEl`, a placeholder that exists only to keep `noUnusedLocals` quiet. Two valid
+fixes — pick one:
+
+- **Minimal:** `void mainEl.value` — keeps the placeholder honest until plan 01 Task 9 implements it.
+- **Preferred:** delete the placeholder and implement the behaviour it stands for — after a route
+  change, move focus to `#main` (plan 01 Task 9 requires this anyway, and plan 02 asserts it):
+
+```ts
+watch(
+  () => route.fullPath,
+  () => {
+    void nextTick(() => mainEl.value?.focus())
+  },
+  { flush: 'post' },
+)
+```
+
+Then drop `void mainEl` entirely. Either way the gate is `pnpm lint:check && pnpm build` on
+`feat/native-scroll-nav`.
+
+- [ ] Gate green on `feat/native-scroll-nav`
+
+### F2: Ignore build output
+
+`.gitignore` is still the Next.js template: it ignores `/build`, not `/dist`, so every build leaves
+~20 untracked files and `git status` stops being readable.
+
+```bash
+printf '\n# vite build output\n/dist\n' >> .gitignore
+git add .gitignore && git commit -m "chore(repo): ignore vite build output"
+```
+
+- [ ] `/dist` ignored, `git status` clean after a build
+
+### F3: Land the refresh on `main`
+
+Six commits sit on `chore/dependency-refresh`; `main` is still at `8e4a45f`. This is a fast-forward,
+so no merge commit and no conflict:
+
+```bash
+git switch main
+git merge --ff-only chore/dependency-refresh
+git switch feat/native-scroll-nav && git rebase main     # already based on it, but proves it
+```
+
+- [ ] `main` contains the refresh; `feat/native-scroll-nav` still builds on it
+
+### Then
+
+Resume plan **01** at Task 4. Tasks 1–3 are on the branch, and Task 3 is the one a green build cannot
+vouch for: in `pnpm dev`, confirm scrolling is native (no wheel hijack), snap is desktop-only, the
+deck reveals fire, and the About section offers a way forward.

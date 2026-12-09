@@ -30,8 +30,8 @@ Rules:
 
 | # | Plan | Spec | Status | Depends on | Size |
 |---|---|---|---|---|---|
-| 00 | [Dependency refresh](plans/00-dependency-refresh.md) | [spec](specs/dependency-refresh.md) | `done` — all 7 tasks landed on `chore/dependency-refresh` | — | 8 tasks |
-| 01 | [Native scroll nav & routing](plans/01-native-scroll-nav-and-routing.md) | [spec](specs/native-scroll-nav-and-routing.md) | `paused` (mid-Task-3, work parked on `feat/native-scroll-nav`; rebases onto the refreshed `main` — TS pinned to 6.0.x, see plan 00 Task 5) | 00 | 10 tasks |
+| 00 | [Dependency refresh](plans/00-dependency-refresh.md) | [spec](specs/dependency-refresh.md) | `done`, 3 follow-ups open — **not yet merged to `main`** (see Follow-ups) | — | 9 tasks |
+| 01 | [Native scroll nav & routing](plans/01-native-scroll-nav-and-routing.md) | [spec](specs/native-scroll-nav-and-routing.md) | `paused` mid-Task-3 on `feat/native-scroll-nav`; blocked on fixup F1 (`AppLayout.vue:40` lint error) | 00 | 10 tasks |
 | 02 | [Quality gates (Playwright)](plans/02-quality-gates-playwright.md) | [spec](specs/quality-gates-playwright.md) | `planned` | 01 | 8 tasks |
 
 Planned, not yet written — see the notes at the bottom:
