@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.22.0+sha512.1ff870c4c6133dfd88fb2afc46dd13d47f09c9794b438c6fdb47ca98caf3bc16381ee0be93a091b8e3824cf01f889f46d7d9e20910fb0be1ab0fb5baa80dd621",
+  "packageManager": "pnpm@12.28.0",
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "vite",
@@ -30,8 +30,8 @@
     "@fontsource-variable/inter": "^5",
     "@fontsource-variable/jetbrains-mono": "^5",
     "@tailwindcss/vite": "^4",
-    "@tsconfig/node24": "^24",
-    "@types/node": "^24",
+    "@tsconfig/node26": "^26.0.2",
+    "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6",
     "@vue/eslint-config-typescript": "^14",
     "@vue/tsconfig": "^0",
