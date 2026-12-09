@@ -17,6 +17,9 @@ Rules:
 
 1. **`NN-` is execution order, not a date.** The prefix encodes the dependency chain. Dates live in
    git history and in the table below.
+   **`00-` is preflight**: work that must land before any numbered plan, and before a `planned` plan
+   is what "next" means. One `00` at a time. It exists so a prerequisite that arrives after a plan is
+   already in flight does not force a renumber of that in-flight plan.
 2. **One spec, one plan, same stem.** `specs/prerender-and-metadata.md` pairs with
    `plans/03-prerender-and-metadata.md`. A plan never argues from a spec that isn't there.
 3. **Archive on completion.** `git mv plans/NN-….md archive/`, flip the row. The active list stays
@@ -27,7 +30,8 @@ Rules:
 
 | # | Plan | Spec | Status | Depends on | Size |
 |---|---|---|---|---|---|
-| 01 | [Native scroll nav & routing](plans/01-native-scroll-nav-and-routing.md) | [spec](specs/native-scroll-nav-and-routing.md) | `in progress` | — | 10 tasks |
+| 00 | [Dependency refresh](plans/00-dependency-refresh.md) | [spec](specs/dependency-refresh.md) | `planned` — **run next** | — | 8 tasks |
+| 01 | [Native scroll nav & routing](plans/01-native-scroll-nav-and-routing.md) | [spec](specs/native-scroll-nav-and-routing.md) | `paused` (mid-Task-3, work parked on `feat/native-scroll-nav`) | 00 | 10 tasks |
 | 02 | [Quality gates (Playwright)](plans/02-quality-gates-playwright.md) | [spec](specs/quality-gates-playwright.md) | `planned` | 01 | 8 tasks |
 
 Planned, not yet written — see the notes at the bottom:
@@ -41,13 +45,19 @@ Planned, not yet written — see the notes at the bottom:
 Execution order note: **03 needs 04's covers to be worth shipping.** Either 04 runs first, or 03
 ships with title-only OG cards and gets upgraded afterwards.
 
+Sequencing note: **00 runs before 01 resumes.** Plan 01 is paused mid-Task-3 with uncommitted work,
+and it is the plan that adds `vue-router` — one of the four majors in 00. Doing the bump first makes
+that hop a one-line change; 00's Task 0 parks the paused work on `feat/native-scroll-nav` and Task 7
+rebases it. 02 stays dependent on 01.
+
 ## Start here
 
 Give a fresh agent this, and only this:
 
 ```
 Read these first, in this order:
-1. docs/superpowers/README.md            (status board — pick the lowest-numbered `planned` plan)
+1. docs/superpowers/README.md            (status board — if a `00-` plan is `planned`, run it first;
+                                          otherwise pick the lowest-numbered `planned` plan)
 2. docs/superpowers/specs/<stem>.md      (the why; decisions D1–Dn)
 3. docs/superpowers/plans/NN-<stem>.md   (the what; implement tasks in order)
 
