@@ -28,4 +28,11 @@ No tests and no CI exist. After changes run `pnpm lint:check` then `pnpm build`.
 
 ## Version expectations
 
-Executable config (`package.json`/`pnpm-lock.yaml`) is authoritative: Vite 8, ESLint 10, TypeScript 6, `pnpm@11.22.0` pinned. Node engines: `24.x`.
+Executable config (`package.json`/`pnpm-lock.yaml`) is authoritative: Vite 8, ESLint 10, TypeScript pinned to `~6.0.3`, `pnpm@12.28.0` pinned (also in `.mise.toml`). Node engines: `26.x`.
+
+TypeScript is pinned to 6.0.x. TypeScript 7 (the native compiler) is blocked by
+`@typescript-eslint/parser`, which declares typescript >=4.8.4 <6.1.0. Revisit when
+typescript-eslint declares TypeScript 7 support. `vue-tsc` is the other blocker: it
+imports `typescript/lib/tsc`, a subpath TS 7 no longer exports, so `pnpm build` dies in
+`vue-tsc` before type-checking anything. Both packages have to move before TS 7 can be
+adopted.
