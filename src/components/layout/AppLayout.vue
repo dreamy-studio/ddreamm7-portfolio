@@ -7,12 +7,14 @@ import AppHeader from '@/components/layout/AppHeader.vue'
 import AppFooter from '@/components/layout/AppFooter.vue'
 import { useScrollProgress } from '@/composables/useScrollProgress'
 import { useScrollReveal } from '@/composables/useScrollReveal'
+import { useActiveSection } from '@/composables/useActiveSection'
 
 const { locale } = useI18n()
 const route = useRoute()
 const progress = useScrollProgress()
 const layout = useTemplateRef<HTMLElement>('layout')
 const mainEl = useTemplateRef<HTMLElement>('main')
+const activeSection = useActiveSection(['hero', 'about'])
 
 useScrollReveal(layout, { selector: 'header, footer' })
 
@@ -39,7 +41,7 @@ watch(
     ref="layout"
     class="flex min-h-dvh flex-col"
   >
-    <AppHeader />
+    <AppHeader :active="activeSection" />
     <main
       id="main"
       ref="main"
