@@ -4,7 +4,8 @@ Vue 3 (Composition API + `<script setup>`) + Vite + strict TypeScript single-pag
 
 ## Commands
 
-Use **pnpm** (pinned `pnpm@11.22.0` via `packageManager`; lockfile `9.0`).
+Use **pnpm** (pinned `pnpm@12.28.0` via `packageManager`; lockfile `9.0`). `pnpm install` requires
+pnpm 12 and Node 26 — both pinned in `.mise.toml` (`mise install` on a fresh clone).
 
 - `pnpm dev` — dev server (port 5173)
 - `pnpm build` — `vue-tsc -b && vite build`; this is the real verification gate (type-check + build)
