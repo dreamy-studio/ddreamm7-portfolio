@@ -37,7 +37,13 @@ watch(
   },
 )
 
-void mainEl
+watch(
+  () => route.fullPath,
+  () => {
+    void nextTick(() => mainEl.value?.focus())
+  },
+  { flush: 'post' },
+)
 </script>
 
 <template>
