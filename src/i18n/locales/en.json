@@ -5,9 +5,8 @@
   },
   "nav": {
     "skipToContent": "Skip to content",
-    "stageAria": "Slideshow navigation",
-    "next": "Next slide",
-    "prev": "Previous slide",
+    "menu": "Menu",
+    "close": "Close menu",
     "items": {
       "hero": "Home",
       "about": "About",
@@ -29,8 +28,7 @@
     }
   },
   "progress": {
-    "aria": "Scroll progress",
-    "slide": "Go to {section}"
+    "aria": "Scroll progress"
   },
   "hero": {
     "greeting": "Hi, I'm {name} ✨",

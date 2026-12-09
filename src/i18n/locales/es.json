@@ -5,9 +5,8 @@
   },
   "nav": {
     "skipToContent": "Saltar al contenido",
-    "stageAria": "Navegación de diapositivas",
-    "next": "Siguiente diapositiva",
-    "prev": "Diapositiva anterior",
+    "menu": "Menú",
+    "close": "Cerrar menú",
     "items": {
       "hero": "Inicio",
       "about": "Sobre mí",
@@ -29,8 +28,7 @@
     }
   },
   "progress": {
-    "aria": "Progreso de scroll",
-    "slide": "Ir a {section}"
+    "aria": "Progreso de scroll"
   },
   "hero": {
     "greeting": "Hola, soy {name} ✨",

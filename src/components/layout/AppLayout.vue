@@ -41,7 +41,7 @@ watch(
     ref="layout"
     class="flex min-h-dvh flex-col"
   >
-    <AppHeader :active="activeSection" />
+    <AppHeader :active-section="activeSection" />
     <main
       id="main"
       ref="main"

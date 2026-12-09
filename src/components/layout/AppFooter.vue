@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { profile } from '@/data/profile'
 import { useTemplateRef } from 'vue'
+import type { RouteLocationRaw } from 'vue-router'
 
 defineProps<{
   progress: number
@@ -9,6 +10,14 @@ defineProps<{
 
 const { t } = useI18n()
 const year = new Date().getFullYear()
+
+const sections: readonly { to: RouteLocationRaw; key: string }[] = [
+  { to: { name: 'home', hash: '#about' }, key: 'about' },
+  { to: { name: 'skills' }, key: 'skills' },
+  { to: { name: 'projects' }, key: 'projects' },
+  { to: { name: 'experience' }, key: 'experience' },
+  { to: { name: 'contact' }, key: 'contact' },
+]
 
 const root = useTemplateRef<HTMLElement>('root')
 
@@ -25,6 +34,20 @@ defineExpose({ root })
       <p class="text-ctp-subtext0 shrink-0 text-[10px] sm:text-xs md:text-sm">
         {{ t('footer.copyright', { year, name: profile.displayName }) }}
       </p>
+
+      <nav
+        aria-label="Footer"
+        class="text-ctp-subtext0 hidden shrink-0 items-center gap-4 text-xs sm:flex"
+      >
+        <RouterLink
+          v-for="s in sections"
+          :key="s.key"
+          :to="s.to"
+          class="hover:text-accent transition-colors"
+        >
+          {{ t(`nav.items.${s.key}`) }}
+        </RouterLink>
+      </nav>
 
       <div class="bg-ctp-surface0/40 relative h-0.75 flex-1 overflow-hidden rounded-full">
         <div

@@ -1,46 +1,41 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import { useRoute, type RouteLocationRaw } from 'vue-router'
 import LocaleSwitcher from '@/components/ui/LocaleSwitcher.vue'
 import ThemeToggle from '@/components/ui/ThemeToggle.vue'
 import AccentPicker from '@/components/ui/AccentPicker.vue'
-import type { NavSection } from '@/types'
-import { useTemplateRef } from 'vue'
+import MobileNav from '@/components/layout/MobileNav.vue'
 
-const props = withDefaults(defineProps<{ active?: string }>(), {
-  active: 'hero',
-})
-const emit = defineEmits<{ jump: [id: string] }>()
+const props = defineProps<{ activeSection?: string }>()
 
 const { t } = useI18n()
+const route = useRoute()
 
-const sections: NavSection[] = [
-  { id: 'about', key: 'about' },
-  { id: 'skills', key: 'skills' },
-  { id: 'projects', key: 'projects' },
-  { id: 'experience', key: 'experience' },
-  { id: 'contact', key: 'contact' },
+const sections: readonly { to: RouteLocationRaw; key: string }[] = [
+  { to: { name: 'home', hash: '#about' }, key: 'about' },
+  { to: { name: 'skills' }, key: 'skills' },
+  { to: { name: 'projects' }, key: 'projects' },
+  { to: { name: 'experience' }, key: 'experience' },
+  { to: { name: 'contact' }, key: 'contact' },
 ]
 
-function go(id: string) {
-  emit('jump', id)
+function isCurrent(key: string): boolean {
+  if (route.name === key) return true
+  if (key === 'about' && route.name === 'home' && props.activeSection === 'about') return true
+  if (key === 'projects' && route.name === 'project') return true
+  return false
 }
-
-const root = useTemplateRef<HTMLElement>('root')
-const controls = useTemplateRef<HTMLElement>('controls')
-
-defineExpose({ root, controls })
 </script>
 
 <template>
   <header
-    ref="root"
-    class="relative z-[100] flex h-16 shrink-0 items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 md:px-8 lg:px-12"
+    class="border-ctp-surface0/60 bg-ctp-base/85 sticky top-0 z-[100] flex items-center justify-between gap-3 border-b px-4 backdrop-blur-md sm:px-6 md:px-8 lg:px-12"
+    style="height: var(--header-h)"
   >
-    <a
-      data-entry-item
-      href="#hero"
+    <RouterLink
+      :to="{ name: 'home' }"
+      :aria-label="t('nav.items.hero')"
       class="group hover:text-accent flex items-center gap-2 font-mono text-sm font-bold tracking-tight transition-colors"
-      @click.prevent="go('hero')"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -64,46 +59,36 @@ defineExpose({ root, controls })
           d="M40.8 7.2c-9.4-9.4-24.5-9.4-33.9 0s-9.4 24.5 0 33.9c-6.4-8.6-5.2-21.9 3.4-30.5s21.9-9.8 30.5-3.4z"
         />
       </svg>
-    </a>
+    </RouterLink>
 
     <nav
-      ref="items"
       class="hidden items-center gap-1 md:flex"
       :aria-label="t('nav.items.hero')"
     >
-      <button
+      <RouterLink
         v-for="s in sections"
-        :key="s.id"
-        data-entry-item
-        type="button"
-        :aria-current="props.active === s.id ? 'true' : undefined"
-        class="hover:text-accent cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors relative"
-        :class="props.active === s.id ? 'text-accent' : 'text-ctp-subtext1'"
-        @click="go(s.id)"
+        :key="s.key"
+        :to="s.to"
+        :aria-current="isCurrent(s.key) ? 'page' : undefined"
+        class="hover:text-accent relative rounded-md px-3 py-1.5 text-sm font-medium transition-colors"
+        :class="isCurrent(s.key) ? 'text-accent' : 'text-ctp-subtext1'"
       >
         {{ t(`nav.items.${s.key}`) }}
-      </button>
+      </RouterLink>
     </nav>
 
-    <div
-      ref="controls"
-      class="flex items-center gap-2"
-    >
-      <div data-entry-item>
-        <LocaleSwitcher />
-      </div>
-      <div data-entry-item>
-        <ThemeToggle />
-      </div>
-      <div data-entry-item>
-        <AccentPicker />
-      </div>
+    <div class="hidden items-center gap-2 md:flex">
+      <LocaleSwitcher />
+      <ThemeToggle />
+      <AccentPicker />
     </div>
+
+    <MobileNav class="md:hidden" />
   </header>
 </template>
 
 <style scoped>
-nav button::after {
+nav a::after {
   content: '';
   position: absolute;
   inset-inline: 0.75rem;
@@ -114,7 +99,7 @@ nav button::after {
   transform-origin: center;
   transition: transform 0.3s ease;
 }
-nav button[aria-current="true"]::after {
+nav a[aria-current='page']::after {
   transform: scaleX(1);
 }
 </style>
