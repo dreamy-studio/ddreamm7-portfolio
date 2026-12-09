@@ -3,7 +3,7 @@
 **Status:** approved in conversation (mechanics + deck contents confirmed by the user)
 **Date:** 2026-12-08
 **Repo:** `ddreamm7-portfolio`
-**Plan:** `docs/plans/2026-12-08-native-scroll-nav-and-routing-plan.md`
+**Plan:** `docs/superpowers/plans/01-native-scroll-nav-and-routing.md`
 
 ## Intent
 
