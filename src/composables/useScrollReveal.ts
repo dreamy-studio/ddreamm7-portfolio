@@ -42,7 +42,7 @@ export function useScrollReveal(
     if (targets.length === 0) return
 
     if (reducedMotion.value) {
-      gsap.set(targets, { clearProps: 'all' })
+      gsap.set(targets, { clearProps: 'opacity,transform' })
       return
     }
 

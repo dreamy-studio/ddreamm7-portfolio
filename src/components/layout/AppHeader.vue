@@ -29,8 +29,7 @@ function isCurrent(key: string): boolean {
 
 <template>
   <header
-    class="border-ctp-surface0/60 bg-ctp-base/85 sticky top-0 z-[100] flex items-center justify-between gap-3 border-b px-4 backdrop-blur-md sm:px-6 md:px-8 lg:px-12"
-    style="height: var(--header-h)"
+    class="border-ctp-surface0/60 bg-ctp-base/85 sticky top-0 z-[100] flex h-[var(--header-h)] items-center justify-between gap-3 border-b px-4 backdrop-blur-md sm:px-6 md:px-8 lg:px-12"
   >
     <RouterLink
       :to="{ name: 'home' }"
