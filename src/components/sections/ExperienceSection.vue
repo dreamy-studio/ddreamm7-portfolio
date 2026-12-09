@@ -9,11 +9,11 @@ const { t } = useI18n()
 <template>
   <section
     id="experience"
-    class="relative flex h-full w-full items-center overflow-hidden"
+    class="w-full py-16 sm:py-24"
     aria-label="Experience"
   >
-    <div class="relative z-10 flex flex-col gap-6 sm:gap-10 section-container">
-      <div data-slide-anim>
+    <div class="flex flex-col gap-6 sm:gap-10 section-container">
+      <div data-reveal>
         <SectionHeading shimmer>
           {{ t('experience.heading') }}
         </SectionHeading>
@@ -25,7 +25,7 @@ const { t } = useI18n()
         <li
           v-for="item in experience"
           :key="item.slug"
-          data-slide-anim
+          data-reveal
           class="relative"
         >
           <span

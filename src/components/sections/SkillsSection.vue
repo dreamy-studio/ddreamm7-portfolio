@@ -10,11 +10,11 @@ const { t } = useI18n()
 <template>
   <section
     id="skills"
-    class="relative flex h-full w-full items-center overflow-hidden"
+    class="w-full py-16 sm:py-24"
     aria-label="Skills"
   >
-    <div class="relative z-10 flex flex-col gap-6 sm:gap-10 section-container">
-      <div data-slide-anim>
+    <div class="flex flex-col gap-6 sm:gap-10 section-container">
+      <div data-reveal>
         <SectionHeading shimmer>
           {{ t('skills.heading') }}
         </SectionHeading>
@@ -24,7 +24,7 @@ const { t } = useI18n()
         <div
           v-for="cat in skillCategories"
           :key="cat.id"
-          data-slide-anim
+          data-reveal
           class="border-ctp-surface1 bg-ctp-mantle/40 hover:border-accent flex flex-col gap-2.5 rounded-2xl border p-4 transition-colors sm:gap-4 sm:p-6"
         >
           <h3 class="text-ctp-text flex items-center gap-2 text-lg font-semibold">
