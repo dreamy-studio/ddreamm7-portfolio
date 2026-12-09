@@ -1,29 +1,19 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { useRoute, type RouteLocationRaw } from 'vue-router'
+import { useRoute } from 'vue-router'
 import LocaleSwitcher from '@/components/ui/LocaleSwitcher.vue'
 import ThemeToggle from '@/components/ui/ThemeToggle.vue'
 import AccentPicker from '@/components/ui/AccentPicker.vue'
 import MobileNav from '@/components/layout/MobileNav.vue'
+import { NAV_SECTIONS, isNavItemCurrent } from '@/router/nav'
 
 const props = defineProps<{ activeSection?: string }>()
 
 const { t } = useI18n()
 const route = useRoute()
 
-const sections: readonly { to: RouteLocationRaw; key: string }[] = [
-  { to: { name: 'home', hash: '#about' }, key: 'about' },
-  { to: { name: 'skills' }, key: 'skills' },
-  { to: { name: 'projects' }, key: 'projects' },
-  { to: { name: 'experience' }, key: 'experience' },
-  { to: { name: 'contact' }, key: 'contact' },
-]
-
 function isCurrent(key: string): boolean {
-  if (route.name === key) return true
-  if (key === 'about' && route.name === 'home' && props.activeSection === 'about') return true
-  if (key === 'projects' && route.name === 'project') return true
-  return false
+  return isNavItemCurrent(route, key, props.activeSection)
 }
 </script>
 
@@ -65,7 +55,7 @@ function isCurrent(key: string): boolean {
       :aria-label="t('nav.items.hero')"
     >
       <RouterLink
-        v-for="s in sections"
+        v-for="s in NAV_SECTIONS"
         :key="s.key"
         :to="s.to"
         :aria-current="isCurrent(s.key) ? 'page' : undefined"
@@ -82,7 +72,10 @@ function isCurrent(key: string): boolean {
       <AccentPicker />
     </div>
 
-    <MobileNav class="md:hidden" />
+    <MobileNav
+      class="md:hidden"
+      :active-section="activeSection"
+    />
   </header>
 </template>
 

@@ -1,22 +1,17 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRoute, type RouteLocationRaw } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import LocaleSwitcher from '@/components/ui/LocaleSwitcher.vue'
 import ThemeToggle from '@/components/ui/ThemeToggle.vue'
 import AccentPicker from '@/components/ui/AccentPicker.vue'
+import { NAV_SECTIONS, isNavItemCurrent } from '@/router/nav'
+
+const props = defineProps<{ activeSection?: string }>()
 
 const { t } = useI18n()
 const route = useRoute()
 const open = ref(false)
-
-const sections: readonly { to: RouteLocationRaw; key: string }[] = [
-  { to: { name: 'home', hash: '#about' }, key: 'about' },
-  { to: { name: 'skills' }, key: 'skills' },
-  { to: { name: 'projects' }, key: 'projects' },
-  { to: { name: 'experience' }, key: 'experience' },
-  { to: { name: 'contact' }, key: 'contact' },
-]
 
 watch(
   () => route.fullPath,
@@ -69,10 +64,10 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
     >
       <nav class="flex flex-col p-4">
         <RouterLink
-          v-for="s in sections"
+          v-for="s in NAV_SECTIONS"
           :key="s.key"
           :to="s.to"
-          :aria-current="route.name === s.key ? 'page' : undefined"
+          :aria-current="isNavItemCurrent(route, s.key, props.activeSection) ? 'page' : undefined"
           class="text-ctp-subtext1 hover:text-accent rounded-md px-3 py-2.5 text-sm font-medium transition-colors"
           @click="open = false"
         >

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import { useReducedMotion } from '@/composables/useReducedMotion'
 import { gsap } from 'gsap'
@@ -26,25 +26,50 @@ function isInteractiveElement(el: Element): boolean {
 }
 
 function onPointerMove(e: PointerEvent) {
+  if (!enabled.value) return
+  hovering.value = false
   if (qX) qX(e.clientX)
   if (qY) qY(e.clientY)
   const el = document.elementFromPoint(e.clientX, e.clientY)
   hovering.value = el ? isInteractiveElement(el) : false
 }
 
+const stopMotion = () => {
+  if (cursorRef.value) gsap.killTweensOf(cursorRef.value)
+  qX = null
+  qY = null
+}
+
+const setupMotion = () => {
+  const el = cursorRef.value
+  if (!el || !enabled.value) return
+  qX = gsap.quickTo(el, 'left', { duration: 0.15, ease: 'power2.out' })
+  qY = gsap.quickTo(el, 'top', { duration: 0.15, ease: 'power2.out' })
+}
+
+// The media queries and reduced-motion preference can change at runtime (dock a
+// mouse, toggle the OS setting), so bind follow-the-pointer to the rendered ring
+// rather than to whatever matched at mount time.
+watch(
+  [enabled, cursorRef],
+  () => {
+    if (!enabled.value) {
+      stopMotion()
+      hovering.value = false
+      return
+    }
+    setupMotion()
+  },
+  { flush: 'post', immediate: true },
+)
+
 onMounted(() => {
-  if (!enabled.value) return
-
-  if (cursorRef.value) {
-    qX = gsap.quickTo(cursorRef.value, 'left', { duration: 0.15, ease: 'power2.out' })
-    qY = gsap.quickTo(cursorRef.value, 'top', { duration: 0.15, ease: 'power2.out' })
-  }
-
   window.addEventListener('pointermove', onPointerMove, { passive: true })
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('pointermove', onPointerMove)
+  stopMotion()
 })
 </script>
 

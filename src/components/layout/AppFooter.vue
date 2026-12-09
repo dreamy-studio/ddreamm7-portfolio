@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { profile } from '@/data/profile'
 import { useTemplateRef } from 'vue'
-import type { RouteLocationRaw } from 'vue-router'
+import { NAV_SECTIONS } from '@/router/nav'
 
 defineProps<{
   progress: number
@@ -10,14 +10,6 @@ defineProps<{
 
 const { t } = useI18n()
 const year = new Date().getFullYear()
-
-const sections: readonly { to: RouteLocationRaw; key: string }[] = [
-  { to: { name: 'home', hash: '#about' }, key: 'about' },
-  { to: { name: 'skills' }, key: 'skills' },
-  { to: { name: 'projects' }, key: 'projects' },
-  { to: { name: 'experience' }, key: 'experience' },
-  { to: { name: 'contact' }, key: 'contact' },
-]
 
 const root = useTemplateRef<HTMLElement>('root')
 
@@ -40,7 +32,7 @@ defineExpose({ root })
         class="text-ctp-subtext0 hidden shrink-0 items-center gap-4 text-xs sm:flex"
       >
         <RouterLink
-          v-for="s in sections"
+          v-for="s in NAV_SECTIONS"
           :key="s.key"
           :to="s.to"
           class="hover:text-accent transition-colors"
