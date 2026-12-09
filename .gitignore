@@ -45,3 +45,6 @@ next-env.d.ts
 
 # local code graph index
 .codegraph/
+
+# vite build output
+/dist
