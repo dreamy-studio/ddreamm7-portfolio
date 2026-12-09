@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import type { RouteLocationRaw } from 'vue-router'
 
 interface Props {
   href?: string
-  to?: string
+  to?: RouteLocationRaw
   variant?: 'primary' | 'ghost' | 'outline'
   size?: 'sm' | 'md' | 'lg'
   type?: 'button' | 'submit' | 'reset'
@@ -18,8 +19,6 @@ const props = withDefaults(defineProps<Props>(), {
   to: undefined,
   ariaLabel: undefined,
 })
-
-const tag = computed<'a' | 'button'>(() => (props.href || props.to ? 'a' : 'button'))
 
 const sizeClass = computed(() => {
   switch (props.size) {
@@ -42,18 +41,37 @@ const variantClass = computed(() => {
       return 'border border-ctp-surface1 bg-ctp-surface0/60 text-ctp-subtext1 hover:border-accent hover:bg-accent hover:text-accent-on'
   }
 })
+
+const classes = computed(() => [
+  'inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 will-change-transform hover:-translate-y-0.5 active:translate-y-0',
+  sizeClass.value,
+  variantClass.value,
+])
 </script>
 
 <template>
-  <component
-    :is="tag"
-    :href="href"
+  <RouterLink
+    v-if="to"
     :to="to"
-    :type="!href && !to ? type : undefined"
     :aria-label="ariaLabel"
-    class="inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 will-change-transform hover:-translate-y-0.5 active:translate-y-0"
-    :class="[sizeClass, variantClass]"
+    :class="classes"
   >
     <slot />
-  </component>
+  </RouterLink>
+  <a
+    v-else-if="href"
+    :href="href"
+    :aria-label="ariaLabel"
+    :class="classes"
+  >
+    <slot />
+  </a>
+  <button
+    v-else
+    :type="type"
+    :aria-label="ariaLabel"
+    :class="classes"
+  >
+    <slot />
+  </button>
 </template>

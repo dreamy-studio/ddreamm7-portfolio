@@ -17,16 +17,19 @@
 }
 
 /* ─────────── Global resets & base ─────────── */
-html,
-body,
-#app {
-  height: 100%;
+:root {
+  --header-h: 4rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-h: 5rem;
+  }
 }
 
 html {
   background-color: var(--catppuccin-color-base);
   color: var(--catppuccin-color-text);
-  overflow: hidden;
 }
 
 body {
@@ -43,10 +46,12 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow: hidden;
 }
 
 #app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--catppuccin-color-base);
 }
 
@@ -66,37 +71,6 @@ pre,
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 6px;
-}
-
-/* ─────────── Stage (slide deck) ─────────── */
-.stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  touch-action: pan-y;
-  overscroll-behavior: contain;
-}
-
-/* ─────────── Slide scroll wrapper ─────────── */
-.slide-panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: clip;
-  padding: 1rem;
-}
-
-@media (min-width: 640px) {
-  .slide-panel { padding: 1.5rem; }
-}
-
-@media (min-width: 768px) {
-  .slide-panel { padding: 2rem; }
-}
-
-@media (min-width: 1024px) {
-  .slide-panel { padding: 3rem; }
 }
 
 /* ─────────── Section container (responsive max-width) ─────────── */
@@ -121,36 +95,27 @@ pre,
   .section-container { max-width: 80rem; } /* max-w-7xl */
 }
 
-.slide-scroll {
-  height: 100%;
-  width: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
+/* Snap is desktop-only: About is taller than a phone viewport, and snapping a
+   section that overflows is exactly the trap D3 forbids. */
+@media (min-width: 768px) {
+  html.is-deck {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: var(--header-h);
+    overscroll-behavior-y: contain;
+  }
 }
 
-/* Sections fill viewport height but grow when content overflows.
-   flex-shrink: 0 prevents content compression.
-   items-center (from slide templates) centers short content within
-   the viewport, while min-height + height: auto lets tall slides
-   (projects, skills, experience) grow naturally. */
-.slide-scroll > section {
-  min-height: 100%;
-  height: auto;
-  flex-shrink: 0;
-  overflow: clip;
+.deck-section {
+  min-height: calc(100dvh - var(--header-h));
+  scroll-margin-top: var(--header-h);
 }
 
-/* Hero: content always fits and is centered, so the inner scroll
-   wrapper doesn't need to scroll. Removing overflow prevents the
-   unnecessary scrollbar / rubber-band on mobile. */
-.slide-scroll:has(> #hero) {
-  overflow: visible;
+@media (min-width: 768px) {
+  .deck-section {
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+  }
 }
 
 /* ─────────── Custom cursor (desktop only) ─────────── */
@@ -162,13 +127,6 @@ pre,
 
 /* ─────────── Reduced motion ─────────── */
 @media (prefers-reduced-motion: reduce) {
-  html,
-  body {
-    overflow: auto;
-  }
-  .stage {
-    touch-action: pan-y;
-  }
   *,
   *::before,
   *::after {

@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import TypewriterText from '@/components/ui/TypewriterText.vue'
+import GradientButton from '@/components/ui/GradientButton.vue'
 
 const { tm, t, locale } = useI18n()
 
@@ -23,12 +24,12 @@ function isTypewriter(p: string): boolean {
 <template>
   <section
     id="about"
-    class="relative flex h-full w-full items-center overflow-hidden"
+    class="deck-section relative w-full overflow-hidden"
     aria-label="About"
   >
     <div class="relative z-10 flex flex-col justify-center section-container">
       <div class="flex flex-col gap-4 sm:gap-6">
-        <div data-slide-anim>
+        <div data-reveal>
           <SectionHeading shimmer>
             {{ t('about.heading') }}
           </SectionHeading>
@@ -41,23 +42,41 @@ function isTypewriter(p: string): boolean {
           >
             <p
               v-if="isTypewriter(p)"
-              data-slide-anim
+              data-reveal
               class="text-2xl font-bold"
             >
               <TypewriterText :text="typewriterText" />
             </p>
             <p
               v-else-if="isHtml(p)"
-              data-slide-anim
+              data-reveal
               v-html="p"
             />
             <p
               v-else
-              data-slide-anim
+              data-reveal
             >
               {{ p }}
             </p>
           </template>
+        </div>
+
+        <div
+          class="mt-10 flex flex-wrap gap-3"
+          data-reveal
+        >
+          <GradientButton
+            variant="primary"
+            :to="{ name: 'projects' }"
+          >
+            {{ t('nav.items.projects') }}
+          </GradientButton>
+          <GradientButton
+            variant="outline"
+            :to="{ name: 'contact' }"
+          >
+            {{ t('nav.items.contact') }}
+          </GradientButton>
         </div>
       </div>
     </div>
