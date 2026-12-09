@@ -6,11 +6,45 @@
 
 **Architecture:** A two-project Playwright config (`desktop` Chromium 1280×800, `mobile` iPhone 13 WebKit) drives the **built** site via `vite preview` on port 4173. A shared fixture pins theme/accent/locale in `localStorage` before the app boots, removing every source of environment-dependent flake. Six spec files map one-to-one onto the invariants above.
 
-**Tech Stack:** Playwright (`@playwright/test`), pnpm 11.22.0, Node 24, Vite 8 (`vite preview`), GitHub Actions.
+**Tech Stack:** Playwright (`@playwright/test`), pnpm 12.28.0, Node 26, Vite 8 (`vite preview`), GitHub Actions.
 
 **Spec:** `docs/superpowers/specs/quality-gates-playwright.md` — read it first; decisions D1–D8 are referenced by number below.
 
 **Prerequisite:** plan `01-native-scroll-nav-and-routing` is complete and committed. This suite tests its behaviour; do not start it on the old slide-stage site.
+
+## Pre-flight drift pass (2026-12-09)
+
+This plan was written before plan 01 shipped, against its predicted file names. The shipped code was
+checked against every assumption below; **fix these before Task 1**, because several of them make a
+test fail for a reason that is not the test's fault.
+
+1. **Four views have no `<h1>`.** `SkillsView`, `ProjectsView`, `ExperienceView` and `ContactView`
+   render a page title as something other than a level-1 heading. Task 2 asserts one `<h1>` per route
+   and the suite is right to: a page without an `<h1>` is a real accessibility defect. **Add the
+   `<h1>`s to the views** (one heading each, styled like `NotFoundView`'s) rather than weakening the
+   assertion to `level: 2`. `/` is fine (`HeroSection.vue:24`), `ProjectDetailView.vue:68` is fine.
+2. **`getByRole('navigation')` is ambiguous.** The header nav, the footer nav and the mobile panel's
+   nav are all `<nav>` elements, so Task 4's `page.getByRole('navigation').getByRole('link', …)` is a
+   strict-mode violation waiting to happen. Scope it: `page.locator('header').getByRole('link', …)`.
+3. **The nav has five entries, not four.** `NAV_SECTIONS` (`src/router/nav.ts`) is About → `/#about`,
+   Skills, Projects, Experience, Contact. Task 4's footer loop over four labels still works; do not
+   "fix" it to include About, which is a hash target on the deck rather than a route.
+4. **The mobile toggle lives inside `MobileNav.vue`** (button at line 33), and `AppHeader` renders
+   that component with `md:hidden`. So `data-testid="menu-toggle"` goes on that button, and the
+   desktop assertion `toBeHidden()` holds because an ancestor is `display: none`.
+5. **The panel is `v-show`, not `v-if`.** `#mobile-nav` exists in the DOM while closed. Role
+   selectors still ignore it (it is out of the accessibility tree), but any `locator('#mobile-nav')`
+   assertion must use `toBeHidden()`/`toBeVisible()`, never `toHaveCount(0)`.
+6. **Panel settings are confirmed present**: `LocaleSwitcher`, `ThemeToggle` and `AccentPicker` are
+   rendered inside `#mobile-nav`, so Task 4's panel assertions can stand.
+7. **Project slugs** are `alpha`, `neon-runner`, `voxel-shooter`, `pixel-art-tool`, `terra-gen` — five
+   cards, matching Task 2's `toHaveCount(5)`.
+8. **The `/` heading is `hero.greeting`** → `Hi, I'm ddreamm7 ✨`. `/dream/i` matches, but `/hi, i'm/i`
+   is the honest assertion; the name is content and may change.
+9. **Node and pnpm moved.** Plan 00 pinned `pnpm@12.28.0` and Node 26 and dropped `@tsconfig/node24`
+   for `@tsconfig/node26`. Task 8's workflow already reads `packageManager`, so only the `node-version`
+   matters: it is correct at 24 only if you change it to 26.
+
 
 ## Global Constraints
 

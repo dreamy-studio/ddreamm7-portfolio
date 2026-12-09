@@ -30,9 +30,9 @@ Rules:
 
 | # | Plan | Spec | Status | Depends on | Size |
 |---|---|---|---|---|---|
-| 00 | [Dependency refresh](plans/00-dependency-refresh.md) | [spec](specs/dependency-refresh.md) | `done`, 3 follow-ups open — **not yet merged to `main`** (see Follow-ups) | — | 9 tasks |
-| 01 | [Native scroll nav & routing](plans/01-native-scroll-nav-and-routing.md) | [spec](specs/native-scroll-nav-and-routing.md) | `paused` mid-Task-3 on `feat/native-scroll-nav`; blocked on fixup F1 (`AppLayout.vue:40` lint error) | 00 | 10 tasks |
-| 02 | [Quality gates (Playwright)](plans/02-quality-gates-playwright.md) | [spec](specs/quality-gates-playwright.md) | `planned` | 01 | 8 tasks |
+| 00 | [Dependency refresh](plans/00-dependency-refresh.md) | [spec](specs/dependency-refresh.md) | `done` — merged to `main`; F1–F3 closed | — | 9 tasks |
+| 01 | [Native scroll nav & routing](plans/01-native-scroll-nav-and-routing.md) | [spec](specs/native-scroll-nav-and-routing.md) | `done` — 11 commits on `feat/native-scroll-nav`, gate green, **not yet merged** | 00 | 10 tasks |
+| 02 | [Quality gates (Playwright)](plans/02-quality-gates-playwright.md) | [spec](specs/quality-gates-playwright.md) | `planned` — needs a drift pass before dispatch (see its Review Focus) | 01 | 8 tasks |
 
 Planned, not yet written — see the notes at the bottom:
 
