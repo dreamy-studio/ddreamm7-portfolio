@@ -61,29 +61,94 @@
   },
   "projects": {
     "heading": "Proyectos",
+    "back": "Todos los proyectos",
+    "detail": {
+      "year": "Año",
+      "stack": "Stack",
+      "highlights": "Highlights"
+    },
     "source": "Código",
     "download": "Descargar",
-    "play": "Jugar",
     "items": {
       "alpha": {
+        "// TODO: replace placeholder copy": true,
         "title": "Proyecto Alpha",
-        "description": "Un prototipo corto de acción-aventura hecho en Unity con C#."
+        "description": "Un prototipo corto de acción-aventura hecho en Unity con C#.",
+        "role": "Programador de gameplay",
+        "overview": [
+          "Proyecto Alpha es un prototipo corto de acción-aventura: un pequeño mundo que explorar, unos cuantos objetos que recoger y enemigos sencillos a los que enfrentarse.",
+          "Se construyó para probar el movimiento, el combate y el inventario en Unity antes de llevarlos a proyectos más grandes.",
+          "Este texto es contenido provisional, cercano al resumen de una línea, hasta que se escriban las notas definitivas."
+        ],
+        "highlights": [
+          "Movimiento del jugador, cámara e interacción escritos desde cero en Unity.",
+          "Un inventario pequeño con recogida de objetos y una interfaz sencilla.",
+          "Comportamiento de los enemigos con máquinas de estado ligeras."
+        ]
       },
       "neon-runner": {
+        "// TODO: replace placeholder copy": true,
         "title": "Neon Runner",
-        "description": "Un endless runner cyberpunk hecho en Unreal Engine 5."
+        "description": "Un endless runner cyberpunk hecho en Unreal Engine 5.",
+        "role": "Programador de gameplay",
+        "overview": [
+          "Neon Runner es un endless runner cyberpunk: tres carriles, obstáculos colocados de forma procedural y una curva de velocidad que no da tregua.",
+          "El objetivo era cerrar un bucle completo —correr, morir, reintentar— en Unreal Engine 5 manteniendo el tiempo de frame estable en hardware modesto.",
+          "Este texto es contenido provisional, cercano al resumen de una línea, hasta que se escriban las notas definitivas."
+        ],
+        "highlights": [
+          "Generación infinita de pista con carriles seguros y dificultad creciente.",
+          "Controlador de personaje y cambio de carril pensados para reintentos rápidos.",
+          "Un guardado pequeño que conserva la mejor partida entre sesiones."
+        ]
       },
       "voxel-shooter": {
+        "// TODO: replace placeholder copy": true,
         "title": "Voxel Shooter",
-        "description": "Un prototipo FPS basado en vóxeles con entornos destruibles."
+        "description": "Un prototipo FPS basado en vóxeles con entornos destruibles.",
+        "role": "Programador de motor y gameplay",
+        "overview": [
+          "Voxel Shooter es un prototipo en primera persona ambientado en un mundo de vóxeles destruible que se puede cavar y reconstruir.",
+          "La mayor parte del trabajo se fue en el sistema de chunks: mallado, streaming y edición de bloques sin perder frames.",
+          "Este texto es contenido provisional, cercano al resumen de una línea, hasta que se escriban las notas definitivas."
+        ],
+        "highlights": [
+          "Mundo de vóxeles por chunks con mallado greedy y edición en tiempo de ejecución.",
+          "Destrucción y reconstrucción con el mismo flujo de edición.",
+          "Disparo en primera persona apoyado en las consultas de colisión del mundo de vóxeles."
+        ]
       },
       "pixel-art-tool": {
+        "// TODO: replace placeholder copy": true,
         "title": "Pixel Art Tool",
-        "description": "Un editor de pixel art en el navegador con capas y exportación."
+        "description": "Un editor de pixel art en el navegador con capas y exportación.",
+        "role": "Desarrollador frontend",
+        "overview": [
+          "Pixel Art Tool es un editor de sprites pequeños en el navegador: se dibuja sobre una rejilla de píxeles, se organiza el trabajo en capas y se exporta el resultado.",
+          "Es ante todo un proyecto de frontend: un canvas que sigue siendo fluido mientras la barra de herramientas, la paleta y el panel de capas se mantienen sincronizados.",
+          "Este texto es contenido provisional, cercano al resumen de una línea, hasta que se escriban las notas definitivas."
+        ],
+        "highlights": [
+          "Dibujo sobre canvas con zoom, paneo y edición píxel a píxel.",
+          "Capas con reordenación, visibilidad y opacidad.",
+          "Exportación a PNG que respeta la rejilla de píxeles en pantalla."
+        ]
       },
       "terra-gen": {
+        "// TODO: replace placeholder copy": true,
         "title": "Terra Gen",
-        "description": "Herramienta de generación procedural de terreno con FastNoise y Godot."
+        "description": "Herramienta de generación procedural de terreno con FastNoise y Godot.",
+        "role": "Programador de herramientas",
+        "overview": [
+          "Terra Gen es una herramienta de terreno procedural: entran parámetros de ruido, sale un heightmap por el que se puede caminar.",
+          "Se escribió como herramienta de Godot para iterar rápido sobre formas de terreno, con FastNoise haciendo el trabajo pesado y un inspector pequeño manejándolo.",
+          "Este texto es contenido provisional, cercano al resumen de una línea, hasta que se escriban las notas definitivas."
+        ],
+        "highlights": [
+          "Parámetros de ruido por capas expuestos en un inspector de herramienta.",
+          "Generación de malla a partir del heightmap para vistas previas rápidas.",
+          "Ajustes reutilizables que se guardan y recargan por escena."
+        ]
       }
     }
   },

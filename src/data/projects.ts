@@ -3,7 +3,8 @@ import type { Project } from '@/types'
 export const projects: Project[] = [
   {
     slug: 'alpha',
-    stack: 'Unity',
+    year: 2025,
+    stack: ['Unity', 'C#'],
     cover: '/project-placeholder.svg',
     links: {
       source: 'https://github.com/ddreamm7',
@@ -12,7 +13,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'neon-runner',
-    stack: 'Unreal Engine',
+    year: 2025,
+    stack: ['Unreal Engine 5', 'Blueprints', 'C++'],
     cover: '/project-placeholder.svg',
     links: {
       source: 'https://github.com/ddreamm7',
@@ -21,7 +23,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'voxel-shooter',
-    stack: 'Unity',
+    year: 2024,
+    stack: ['Unity', 'C#', 'Compute Shaders'],
     cover: '/project-placeholder.svg',
     links: {
       source: 'https://github.com/ddreamm7',
@@ -30,7 +33,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'pixel-art-tool',
-    stack: 'Vue 3',
+    year: 2024,
+    stack: ['Vue 3', 'TypeScript', 'Canvas API'],
     cover: '/project-placeholder.svg',
     links: {
       source: 'https://github.com/ddreamm7',
@@ -39,11 +43,16 @@ export const projects: Project[] = [
   },
   {
     slug: 'terra-gen',
-    stack: 'Godot',
+    year: 2023,
+    stack: ['Godot', 'GDScript', 'FastNoise'],
     cover: '/project-placeholder.svg',
     links: {
       source: 'https://github.com/ddreamm7',
       download: 'https://github.com/ddreamm7/terra-gen/releases/latest',
     },
   },
-] as const
+]
+
+export function getProject(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug)
+}

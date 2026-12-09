@@ -16,6 +16,12 @@ export const routes: RouteRecordRaw[] = [
     meta: { deck: false },
   },
   {
+    path: '/projects/:slug',
+    name: 'project',
+    component: () => import('@/views/ProjectDetailView.vue'),
+    meta: { deck: false },
+  },
+  {
     path: '/experience',
     name: 'experience',
     component: () => import('@/views/ExperienceView.vue'),

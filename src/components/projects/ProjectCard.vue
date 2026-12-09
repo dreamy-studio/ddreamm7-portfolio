@@ -27,7 +27,7 @@ const linkClass =
     <div class="flex flex-1 flex-col gap-2 p-4 sm:p-6">
       <h3 class="text-lg font-semibold">
         <RouterLink
-          :to="`/projects/${props.project.slug}`"
+          :to="{ name: 'project', params: { slug: props.project.slug } }"
           class="text-ctp-text hover:text-accent transition-colors"
         >
           {{ t(`projects.items.${props.project.slug}.title`) }}

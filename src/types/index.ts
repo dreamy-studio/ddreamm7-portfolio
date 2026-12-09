@@ -26,7 +26,8 @@ export interface SocialLink {
 
 export interface Project {
   slug: 'alpha' | 'neon-runner' | 'voxel-shooter' | 'pixel-art-tool' | 'terra-gen'
-  stack: string
+  year: number
+  stack: string[]
   cover: string
   links: {
     source: string
