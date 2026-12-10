@@ -32,7 +32,7 @@ Rules:
 |---|---|---|---|---|---|
 | 00 | [Dependency refresh](plans/00-dependency-refresh.md) | [spec](specs/dependency-refresh.md) | `done` — merged to `main`; F1–F3 closed | — | 9 tasks |
 | 01 | [Native scroll nav & routing](archive/01-native-scroll-nav-and-routing.md) | [spec](specs/native-scroll-nav-and-routing.md) | `archived` — merged to `main`, gate green | 00 | 10 tasks |
-| 02 | [Quality gates (Playwright)](plans/02-quality-gates-playwright.md) | [spec](specs/quality-gates-playwright.md) | `in progress` — active plan; drift pass done 2026-12-09 | 01 | 8 tasks |
+| 02 | [Quality gates (Playwright)](archive/02-quality-gates-playwright.md) | [spec](specs/quality-gates-playwright.md) | `archived` — merged to `main`, CI green (67 tests; WebKit on CI only) | 01 | 8 tasks |
 
 Planned, not yet written — see the notes at the bottom:
 
