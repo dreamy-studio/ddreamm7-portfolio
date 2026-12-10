@@ -1,8 +1,7 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import type { RouterOptions } from 'vite-ssg'
 import { routes } from './routes'
 
-export const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+export const routerOptions: RouterOptions = {
   routes,
   scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) return savedPosition
@@ -15,4 +14,4 @@ export const router = createRouter({
     }
     return { top: 0 }
   },
-})
+}

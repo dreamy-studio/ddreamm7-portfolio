@@ -15,6 +15,7 @@ function detectInitial(): AccentId {
 }
 
 function applyAccent(value: AccentId) {
+  if (typeof document === 'undefined') return
   document.documentElement.style.setProperty('--accent', `var(--catppuccin-color-${value})`)
 }
 
@@ -32,7 +33,7 @@ export function useAccent() {
   watch(accent, (value) => {
     applyAccent(value)
     try {
-      localStorage.setItem(STORAGE_KEY, value)
+      if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEY, value)
     } catch {
       /* ignore quota errors */
     }

@@ -17,6 +17,7 @@ function detectInitial(): FlavorId {
 }
 
 function applyFlavor(value: FlavorId) {
+  if (typeof document === 'undefined') return
   const html = document.documentElement
   html.classList.remove('mocha', 'latte', 'frappe', 'macchiato')
   html.classList.add(value)
@@ -36,7 +37,7 @@ export function useTheme() {
   watch(flavor, (value) => {
     applyFlavor(value)
     try {
-      localStorage.setItem(STORAGE_KEY, value)
+      if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEY, value)
     } catch {
       /* ignore quota errors */
     }
