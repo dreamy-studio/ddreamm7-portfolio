@@ -132,6 +132,17 @@ pnpm add -D @playwright/test
 pnpm exec playwright install chromium webkit
 ```
 
+Never install Playwright globally: `pnpm exec` always resolves the project's version, and a global CLI is just a second version to keep in sync. The browsers are per-user (`~/.cache/ms-playwright`), not per-project.
+
+**This machine is Omarchy (Arch), so `--with-deps` does not apply.** That flag shells out to `apt-get` and exists for Debian/Ubuntu CI only. Locally, run the command above bare. If a browser fails to launch with missing shared libraries, install the system packages with pacman rather than reaching for `--with-deps`:
+
+```bash
+sudo pacman -S --needed nss atk at-spi2-atk cups libdrm libxkbcommon \
+  libxcomposite libxdamage libxrandr libgbm pango cairo alsa-lib
+```
+
+Most of these are already present on this machine, so the bare install is expected to work first time.
+
 - [ ] **Step 2: Add scripts to `package.json`**
 
 The three scripts given in **Interfaces**. `test:e2e` builds first so a stale `dist/` can never make the suite lie.
