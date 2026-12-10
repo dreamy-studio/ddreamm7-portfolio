@@ -103,6 +103,13 @@ pre,
     scroll-padding-top: var(--header-h);
     overscroll-behavior-y: contain;
   }
+
+  /* The footer is the last thing on the deck page. Without a snap position of
+     its own, proximity snapping pulls the page back to the last slide and the
+     footer nav can never be scrolled into view. */
+  html.is-deck footer {
+    scroll-snap-align: end;
+  }
 }
 
 .deck-section {

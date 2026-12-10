@@ -32,6 +32,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   <div class="md:hidden">
     <button
       type="button"
+      data-testid="menu-toggle"
       :aria-expanded="open"
       aria-controls="mobile-nav"
       :aria-label="open ? t('nav.close') : t('nav.menu')"
