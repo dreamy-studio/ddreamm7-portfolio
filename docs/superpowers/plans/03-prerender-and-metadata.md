@@ -59,6 +59,15 @@ Corrections discovered while executing. These override the task text above where
    it during prerender. Guard it in Task 2 anyway; it is three lines and the failure would be
    environment-dependent.
 
+5. **The console-warning hydration check is void — verified empirically (2026-12-10).** Vue's
+   *production* build does not emit `Hydration completed but contains mismatches.`; the string survives
+   in the bundle but sits behind `__VUE_PROD_HYDRATION_MISMATCH_DETAILS__`, which is off. Proof: a
+   `<span>{{ typeof window === 'undefined' ? 'server' : 'client' }}</span>` planted in `AppLayout`
+   prerendered as `server`, hydrated as `client` — a genuine, patched mismatch — and all 6
+   `hydration.spec.ts` tests still passed. **A green run of that spec proves nothing.** It must be
+   replaced (Task 2b) with prerender-vs-hydrate comparison, and its teeth check must be the planted
+   marker *failing* it.
+
 ## Prerequisites
 - `main` is at `5c2d713` (plan 02 archived). Branch: `feat/prerender-and-metadata`.
 - `pnpm lint:check && pnpm build && pnpm test:e2e` is green: **55 passed, 7 skipped** locally.
@@ -385,6 +394,77 @@ If it stays green, the spec is not catching the console — fix the spec, do not
 pnpm lint:check && pnpm build && pnpm test:e2e
 git add -A
 git commit -m "fix(ssg): guard browser globals and pin hydration correctness"
+```
+
+---
+
+## Task 2b: Replace the toothless hydration check
+
+Triggered by Drift log item 5. `e2e/hydration.spec.ts` cannot see Vue's mismatch warnings in a
+production build, so it passes whether or not the page hydrates correctly. Replace the mechanism; keep
+the intent ("the prerendered page and the hydrated page agree").
+
+- [ ] **Step 1: Rewrite `e2e/hydration.spec.ts`**
+
+The production-safe signal is a **comparison**: render with JavaScript disabled (that is exactly the
+prerendered HTML) and compare its text with the same page after hydration. Any divergence — a mismatch
+Vue patched, a client-only value, a locale that flipped — shows up as a difference.
+
+```ts
+import { test, expect } from './fixtures'
+
+const ROUTES = ['/', '/skills', '/projects', '/projects/alpha', '/experience', '/contact']
+
+const collapse = (text: string | null) => (text ?? '').replace(/\s+/g, ' ').trim()
+
+for (const path of ROUTES) {
+  test(`server and client render agree on ${path}`, async ({ page, browser }) => {
+    // Hydrated: what a visitor with JS sees.
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    const hydrated = collapse(await page.locator('body').textContent())
+
+    // Prerendered: the same URL with scripts off. No timing, no hydration.
+    const origin = new URL(page.url()).origin
+    const noJs = await browser.newContext({ javaScriptEnabled: false })
+    const raw = await noJs.newPage()
+    await raw.goto(`${origin}${path}`)
+    const prerendered = collapse(await raw.locator('body').textContent())
+    await noJs.close()
+
+    expect(prerendered.length).toBeGreaterThan(200) // it is real content, not an empty shell
+    expect(hydrated).toBe(prerendered)
+  })
+}
+```
+
+Compare `body`, not `main`: a mismatch planted outside the routed view still counts.
+
+- [ ] **Step 2: Prove it has teeth — and this time watch it fail**
+
+Temporarily add to `AppLayout.vue`'s **script** (a template-level `typeof window` does not type-check —
+Vue resolves it as a component property):
+
+```ts
+const ssrMarker = typeof window === 'undefined' ? 'server' : 'client'
+```
+
+and render `<span class="sr-only">{{ ssrMarker }}</span>` inside the layout root. Rebuild and run
+`pnpm test:e2e -- hydration.spec.ts`.
+
+Expected: **all 12 tests fail**, `hydrated` reading `client` where `prerendered` reads `server`. Revert
+and confirm green (67 passed, 7 skipped).
+
+If it still passes, the comparison is not reading what it thinks it is — inspect the two strings
+directly (log their lengths) before changing the assertion. A green teeth check is a bug report about
+the test, not a success.
+
+- [ ] **Step 3: Commit**
+
+```bash
+pnpm lint:check && pnpm build && pnpm test:e2e
+git add -A
+git commit -m "test(e2e): compare prerendered and hydrated output instead of console warnings"
 ```
 
 ---
