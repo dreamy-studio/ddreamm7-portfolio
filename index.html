@@ -11,6 +11,12 @@
       content="Portfolio of dreamdev, game programmer and frontend web developer."
     />
     <title>DreamSpace — Game Programmer &amp; Frontend Web Developer</title>
+    <script>
+      // The router restores scroll itself (scrollBehavior's `savedPosition`).
+      // Set this before any module runs so the browser's own back/forward
+      // restore cannot race it and mask the router.
+      history.scrollRestoration = 'manual'
+    </script>
   </head>
   <body>
     <div id="app"></div>
