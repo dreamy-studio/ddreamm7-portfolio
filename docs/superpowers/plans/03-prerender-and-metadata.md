@@ -994,11 +994,21 @@ git commit -m "docs: describe prerender, locale urls and the static preview serv
 4. **`vite preview` divergence.** `scripts/serve-dist.ts` is now the only local server. If a page works
    in dev but 404s in `pnpm preview`, the output filename is wrong — read `ls dist`, not the spec.
 
-## Appendix: domain rename (deliberately not in this plan)
+## Appendix: domain rename (decided names, deliberately not in this plan)
 
-The project will be renamed to `dreamystudio` / `dreamy-studio`, and the production URL will move from
-`ddreamm7-portfolio.vercel.app` to a `*.vercel.app` under the new name. Nothing in this plan should
-pre-empt that, and nothing in this plan should make it harder.
+The rename targets are decided (2026-12-09), and both were verified unclaimed:
+
+| Thing | Now | Target |
+|---|---|---|
+| GitHub repo | `dreamy-studio/ddreamm7-portfolio` | `dreamy-studio/dreamystudio-portfolio` |
+| Vercel project | `ddreamm7-portfolio` | `dreamystudio` |
+| Production host | `ddreamm7-portfolio.vercel.app` | `dreamystudio.vercel.app` |
+
+The two names are decoupled on purpose: the Vercel name becomes a public URL and wants to be short; the
+repo name is read in a list of repositories and wants to be explicit. `dreamy-studio` as a repo name is
+out either way — a profile README repo must be named exactly `<username>/<username>`.
+
+Nothing in this plan should pre-empt the rename, and nothing should make it harder.
 
 What plan 03 guarantees so the rename stays cheap:
 
@@ -1009,13 +1019,19 @@ What plan 03 guarantees so the rename stays cheap:
 
 When the rename happens (its own small task, not now):
 
-1. Rename the Vercel project and the GitHub repo; the new `*.vercel.app` becomes the canonical host.
-2. Set `VITE_SITE_URL=https://<new-host>` in Vercel's project env, redeploy. Sitemap and every canonical
-   update in one build.
-3. Keep the old host serving a **301 to the new one** (`vercel.json` redirects or Vercel's domain
-   settings) so anything already indexed or shared transfers. Without this step, all the `hreflang`
-   work in this plan points at URLs that 404.
-4. Submit the new sitemap in Search Console and leave the redirect in place.
+1. **Rename the GitHub repo first.** GitHub keeps a 301 from the old repo path, so clones and links
+   survive. `gh repo rename dreamystudio-portfolio -R dreamy-studio/ddreamm7-portfolio`, then update the
+   local remote.
+2. **Claim the Vercel name early** — `.vercel.app` subdomains are global and first-come, unclaimed is not
+   reserved. Rename the Vercel project to `dreamystudio`.
+3. **Flip the base and redeploy.** Set `VITE_SITE_URL=https://dreamystudio.vercel.app` in Vercel's project
+   env, redeploy. Canonical, `hreflang`, `og:url` and the sitemap all move in one build.
+4. **Do not assume the old host can redirect.** Renaming a Vercel project releases the old `*.vercel.app`
+   subdomain, and you cannot 301 a hostname you no longer control — verify at the time whether the old
+   URL still resolves. If it does not, anything already indexed points at dead URLs, which is exactly
+   why a **custom domain** (`dreamystudio.dev` / `.com`) is the better long-term canonical: the
+   `.vercel.app` host then becomes an implementation detail and the next rename costs nothing.
+5. Submit the new sitemap in Search Console and keep whatever redirect exists in place.
 
 Do not add `dreamystudio.vercel.app` to this plan's code, sitemap or defaults: the old host is the real
 one today, and a canonical pointing at a host that does not exist is worse than no canonical at all.

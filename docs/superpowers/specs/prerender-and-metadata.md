@@ -140,12 +140,16 @@ locally. `webServer.command` changes; nothing else in the config does.
 Canonical, `hreflang`, `og:url` and the sitemap must share one base. It is a build-time env var read by
 both the app and the sitemap script, with one `resolveSiteUrl()` helper so they cannot disagree.
 
-The project is expected to be renamed to `dreamystudio` / `dreamy-studio` later, at which point the
-production URL becomes `*.vercel.app` under the new name. That rename is **not** this plan's work, and
-nothing here should pre-empt it beyond keeping the base in exactly one place: the fallback is the URL
-that is live *today*, and moving it is an env var plus redirects from the old host (see the plan's
-"Domain rename" appendix). Baking in the future name would break canonical and the sitemap for as long
-as the old host is the real one.
+The rename target is decided, but not applied here: **Vercel project `dreamystudio`**
+(`dreamystudio.vercel.app`), **GitHub repo `dreamystudio-portfolio`** under the `dreamy-studio`
+account. The names are decoupled on purpose — the Vercel name is a public URL and wants to be short,
+the repo name is read in a list of repositories and wants to be explicit. Both were verified
+unclaimed (`DEPLOYMENT_NOT_FOUND` / 404) on 2026-12-09.
+
+That rename is **not** this plan's work, and nothing here should pre-empt it beyond keeping the base in
+exactly one place: the fallback is the URL that is live *today*, and moving it is an env var plus
+redirects from the old host (see the plan's "Domain rename" appendix). Baking in the future name would
+break canonical and the sitemap for as long as the old host is the real one.
 
 **D14. JSON-LD is one `Person` node on the home page only.** Name, job title, URL and the existing
 social links from `src/data/profile.ts`. Per-route `BreadcrumbList` / `Project` nodes need real content
@@ -162,5 +166,6 @@ root, no auto-redirect.** Anything in `archive/` that says otherwise is history.
   faithfully, do not change `es.json` to fit a test).
 - Whether `og:site_name` should read "DreamSpace" (the current `<title>` prefix) or "dreamdev" (the
   `site.title` prefix). The plan uses `site.name`; add the key.
-- The exact future hostname (`dreamystudio.vercel.app` or `dreamy-studio.vercel.app`) — decided at
-  rename time, not now. It arrives as `VITE_SITE_URL`, so no code change comes with it.
+- The exact future hostname is decided: `dreamystudio.vercel.app` (project `dreamystudio`), repo
+  `dreamystudio-portfolio`. It arrives as `VITE_SITE_URL` at rename time, so no code change comes
+  with it.

@@ -63,7 +63,7 @@ Social cards ship title + description only; the 1200×630 images are plan 04's j
 | # | Plan | Why | Depends on |
 |---|---|---|---|
 | 04 | Content & assets | Real case studies in place of the placeholder copy, 16:9 covers, 1200×630 OG cards. Prerendered pages with placeholder prose unfurl badly, so this gates 03's *value* — the plumbing ships without it. | 01 |
-| 05 | Ops | Route-aware pageviews, per-route Core Web Vitals, preview deploys, and the **domain rename** (`ddreamm7-portfolio.vercel.app` → `dreamystudio.vercel.app`: 301 from the old host, `VITE_SITE_URL`, sitemap resubmit — see the appendix in plan 03). | 03 |
+| 05 | Ops | Route-aware pageviews, per-route Core Web Vitals, preview deploys, and the **rename** — repo → `dreamystudio-portfolio`, Vercel project → `dreamystudio` (`dreamystudio.vercel.app`), `VITE_SITE_URL`, sitemap resubmit, custom domain decision. Names are decided and verified unclaimed; see the appendix in plan 03. | 03 |
 
 ## Conventions
 
