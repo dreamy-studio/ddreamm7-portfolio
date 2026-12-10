@@ -14,7 +14,10 @@ const { t } = useI18n()
   >
     <div class="flex flex-col gap-6 sm:gap-10 section-container">
       <div data-reveal>
-        <SectionHeading shimmer>
+        <SectionHeading
+          :level="1"
+          shimmer
+        >
           {{ t('experience.heading') }}
         </SectionHeading>
       </div>

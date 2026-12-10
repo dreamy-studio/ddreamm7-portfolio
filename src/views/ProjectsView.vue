@@ -18,7 +18,10 @@ useScrollReveal(root)
       aria-label="Projects"
     >
       <div class="flex flex-col gap-6 section-container sm:gap-10">
-        <SectionHeading shimmer>
+        <SectionHeading
+          :level="1"
+          shimmer
+        >
           {{ t('projects.heading') }}
         </SectionHeading>
 

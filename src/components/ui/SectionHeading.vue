@@ -1,8 +1,12 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ eyebrow?: string; shimmer?: boolean }>(), {
-  eyebrow: '',
-  shimmer: false,
-})
+withDefaults(
+  defineProps<{ eyebrow?: string; shimmer?: boolean; level?: 1 | 2 | 3 }>(),
+  {
+    eyebrow: '',
+    shimmer: false,
+    level: 2,
+  },
+)
 </script>
 
 <template>
@@ -16,12 +20,13 @@ withDefaults(defineProps<{ eyebrow?: string; shimmer?: boolean }>(), {
         {{ eyebrow }}
       </span>
     </div>
-    <h2
+    <component
+      :is="`h${level}`"
       class="section-heading relative text-2xl font-bold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl"
       :class="{ 'section-heading--shimmer': shimmer }"
     >
       <slot />
-    </h2>
+    </component>
   </div>
 </template>
 
