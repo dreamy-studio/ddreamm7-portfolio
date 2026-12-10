@@ -11,8 +11,14 @@ pnpm 12 and Node 26 — both pinned in `.mise.toml` (`mise install` on a fresh c
 - `pnpm build` — `vue-tsc -b && vite build`; this is the real verification gate (type-check + build)
 - `pnpm type-check` — `vue-tsc --noEmit`
 - `pnpm lint` — ESLint with `--fix`; `pnpm lint:check` — no fix
+- `pnpm test:e2e` — builds, then runs Playwright against `vite preview` on 4173. Locally that is
+  the `desktop` and `mobile` Chromium projects; CI adds `mobile-webkit` (scroll spec only), because
+  the bundled WebKit cannot launch on Arch.
+- **E2E fixtures:** `e2e/fixtures.ts` pins the persisted global state (flavor, accent, locale). New
+  specs import `test`/`expect` from it, never from `@playwright/test` directly.
 
-No tests and no CI exist. After changes run `pnpm lint:check` then `pnpm build`.
+CI (`.github/workflows/ci.yml`) runs `lint:check`, `build` and the Playwright suite on every push
+and pull request. Before committing, run `pnpm lint:check`, `pnpm build` and `pnpm test:e2e`.
 
 ## Conventions / gotchas
 
@@ -24,7 +30,7 @@ No tests and no CI exist. After changes run `pnpm lint:check` then `pnpm build`.
 - **Theming:** a single `--accent` CSS var (overridden at runtime by `useAccent`) is bound to Tailwind utilities via `@theme inline` in `src/style.css` (`bg-accent`, `text-accent-soft`, etc.). Never hardcode accent colors in components. Runtime state for theme/accent/locale is persisted through `@vueuse/core`.
 - **Accent list** lives in `src/data/accents.ts`; the `AccentId` union type is in `src/types/index.ts`. Add/remove accents in both files.
 - **Routing:** route table lives in `src/router/routes.ts`. `/` is the deck (`HomeView` + `src/components/sections/HeroSection.vue`, `AboutSection.vue`) — `meta: { deck: true }` enables `useDeckSnap` (`scroll-snap-type: y proximity` on `<html>` via the `is-deck` class, desktop only, per D3). Every other route is `meta: { deck: false }` and scrolls as a normal page. To add a route: add it in `src/router/routes.ts` and create a view under `src/views/`. After a client-side navigation focus moves to `<main id="main" tabindex="-1">`.
-- **History mode:** `createWebHistory` needs the catch-all rewrite in `vercel.json` (`/(.*)` → `/index.html`) or a hard refresh on `/projects/alpha` 404s at the edge. `scrollBehavior` in `src/router/index.ts` restores saved positions on Back/Forward, scrolls `#hash` targets below the sticky header (measured `--header-h`, `smooth` unless reduced motion), and otherwise resets to top. Header/footer links are `<RouterLink>`s; the header highlight comes from `useActiveSection(['hero', 'about'])` passed down by `AppLayout`.
+- **History mode:** `createWebHistory` needs the catch-all rewrite in `vercel.json` (`/(.*)` → `/index.html`) or a hard refresh on `/projects/alpha` 404s at the edge. `scrollBehavior` in `src/router/index.ts` restores saved positions on Back/Forward, scrolls `#hash` targets below the sticky header (measured `--header-h`, `smooth` unless reduced motion), and otherwise resets to top. `index.html` pins `history.scrollRestoration = 'manual'` before any module loads so the browser cannot race the router's restoration — do not remove it. Header/footer links are `<RouterLink>`s; the header highlight comes from `useActiveSection(['hero', 'about'])` passed down by `AppLayout`.
 - **Scroll reveals:** `useScrollReveal(root, options?)` (GSAP ScrollTrigger.batch on `[data-reveal]`) drives section reveals and respects `prefers-reduced-motion`. Use `data-reveal` on elements that should animate in. Gate GSAP/JS effects behind `useReducedMotion`.
 - **Ambient motion:** `useAmbientLoop(isActive, setup)` starts/stops a setup/teardown pair and automatically respects `prefers-reduced-motion`. Use it for looping GSAP tween work when needed.
 - **Content/data edits** go in `src/data/*.ts` (`profile.ts`, `projects.ts`, `skills.ts`, `experience.ts`, `accents.ts`) plus the matching locale files — not in components.
