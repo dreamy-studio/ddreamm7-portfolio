@@ -39,15 +39,16 @@ export function useLocale() {
 
   function apply(value: SupportedLocale) {
     globalLocale.value = value
-    document.documentElement.lang = value
+    if (typeof document !== 'undefined') document.documentElement.lang = value
     try {
-      localStorage.setItem(STORAGE_KEY, value)
+      if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEY, value)
     } catch {
       /* ignore */
     }
   }
 
   function refreshDocumentMeta() {
+    if (typeof document === 'undefined') return
     const meta = document.querySelector('meta[name="description"]')
     if (meta) meta.setAttribute('content', i18n.global.t('site.description'))
     document.title = i18n.global.t('site.title')
