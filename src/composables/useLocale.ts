@@ -2,20 +2,21 @@ import { ref, watch, type WritableComputedRef } from 'vue'
 import { i18n } from '@/i18n'
 import type { SupportedLocale } from '@/i18n/types'
 import { SUPPORTED_LOCALES } from '@/i18n/types'
+import { isBrowser } from './isBrowser'
 
 const STORAGE_KEY = 'dreamdev:locale'
 
 const locale = ref<SupportedLocale>('en')
 
 function detectInitial(): SupportedLocale {
-  if (typeof localStorage !== 'undefined') {
+  if (isBrowser) {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved && (SUPPORTED_LOCALES as readonly string[]).includes(saved)) {
       return saved as SupportedLocale
     }
-  }
-  if (typeof navigator !== 'undefined') {
-    return navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en'
+    if (typeof navigator !== 'undefined') {
+      return navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en'
+    }
   }
   return 'en'
 }
@@ -39,16 +40,17 @@ export function useLocale() {
 
   function apply(value: SupportedLocale) {
     globalLocale.value = value
-    if (typeof document !== 'undefined') document.documentElement.lang = value
+    if (!isBrowser) return
+    document.documentElement.lang = value
     try {
-      if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEY, value)
+      localStorage.setItem(STORAGE_KEY, value)
     } catch {
       /* ignore */
     }
   }
 
   function refreshDocumentMeta() {
-    if (typeof document === 'undefined') return
+    if (!isBrowser) return
     const meta = document.querySelector('meta[name="description"]')
     if (meta) meta.setAttribute('content', i18n.global.t('site.description'))
     document.title = i18n.global.t('site.title')

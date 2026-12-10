@@ -1,9 +1,11 @@
 import type { RouterOptions } from 'vite-ssg'
 import { routes } from './routes'
+import { isBrowser } from '@/composables/isBrowser'
 
 export const routerOptions: RouterOptions = {
   routes,
   scrollBehavior(to, _from, savedPosition) {
+    if (!isBrowser) return { top: 0 }
     if (savedPosition) return savedPosition
     if (to.hash) {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
