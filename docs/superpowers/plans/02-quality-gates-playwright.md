@@ -264,7 +264,7 @@ On the `<article>` root of `ProjectCard.vue` (D5). Nothing else changes.
 import { test, expect } from './fixtures'
 
 const routes = [
-  { path: '/', heading: /dream/i },
+  { path: '/', heading: /hi, i'm/i },
   { path: '/skills', heading: /skills/i },
   { path: '/projects', heading: /projects/i },
   { path: '/projects/alpha', heading: /project alpha/i },
