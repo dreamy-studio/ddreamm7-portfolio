@@ -1,9 +1,9 @@
 # Quality Gates (Playwright) — Design
 
-**Status:** planned
+**Status:** archived — landed in `main`
 **Date:** 2026-12-08
 **Repo:** `ddreamm7-portfolio`
-**Plan:** `docs/superpowers/plans/02-quality-gates-playwright.md`
+**Plan:** `docs/superpowers/archive/plans/02-quality-gates-playwright.md`
 
 ## Intent
 

@@ -8,7 +8,7 @@
 
 **Tech Stack:** Playwright (`@playwright/test`), pnpm 12.28.0, Node 26, Vite 8 (`vite preview`), GitHub Actions.
 
-**Spec:** `docs/superpowers/specs/quality-gates-playwright.md` — read it first; decisions D1–D8 are referenced by number below.
+**Spec:** `docs/superpowers/archive/specs/quality-gates-playwright.md` — read it first; decisions D1–D8 are referenced by number below.
 
 **Prerequisite:** plan `01-native-scroll-nav-and-routing` is complete and committed. This suite tests its behaviour; do not start it on the old slide-stage site.
 

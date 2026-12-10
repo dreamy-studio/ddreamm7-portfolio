@@ -1,9 +1,9 @@
 # Native Scroll Navigation & Routing — Design
 
-**Status:** approved in conversation (mechanics + deck contents confirmed by the user)
+**Status:** archived — landed in `main`
 **Date:** 2026-12-08
 **Repo:** `ddreamm7-portfolio`
-**Plan:** `docs/superpowers/plans/01-native-scroll-nav-and-routing.md`
+**Plan:** `docs/superpowers/archive/plans/01-native-scroll-nav-and-routing.md`
 
 ## Intent
 

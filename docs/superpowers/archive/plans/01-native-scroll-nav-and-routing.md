@@ -8,7 +8,7 @@
 
 **Tech Stack:** Vue 3.5 `<script setup>`, Vite 8, TypeScript 6 (strict), Tailwind CSS v4, GSAP 3 + ScrollTrigger plugin, vue-router 4, vue-i18n 11, pnpm 11.22.0, Node 24.
 
-**Spec:** `docs/superpowers/specs/native-scroll-nav-and-routing.md` — read it first; decisions D1–D14 are referenced by number below.
+**Spec:** `docs/superpowers/archive/specs/native-scroll-nav-and-routing.md` — read it first; decisions D1–D14 are referenced by number below.
 
 ## Global Constraints
 

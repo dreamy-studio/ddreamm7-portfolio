@@ -34,6 +34,7 @@ and pull request. Before committing, run `pnpm lint:check`, `pnpm build` and `pn
 - **Scroll reveals:** `useScrollReveal(root, options?)` (GSAP ScrollTrigger.batch on `[data-reveal]`) drives section reveals and respects `prefers-reduced-motion`. Use `data-reveal` on elements that should animate in. Gate GSAP/JS effects behind `useReducedMotion`.
 - **Ambient motion:** `useAmbientLoop(isActive, setup)` starts/stops a setup/teardown pair and automatically respects `prefers-reduced-motion`. Use it for looping GSAP tween work when needed.
 - **Content/data edits** go in `src/data/*.ts` (`profile.ts`, `projects.ts`, `skills.ts`, `experience.ts`, `accents.ts`) plus the matching locale files — not in components.
+- **Planning docs start at `docs/superpowers/README.md`** — the status board. `plans/` and `specs/` hold live work only; landed plans live under `archive/`. Never execute anything from `archive/`.
 
 ## Version expectations
 

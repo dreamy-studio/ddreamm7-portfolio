@@ -1,90 +1,104 @@
 # Plans
 
-The single entry point for planning docs in this repo. A fresh session, a subagent, or a worktree
-should be able to start here and know what to do next without being told.
+The single source of truth for what is planned, what is in flight, and what already shipped.
+A fresh session, a subagent, or a worktree starts here and knows what to do next without asking.
 
-## Layout
+## Where things live
 
 ```
 docs/superpowers/
-├── README.md      ← you are here; the status board
-├── specs/         ← the "why": one design doc per plan, decisions numbered
-├── plans/         ← the "what": ordered, task-by-task implementation plans
-└── archive/       ← plans that landed; kept for history, not for execution
+├── README.md      ← you are here: status board + how to run a plan
+├── plans/         ← LIVE plans only (empty = nothing queued)
+├── specs/         ← specs for LIVE plans only (empty = nothing queued)
+└── archive/
+    ├── plans/     ← plans that landed; history, never execute these
+    └── specs/     ← the decision record behind those plans
 ```
 
-Rules:
+**The rule: if a file is in `plans/` or `specs/`, it is live. Anything under `archive/` is
+finished** — readable for history and the reasoning behind a decision, never for execution.
 
-1. **`NN-` is execution order, not a date.** The prefix encodes the dependency chain. Dates live in
-   git history and in the table below.
-   **`00-` is preflight**: work that must land before any numbered plan, and before a `planned` plan
-   is what "next" means. One `00` at a time. It exists so a prerequisite that arrives after a plan is
-   already in flight does not force a renumber of that in-flight plan.
-2. **One spec, one plan, same stem.** `specs/prerender-and-metadata.md` pairs with
-   `plans/03-prerender-and-metadata.md`. A plan never argues from a spec that isn't there.
-3. **Archive on completion.** `git mv plans/NN-….md archive/`, flip the row. The active list stays
-   short; the history stays intact.
-4. **`AGENTS.md` points at this README, never at a filename** — so nothing rots when a plan moves.
+Both `plans/` and `specs/` are currently empty. The next plan (03) has not been written yet.
 
-## Status
+## Where the project stands
 
-| # | Plan | Spec | Status | Depends on | Size |
-|---|---|---|---|---|---|
-| 00 | [Dependency refresh](plans/00-dependency-refresh.md) | [spec](specs/dependency-refresh.md) | `done` — merged to `main`; F1–F3 closed | — | 9 tasks |
-| 01 | [Native scroll nav & routing](archive/01-native-scroll-nav-and-routing.md) | [spec](specs/native-scroll-nav-and-routing.md) | `archived` — merged to `main`, gate green | 00 | 10 tasks |
-| 02 | [Quality gates (Playwright)](archive/02-quality-gates-playwright.md) | [spec](specs/quality-gates-playwright.md) | `archived` — merged to `main`, CI green (67 tests; WebKit on CI only) | 01 | 8 tasks |
+Live site: Vue 3 SPA, history mode, six routes plus a catch-all 404.
 
-Planned, not yet written — see the notes at the bottom:
+| Area | State |
+|---|---|
+| Deck + scroll | Native document scroll, GSAP reveals, desktop-only proximity snap. No scroll hijacking. |
+| Routing | `/`, `/skills`, `/projects`, `/projects/:slug`, `/experience`, `/contact`, in-place 404. |
+| Theming | Catppuccin flavors, runtime accent, `en`/`es` locales — all persisted, all applied before mount. |
+| Tests | Playwright, six specs. 59 passed / 8 skipped in CI across three projects. |
+| CI | `.github/workflows/ci.yml`: lint → build → Playwright on every push to `main` and every PR. |
+| **Not done** | Prerender, SEO metadata, sitemap, real 404 status, route-aware analytics. |
 
-| # | Plan | Depends on | Size |
+Known gaps that the roadmap below exists to close:
+
+- The site is client-rendered only. Crawlers get an empty shell, every route shares one `<title>`,
+  and there are no OG cards. `vercel.json` still rewrites everything to `index.html`.
+- Five `TODO: replace placeholder copy` blocks remain in each of `src/i18n/locales/{en,es}.json`,
+  and project covers are placeholders.
+- `@vercel/analytics` reports one page, because there is only ever one document request.
+
+## Landed
+
+| # | Plan | Delivered | Merged |
 |---|---|---|---|
-| 03 | Prerender & metadata (vite-ssg, `@unhead/vue`, sitemap, hreflang) | 01, 04 (OG art) | 2–3 days |
-| 04 | Content & assets (real case studies, covers, OG cards) | 01 | content-paced |
-| 05 | Ops (route-aware analytics, CWV, preview deploys, 404) | 03 | ~half day |
+| 00 | [Dependency refresh](archive/plans/00-dependency-refresh.md) · [spec](archive/specs/dependency-refresh.md) | pnpm 12.28.0, Node 26 (`.mise.toml`), pinned ranges, VueUse 15, vue-router 5, TypeScript held at `~6.0.3` with the reason documented in `AGENTS.md` | `main` |
+| 01 | [Native scroll nav & routing](archive/plans/01-native-scroll-nav-and-routing.md) · [spec](archive/specs/native-scroll-nav-and-routing.md) | Router shell, deck on `/`, four content routes, project detail page, history restore, focus management | `main` |
+| 02 | [Quality gates (Playwright)](archive/plans/02-quality-gates-playwright.md) · [spec](archive/specs/quality-gates-playwright.md) | Six Playwright specs, pinned-state fixture, CI workflow. WebKit runs in CI only (D2) — its bundle links against libs Arch does not ship | `main`, CI green |
 
-Execution order note: **03 needs 04's covers to be worth shipping.** Either 04 runs first, or 03
-ships with title-only OG cards and gets upgraded afterwards.
+## Next — not yet written
 
-Sequencing note (history): 00 ran before 01 resumed, because 01 introduced `vue-router` — one of the
-four majors in 00. 02 stays dependent on 01.
+| # | Plan | Why | Depends on |
+|---|---|---|---|
+| 03 | Prerender & metadata | `vite-ssg` + `@unhead/vue`: per-route title/description/OG/canonical into static HTML, `sitemap.xml`, `robots.txt`, JSON-LD, real 404 status, drop the SPA rewrite. Open decision: `/en/…` + `/es/…` prefixes with `hreflang`, or single-locale prerender with client-side swap. | 01, and 04 for OG art |
+| 04 | Content & assets | Real case studies in place of the placeholder copy, 16:9 covers, 1200×630 OG cards. Prerendered pages with placeholder prose unfurl badly, so this gates 03's value. | 01 |
+| 05 | Ops | Route-aware pageviews, per-route Core Web Vitals, preview deploys, whatever 404 handling Vercel needs once prerender replaces the rewrite. | 03 |
+
+**Ordering:** 04 before 03 is the honest sequence — 03's whole payoff is unfurlable, indexable pages,
+and placeholder copy defeats that. 03 can ship with title-only OG cards if needed and be upgraded
+after 04.
+
+## Conventions
+
+1. **`NN-` is execution order, not a date.** Dates live in git history. **`00-` is preflight**: work
+   that must land before any numbered plan. One `00` at a time, so a late-arriving prerequisite does
+   not force a renumber of an in-flight plan.
+2. **One spec, one plan, same stem.** `specs/prerender-and-metadata.md` pairs with
+   `plans/03-prerender-and-metadata.md`. A plan never argues from a spec that is not there.
+3. **Archive on completion.** `git mv plans/NN-….md archive/plans/` and
+   `git mv specs/<stem>.md archive/specs/`, then update the rows above. The live folders stay short.
+4. **`AGENTS.md` points at this README, never at a filename**, so nothing rots when a plan moves.
 
 ## Start here
 
-Give a fresh agent this, and only this:
+Hand a fresh agent this, and only this:
 
 ```
-Read these first, in this order:
-1. docs/superpowers/README.md            (status board — if a `00-` plan is `planned`, run it first;
-                                          otherwise pick the lowest-numbered `planned` plan)
+Read, in this order:
+1. docs/superpowers/README.md            (status board — if plans/ is empty, there is no work queued;
+                                          do not invent one)
 2. docs/superpowers/specs/<stem>.md      (the why; decisions D1–Dn)
 3. docs/superpowers/plans/NN-<stem>.md   (the what; implement tasks in order)
 
-Use the executing-plans skill and implement the tasks in order, in place,
-on a branch named after the plan.
+Use the executing-plans skill and implement the tasks in order, in place, on a
+branch named after the plan.
 
 Contract:
 - One commit per task, with the message from the task block.
-- Gate every task on the gate the plan states (default: `pnpm lint:check && pnpm build`).
-  Never report a task complete without it passing; paste the tail of the output.
+- Gate every task on the gate the plan states. The repo default is
+  `pnpm lint:check && pnpm build`; since plan 02 it also includes `pnpm test:e2e`
+  (which builds before it tests — never run bare `playwright test`, it tests a
+  stale dist/). Paste the tail of the output.
 - Run the task's manual checks against `pnpm dev`, and say what you observed.
 - Stop and report at any checkpoint the plan marks.
 - No scope beyond the plan.
 - If a step contradicts the code you find, stop and ask. Do not improvise.
+- Merge fast-forward only, one commit per task. Archive the plan and flip the
+  rows above in the merging commit.
 ```
 
 For deeper isolation use `subagent-driven-development`: dispatch one subagent per task, giving it
 only that task's block plus the plan's **Interfaces** section and the spec path.
-
-## Planned, not yet written
-
-- **03 Prerender & metadata.** `vite-ssg` with `ssgOptions.dirStyle: 'nested'` prerenders the
-  vue-router routes; `@unhead/vue`'s `useHead()` emits per-route title/description/OG/canonical into
-  the static HTML; add `sitemap.xml`, `robots.txt`, JSON-LD, a real 404 status, and drop the
-  `vercel.json` SPA rewrite. Open decision: `/en/…` and `/es/…` locale prefixes + `hreflang`, or a
-  single-locale prerender with client-side swap.
-- **04 Content & assets.** Replace the five `TODO: replace placeholder copy` blocks in
-  `src/i18n/locales/{en,es}.json` with real case studies, plus real covers (16:9) and 1200×630 OG
-  cards per project. Prerendered pages with placeholder prose unfurl badly, so this gates 03's value.
-- **05 Ops.** `@vercel/analytics` currently reports a single page; after 03 it needs route-aware
-  pageviews, per-route Core Web Vitals, and whatever 404 handling Vercel needs once prerender
-  replaces the rewrite.

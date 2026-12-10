@@ -1,9 +1,9 @@
 # Dependency Refresh — Design
 
-**Status:** planned
+**Status:** archived — landed in `main`
 **Date:** 2026-12-08
 **Repo:** `ddreamm7-portfolio`
-**Plan:** `docs/superpowers/plans/00-dependency-refresh.md`
+**Plan:** `docs/superpowers/archive/plans/00-dependency-refresh.md`
 
 ## Intent
 

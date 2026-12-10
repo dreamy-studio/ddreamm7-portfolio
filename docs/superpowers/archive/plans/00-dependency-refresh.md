@@ -8,7 +8,7 @@
 
 **Tech Stack:** pnpm 12.28.0, Node 26 (LTS), Vue 3.5, Vite 8, TypeScript 6 or 7 (decided in Task 5), vue-tsc 3.4, ESLint 10.
 
-**Spec:** `docs/superpowers/specs/dependency-refresh.md` — read it first; decisions D1–D12 are referenced by number below.
+**Spec:** `docs/superpowers/archive/specs/dependency-refresh.md` — read it first; decisions D1–D12 are referenced by number below.
 
 **Runs before:** plan `01-native-scroll-nav-and-routing`, which is currently paused mid-Task-3 with uncommitted work. Task 0 parks that work; Task 7 brings it forward.
 
