@@ -31,8 +31,8 @@ Rules:
 | # | Plan | Spec | Status | Depends on | Size |
 |---|---|---|---|---|---|
 | 00 | [Dependency refresh](plans/00-dependency-refresh.md) | [spec](specs/dependency-refresh.md) | `done` — merged to `main`; F1–F3 closed | — | 9 tasks |
-| 01 | [Native scroll nav & routing](plans/01-native-scroll-nav-and-routing.md) | [spec](specs/native-scroll-nav-and-routing.md) | `done` — 11 commits on `feat/native-scroll-nav`, gate green, **not yet merged** | 00 | 10 tasks |
-| 02 | [Quality gates (Playwright)](plans/02-quality-gates-playwright.md) | [spec](specs/quality-gates-playwright.md) | `planned` — needs a drift pass before dispatch (see its Review Focus) | 01 | 8 tasks |
+| 01 | [Native scroll nav & routing](archive/01-native-scroll-nav-and-routing.md) | [spec](specs/native-scroll-nav-and-routing.md) | `archived` — merged to `main`, gate green | 00 | 10 tasks |
+| 02 | [Quality gates (Playwright)](plans/02-quality-gates-playwright.md) | [spec](specs/quality-gates-playwright.md) | `in progress` — active plan; drift pass done 2026-12-09 | 01 | 8 tasks |
 
 Planned, not yet written — see the notes at the bottom:
 
@@ -45,10 +45,8 @@ Planned, not yet written — see the notes at the bottom:
 Execution order note: **03 needs 04's covers to be worth shipping.** Either 04 runs first, or 03
 ships with title-only OG cards and gets upgraded afterwards.
 
-Sequencing note: **00 runs before 01 resumes.** Plan 01 is paused mid-Task-3 with uncommitted work,
-and it is the plan that adds `vue-router` — one of the four majors in 00. Doing the bump first makes
-that hop a one-line change; 00's Task 0 parks the paused work on `feat/native-scroll-nav` and Task 7
-rebases it. 02 stays dependent on 01.
+Sequencing note (history): 00 ran before 01 resumed, because 01 introduced `vue-router` — one of the
+four majors in 00. 02 stays dependent on 01.
 
 ## Start here
 
