@@ -49,17 +49,21 @@ Known gaps that the roadmap below exists to close:
 | 01 | [Native scroll nav & routing](archive/plans/01-native-scroll-nav-and-routing.md) · [spec](archive/specs/native-scroll-nav-and-routing.md) | Router shell, deck on `/`, four content routes, project detail page, history restore, focus management | `main` |
 | 02 | [Quality gates (Playwright)](archive/plans/02-quality-gates-playwright.md) · [spec](archive/specs/quality-gates-playwright.md) | Six Playwright specs, pinned-state fixture, CI workflow. WebKit runs in CI only (D2) — its bundle links against libs Arch does not ship | `main`, CI green |
 
+## In flight
+
+| # | Plan | Spec | Status | Depends on | Size |
+|---|---|---|---|---|---|
+| 03 | [Prerender & metadata](plans/03-prerender-and-metadata.md) | [spec](specs/prerender-and-metadata.md) | `planned` — written 2026-12-09, not started | 01 | 8 tasks |
+
+Locale paths are decided in the spec (D2/D3): **English at `/`, Spanish at `/es/…`**, no auto-redirect.
+Social cards ship title + description only; the 1200×630 images are plan 04's job.
+
 ## Next — not yet written
 
 | # | Plan | Why | Depends on |
 |---|---|---|---|
-| 03 | Prerender & metadata | `vite-ssg` + `@unhead/vue`: per-route title/description/OG/canonical into static HTML, `sitemap.xml`, `robots.txt`, JSON-LD, real 404 status, drop the SPA rewrite. Open decision: `/en/…` + `/es/…` prefixes with `hreflang`, or single-locale prerender with client-side swap. | 01, and 04 for OG art |
-| 04 | Content & assets | Real case studies in place of the placeholder copy, 16:9 covers, 1200×630 OG cards. Prerendered pages with placeholder prose unfurl badly, so this gates 03's value. | 01 |
+| 04 | Content & assets | Real case studies in place of the placeholder copy, 16:9 covers, 1200×630 OG cards. Prerendered pages with placeholder prose unfurl badly, so this gates 03's *value* — the plumbing ships without it. | 01 |
 | 05 | Ops | Route-aware pageviews, per-route Core Web Vitals, preview deploys, whatever 404 handling Vercel needs once prerender replaces the rewrite. | 03 |
-
-**Ordering:** 04 before 03 is the honest sequence — 03's whole payoff is unfurlable, indexable pages,
-and placeholder copy defeats that. 03 can ship with title-only OG cards if needed and be upgraded
-after 04.
 
 ## Conventions
 
