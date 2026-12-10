@@ -334,7 +334,13 @@ test('no listener prevents wheel defaults', async ({ page }) => {
     let hit = false
     const spy = (e: WheelEvent) => { hit = e.defaultPrevented }
     window.addEventListener('wheel', spy, true)
-    window.dispatchEvent(new WheelEvent('wheel', { deltaY: 300, cancelable: true, bubbles: true }))
+    // Dispatch from a real element, not from `window`. A wheel event fired
+    // directly on `window` has a propagation path of just `window`, so a
+    // hijack registered on `document` or `body` — which is how they are
+    // actually written — would never run and this test would pass anyway.
+    document.body.dispatchEvent(
+      new WheelEvent('wheel', { deltaY: 300, cancelable: true, bubbles: true }),
+    )
     window.removeEventListener('wheel', spy, true)
     return hit
   })
@@ -377,6 +383,8 @@ test('deck offers a way forward from About', async ({ page }) => {
 
 Temporarily add to `HomeView.vue`'s `onMounted`: `document.addEventListener('wheel', (e) => e.preventDefault(), { passive: false })`.
 Run `pnpm test:e2e -- scroll.spec.ts`. Expected: **`no listener prevents wheel defaults` fails in both projects**; remove the listener and confirm green.
+
+This step is also a check on the probe itself: it registers on `document`, so if the test still passes, the event is not reaching the listener — fix the dispatch target, do not weaken the assertion.
 
 - [ ] **Step 3: Prove the mobile snap test has teeth**
 
