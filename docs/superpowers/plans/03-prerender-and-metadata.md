@@ -38,8 +38,28 @@ export function createI18nInstance(locale: SupportedLocale): I18n
 
 ---
 
-## Prerequisites
+## Drift log (2026-12-09)
 
+Corrections discovered while executing. These override the task text above where they conflict.
+
+1. **Task 1 absorbed part of Task 2.** `vite-ssg build` crashed on `document` / `localStorage` in
+   `useTheme`, `useAccent`, `useLocale` and `useDeckSnap`. Minimal `typeof … !== 'undefined'` guards
+   landed in `4aacd1f` to unblock the build. Task 2 therefore *formalises* them behind `isBrowser`
+   rather than introducing them — its hydration spec and teeth check are unchanged and still required.
+2. **`RouterOptions` is imported from `vite-ssg`, not `vue-router`.** `vue-router`'s `RouterOptions`
+   requires `history`, which `ViteSSG` injects; `vite-ssg` exports the `PartialKeys<…, 'history'>`
+   variant. Do not "correct" this import back.
+3. **Prerendered titles are double-escaped.** `dist/index.html` ships
+   `<title>DreamSpace — Game Programmer &amp;amp; Frontend Web Developer</title>`: vite-ssg parses the
+   `index.html` template without decoding entities, then serialises escaped. Task 4 removes that static
+   title, but **the same pipeline now handles unhead's `<title>`**, and the home title contains a bare
+   `&`. Task 4 must assert the exact string in raw HTML (`Game Programmer &amp; Frontend`, one `&amp;`)
+   and via `expect(page).toHaveTitle(...)` in the browser. A `/dream/i` matcher would not notice.
+4. **`scrollBehavior` is still unguarded and still passes the build** — vite-ssg does not appear to call
+   it during prerender. Guard it in Task 2 anyway; it is three lines and the failure would be
+   environment-dependent.
+
+## Prerequisites
 - `main` is at `5c2d713` (plan 02 archived). Branch: `feat/prerender-and-metadata`.
 - `pnpm lint:check && pnpm build && pnpm test:e2e` is green: **55 passed, 7 skipped** locally.
 - `pnpm test:e2e` builds first. **Never run bare `playwright test`** — it tests a stale `dist/`.
