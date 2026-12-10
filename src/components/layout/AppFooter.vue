@@ -9,7 +9,8 @@ defineProps<{
 }>()
 
 const { t } = useI18n()
-const year = new Date().getFullYear()
+// Build-time constant, not `new Date()`: see src/build-env.d.ts.
+const year = __BUILD_YEAR__
 
 const root = useTemplateRef<HTMLElement>('root')
 

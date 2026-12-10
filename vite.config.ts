@@ -6,6 +6,11 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [vue(), tailwindcss()],
+  // Baked into both the prerendered HTML and the client bundle, so the footer
+  // year cannot differ between the server render and hydration.
+  define: {
+    __BUILD_YEAR__: JSON.stringify(String(new Date().getFullYear())),
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
