@@ -12,6 +12,7 @@ const linkClass =
 
 <template>
   <article
+    data-testid="project-card"
     class="border-ctp-surface1 bg-ctp-mantle/40 hover:border-accent flex flex-col overflow-hidden rounded-2xl border transition-colors"
   >
     <div class="bg-ctp-crust relative aspect-video w-full overflow-hidden">
