@@ -61,9 +61,16 @@ CI job that runs it.
 with touch, built-in `webServer`, parallel workers, and it is the library the ecosystem maintains
 most actively.
 
-**D2. Two projects, not a matrix.** `desktop` = Desktop Chrome at 1280×800; `mobile` = `devices['iPhone 13']`
-(WebKit, 390×664, touch). Everything else (Firefox, tablets) is out of scope until it is a real
-problem.
+**D2. Two projects locally, a third in CI.** `desktop` = Desktop Chrome at 1280×800; `mobile` =
+`devices['iPhone 13']` with `browserName: 'chromium'` (390×664, DPR 3, `hasTouch`, iOS UA — same
+emulation, different engine). WebKit cannot launch on Omarchy/Arch: Playwright's bundle is linked
+against Ubuntu 24.04's `libicu74`, `libxml2.so.2`, `libjxl0.8`, `libbacktrace.so.0`, while Arch ships
+`icu 78`, `libjxl 0.13` — a soname gap that widens with every rolling update on either side. So
+WebKit is added **only under CI**, where `ubuntu-latest` has the expected library set, and scoped with
+`testMatch: /scroll\.spec\.ts$/` to the one spec where the engine changes the answer (snap and the
+`defaultPrevented` probe). Firefox, tablets, and a full 3-engine matrix stay out of scope until they
+are a real problem. Reproducing a WebKit failure locally is a one-off `podman run ... :v1.65.2-noble`,
+not a gate.
 
 **D3. Test the built site, never the dev server.** `webServer` runs `pnpm preview --port 4173`; the
 `test:e2e` script runs `pnpm build` first. This tests the CSS as pruned, the bundle as split, and the

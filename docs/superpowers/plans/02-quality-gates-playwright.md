@@ -50,7 +50,7 @@ test fail for a reason that is not the test's fault.
 
 - pnpm only. Every task's gate is `pnpm lint:check && pnpm build && pnpm test:e2e`.
 - Test the **built** site: `pnpm preview --port 4173`. Never `pnpm dev` (D3).
-- Two projects only: `desktop` and `mobile`. Nothing else (D2).
+- Two projects locally (`desktop`, `mobile`); the third (`mobile-webkit`) exists only under `CI` and only runs `scroll.spec.ts`. Nothing else (D2).
 - `localStorage` must be pinned before first paint — `page.addInitScript`, never `page.evaluate` after `goto` (D4).
 - `mouse.wheel` assertions run in the `desktop` project only (D6b).
 - No screenshot/visual assertions in this plan (non-goal).
@@ -101,7 +101,7 @@ export const test: typeof base.extend<...>   // page fixture pins localStorage
 export { expect }
 
 // playwright.config.ts
-// projects: [{ name: 'desktop' }, { name: 'mobile' }]
+// projects: desktop, mobile, and mobile-webkit (CI only, scroll.spec.ts)
 // use.baseURL === 'http://localhost:4173'
 ```
 
@@ -178,10 +178,21 @@ export default defineConfig({
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
-    { name: 'mobile', use: { ...devices['iPhone 13'] } },
+    { name: 'mobile', use: { ...devices['iPhone 13'], browserName: 'chromium' } },
+    // WebKit's bundled libs are Ubuntu-24.04-linked (libicu74, libjxl0.8);
+    // Arch ships icu 78 / jxl 0.13, so it cannot launch on this machine.
+    // CI's ubuntu image has the right set, so the engine that matters for
+    // iPhones is covered where it can actually run (D2).
+    ...(CI
+      ? [{ name: 'mobile-webkit', testMatch: /scroll\.spec\.ts$/, use: { ...devices['iPhone 13'] } }]
+      : []),
   ],
 })
 ```
+
+`browserName: 'chromium'` is not optional: `devices['iPhone 13']` sets `defaultBrowserType: 'webkit'`, so omitting it re-breaks the local gate. The descriptor still provides the 390×664 viewport, DPR 3, `hasTouch` and the iOS UA.
+
+`const CI = !!process.env.CI` is declared once at the top of the file and reused by `retries`, `reporter` and `forbidOnly`.
 
 `reducedMotion: 'reduce'` at config level is deliberate (D4): every spec gets deterministic, animation-free assertions, and `motion.spec.ts` restates it for self-documentation.
 
@@ -223,7 +234,7 @@ Append to `.gitignore`: `test-results/`, `playwright-report/`, `blob-report/`, `
 - [ ] **Step 7: Verify**
 
 Run: `pnpm lint:check && pnpm build && pnpm exec playwright test routes.spec.ts`
-Expected: 2 passed (one per project). Then run it with the flavor line temporarily changed to `'latte'` in the fixture and confirm the test **fails** — that proves the fixture is actually pinning state. Revert.
+Expected: 2 passed locally (one per project; CI additionally runs `mobile-webkit`). Then run it with the flavor line temporarily changed to `'latte'` in the fixture and confirm the test **fails** — that proves the fixture is actually pinning state. Revert.
 
 - [ ] **Step 8: Commit**
 
@@ -291,7 +302,7 @@ Every entry uses a level-1 heading because each view has exactly one `<h1>`; if 
 - [ ] **Step 3: Verify**
 
 Run: `pnpm lint:check && pnpm build && pnpm test:e2e -- routes.spec.ts`
-Expected: 18 passed (9 tests × 2 projects).
+Expected: 18 passed (9 tests × 2 local projects).
 
 If `/projects/alpha` fails the heading assertion, check whether plan 01's detail view renders `t('projects.items.alpha.title')` as an `<h1>` — do not weaken the test to `level: 2`.
 
@@ -330,20 +341,21 @@ test('no listener prevents wheel defaults', async ({ page }) => {
   expect(prevented).toBe(false)
 })
 
-test('wheel scrolls the document', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'mouse.wheel is unreliable in WebKit (D6b)')
+test('wheel scrolls the document', async ({ page }) => {
+  test.skip((page) => (page.viewportSize()?.width ?? 0) < 768, 'mouse.wheel is unreliable in WebKit (D6b)')
   await page.goto('/projects')
   await page.mouse.move(400, 400)
   await page.mouse.wheel(0, 600)
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
 })
 
-test('snap is desktop-only', async ({ page }, testInfo) => {
+test('snap is desktop-only', async ({ page }) => {
   await page.goto('/')
   const snap = await page.evaluate(
     () => getComputedStyle(document.documentElement).scrollSnapType,
   )
-  expect(snap).toBe(testInfo.project.name === 'desktop' ? 'y proximity' : 'none')
+  const desktopWidth = (page.viewportSize()?.width ?? 0) >= 768
+  expect(snap).toBe(desktopWidth ? 'y proximity' : 'none')
 })
 
 test('non-deck pages never snap', async ({ page }) => {
@@ -646,7 +658,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint:check
@@ -663,6 +675,8 @@ jobs:
 
 `pnpm/action-setup` reads the pinned `packageManager` field, so no version needs repeating. `pnpm build` runs before the install of browsers so a type error fails fast and cheaply.
 
+CI is where the third project appears: `mobile-webkit` runs `scroll.spec.ts` on the real engine, because `ubuntu-latest` has the `libicu74`/`libjxl0.8` set that Arch does not. That is why this step installs both `chromium` **and** `webkit` while local runs only ever launch Chromium.
+
 - [ ] **Step 2: Document the suite in `AGENTS.md`**
 
 Add two bullets under the commands section: `pnpm test:e2e` (builds, then runs Playwright against `vite preview` on 4173) and the fixture rule — global state is pinned in `e2e/fixtures.ts`; new specs import `test`/`expect` from there, never from `@playwright/test` directly.
@@ -670,9 +684,9 @@ Add two bullets under the commands section: `pnpm test:e2e` (builds, then runs P
 - [ ] **Step 3: Verify**
 
 Run the full gate locally: `pnpm lint:check && pnpm build && pnpm test:e2e`
-Expected: every spec green in both projects; total runtime under ~2 minutes.
+Expected: every spec green in both local projects; total runtime under ~2 minutes.
 
-Then push a branch and confirm the workflow is green; if the WebKit install step is slow, confirm cache hits on subsequent runs.
+Then push a branch and confirm the workflow is green. CI runs three projects (`scroll.spec.ts` additionally on `mobile-webkit`), so the CI test count is higher than the local one — that is expected, not a failure.
 
 - [ ] **Step 4: Commit**
 
