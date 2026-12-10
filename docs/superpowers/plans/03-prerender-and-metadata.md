@@ -68,6 +68,16 @@ Corrections discovered while executing. These override the task text above where
    replaced (Task 2b) with prerender-vs-hydrate comparison, and its teeth check must be the planted
    marker *failing* it.
 
+6. **The `> 200` sanity floor in Task 2b is wrong for `/contact`.** That page's social links are
+   `<a aria-label>` wrapping inline SVG, so they contribute no text and the page collapses to ~161
+   characters. Replaced with "the prerendered text contains the page's own `<h1>`" — route-agnostic and
+   a stronger claim than a length floor.
+7. **The footer rendered `new Date().getFullYear()` at setup.** Prerender bakes the build year, the
+   client computes the current one: identical today, divergent the moment a built artifact outlives New
+   Year, and a genuine hydration mismatch when it does. Fixed by baking `__BUILD_YEAR__` through Vite
+   `define` (`src/build-env.d.ts`), so server and client carry the same literal. Found by the new
+   comparison test, which is the point of having it.
+
 ## Prerequisites
 - `main` is at `5c2d713` (plan 02 archived). Branch: `feat/prerender-and-metadata`.
 - `pnpm lint:check && pnpm build && pnpm test:e2e` is green: **55 passed, 7 skipped** locally.
