@@ -136,9 +136,16 @@ tell the fix from the bug. `scripts/serve-dist.ts` implements the same resolutio
 (`/skills` → `skills.html`, unmatched → `404.html` with status 404) so the 404 contract is executable
 locally. `webServer.command` changes; nothing else in the config does.
 
-**D13. `SITE_URL` comes from `VITE_SITE_URL`, defaulting to `https://dreamystudio.dev`.** Canonical,
-`hreflang`, `og:url` and the sitemap must share one base. It is a build-time env var read by both the
-app and the sitemap script, with one `resolveSiteUrl()` helper so they cannot disagree.
+**D13. `SITE_URL` comes from `VITE_SITE_URL`, defaulting to `https://ddreamm7-portfolio.vercel.app`.**
+Canonical, `hreflang`, `og:url` and the sitemap must share one base. It is a build-time env var read by
+both the app and the sitemap script, with one `resolveSiteUrl()` helper so they cannot disagree.
+
+The project is expected to be renamed to `dreamystudio` / `dreamy-studio` later, at which point the
+production URL becomes `*.vercel.app` under the new name. That rename is **not** this plan's work, and
+nothing here should pre-empt it beyond keeping the base in exactly one place: the fallback is the URL
+that is live *today*, and moving it is an env var plus redirects from the old host (see the plan's
+"Domain rename" appendix). Baking in the future name would break canonical and the sitemap for as long
+as the old host is the real one.
 
 **D14. JSON-LD is one `Person` node on the home page only.** Name, job title, URL and the existing
 social links from `src/data/profile.ts`. Per-route `BreadcrumbList` / `Project` nodes need real content
@@ -155,4 +162,5 @@ root, no auto-redirect.** Anything in `archive/` that says otherwise is history.
   faithfully, do not change `es.json` to fit a test).
 - Whether `og:site_name` should read "DreamSpace" (the current `<title>` prefix) or "dreamdev" (the
   `site.title` prefix). The plan uses `site.name`; add the key.
-- The real production domain, if it is not `dreamystudio.dev` — one env var, no code change.
+- The exact future hostname (`dreamystudio.vercel.app` or `dreamy-studio.vercel.app`) — decided at
+  rename time, not now. It arrives as `VITE_SITE_URL`, so no code change comes with it.

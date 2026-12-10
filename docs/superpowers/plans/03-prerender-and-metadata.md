@@ -26,7 +26,7 @@ export function stripLocale(path: string): string                  // '/es/skill
 export function localizedPath(path: string, locale: SupportedLocale): string
 
 // src/seo/site.ts
-export const SITE_URL_FALLBACK: 'https://dreamystudio.dev'
+export const SITE_URL_FALLBACK: 'https://ddreamm7-portfolio.vercel.app'
 export function resolveSiteUrl(explicit?: string): string          // trims trailing slash
 
 // src/seo/usePageSeo.ts
@@ -626,7 +626,7 @@ page and mention the discipline ("gameplay programming", "frontend"). Project de
 - [ ] **Step 2: Write `src/seo/site.ts`**
 
 ```ts
-export const SITE_URL_FALLBACK = 'https://dreamystudio.dev'
+export const SITE_URL_FALLBACK = 'https://ddreamm7-portfolio.vercel.app'
 
 /** One base for canonical, hreflang, og:url and the sitemap (D13). */
 export function resolveSiteUrl(explicit?: string): string {
@@ -952,7 +952,7 @@ git commit -m "test(e2e): pin prerendered content, metadata and sitemap"
   `scripts/serve-dist.ts` (clean URLs, real 404), **not** `vite preview`.
 - A new bullet under conventions: locale is the URL prefix (`/es/…`), derived via `Route.alias`; never
   add a `:locale` param or duplicate route names. `SITE_URL` comes from `VITE_SITE_URL`
-  (default `https://dreamystudio.dev`).
+  (default `https://ddreamm7-portfolio.vercel.app`).
 - A new bullet: page metadata is `usePageSeo()` in `AppLayout` + `seo.*` keys in the locale files;
   never write `document.title` by hand.
 - A new bullet: SSR safety — anything touching `window`/`document`/`localStorage` at module scope or in
@@ -993,3 +993,30 @@ git commit -m "docs: describe prerender, locale urls and the static preview serv
    through to the English 404 — that is an acceptable outcome, and it is a decision to record.
 4. **`vite preview` divergence.** `scripts/serve-dist.ts` is now the only local server. If a page works
    in dev but 404s in `pnpm preview`, the output filename is wrong — read `ls dist`, not the spec.
+
+## Appendix: domain rename (deliberately not in this plan)
+
+The project will be renamed to `dreamystudio` / `dreamy-studio`, and the production URL will move from
+`ddreamm7-portfolio.vercel.app` to a `*.vercel.app` under the new name. Nothing in this plan should
+pre-empt that, and nothing in this plan should make it harder.
+
+What plan 03 guarantees so the rename stays cheap:
+
+- One base URL, in `src/seo/site.ts`, read through `resolveSiteUrl()`. Canonical, `hreflang`, `og:url`
+  and `sitemap.xml` all derive from it.
+- Every absolute URL in the build comes from that base — there is no second hardcoded host anywhere.
+- The base is `VITE_SITE_URL`, which Vercel serves into the build without a code change.
+
+When the rename happens (its own small task, not now):
+
+1. Rename the Vercel project and the GitHub repo; the new `*.vercel.app` becomes the canonical host.
+2. Set `VITE_SITE_URL=https://<new-host>` in Vercel's project env, redeploy. Sitemap and every canonical
+   update in one build.
+3. Keep the old host serving a **301 to the new one** (`vercel.json` redirects or Vercel's domain
+   settings) so anything already indexed or shared transfers. Without this step, all the `hreflang`
+   work in this plan points at URLs that 404.
+4. Submit the new sitemap in Search Console and leave the redirect in place.
+
+Do not add `dreamystudio.vercel.app` to this plan's code, sitemap or defaults: the old host is the real
+one today, and a canonical pointing at a host that does not exist is worse than no canonical at all.
+
