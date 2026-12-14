@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite-ssg build",
+    "build": "vue-tsc -b && vite-ssg build && node scripts/gen-sitemap.ts",
     "preview": "node scripts/serve-dist.ts",
     "type-check": "vue-tsc --noEmit",
     "lint": "eslint . --fix",
