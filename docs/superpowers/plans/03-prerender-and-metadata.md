@@ -77,6 +77,24 @@ Corrections discovered while executing. These override the task text above where
    Year, and a genuine hydration mismatch when it does. Fixed by baking `__BUILD_YEAR__` through Vite
    `define` (`src/build-env.d.ts`), so server and client carry the same literal. Found by the new
    comparison test, which is the point of having it.
+8. **`router.push('/es/…')` from the English twin is a *duplicated* navigation (vue-router 5).**
+   `isSameRouteLocation` compares the matched record and params, and an alias is "considered equal to the
+   `RouteRecord` it is aliasing" — the URL prefix is not part of the comparison. The router therefore
+   resolves `push()` to failure type 16 and the URL never changes. Fix: pass `force: true` in
+   `useLocale().set()` (it is a documented `RouteLocationOptions` field). Verified against
+   `vue-router@5.6.1`: `push('/es/projects/alpha')` from `/projects/alpha` returns type 16, with
+   `force: true` it navigates. `route.path` *does* keep the `/es` prefix, so path-derived locale is safe.
+   The alias/duplicate warning the task text warns about does **not** appear with this route table
+   (the `not-found` record intentionally has no `/es` alias).
+9. **`<html lang>` has no owner until Task 4.** The old `useLocale` wrote it as a side effect; the
+   route-derived version only computes. Task 3 therefore sets it with
+   `useHead({ htmlAttrs: { lang: () => locale.value } })` in `App.vue` — unhead is already installed by
+   vite-ssg, so this serialises into every prerendered document. Task 4 must keep it when
+   `usePageSeo` takes over the head.
+10. **The Task 3 nav test needs the mobile disclosure.** Switching locale now navigates, which closes
+    `#mobile-nav` (it watches `route.fullPath`), so the plan's bare `header` link click times out on the
+    mobile project. The spec opens the panel first via a `clickNavLink` helper. Same for any future
+    spec that clicks a header link after a route change.
 
 ## Prerequisites
 - `main` is at `5c2d713` (plan 02 archived). Branch: `feat/prerender-and-metadata`.
