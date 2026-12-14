@@ -18,7 +18,8 @@ docs/superpowers/
 **The rule: if a file is in `plans/` or `specs/`, it is live. Anything under `archive/` is
 finished** — readable for history and the reasoning behind a decision, never for execution.
 
-Both `plans/` and `specs/` are currently empty. The next plan (03) has not been written yet.
+Plan 03 is the only live work: it stays in `plans/`/`specs/` until it is merged, then it moves under
+`archive/`. Nothing else is queued.
 
 ## Where the project stands
 
@@ -38,7 +39,9 @@ Known gaps that the roadmap below exists to close:
 
 - Five `TODO: replace placeholder copy` blocks remain in each of `src/i18n/locales/{en,es}.json`,
   and project covers are placeholders.
-- `@vercel/analytics` reports one page, because there is only ever one document request.
+- `@vercel/analytics` is mounted once from the app shell; client-side route changes do not register as
+  pageviews, even though every route now has its own prerendered document. Route-aware analytics is
+  still to do.
 
 ## Landed
 
