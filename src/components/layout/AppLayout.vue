@@ -8,6 +8,7 @@ import AppFooter from '@/components/layout/AppFooter.vue'
 import { useScrollProgress } from '@/composables/useScrollProgress'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useActiveSection } from '@/composables/useActiveSection'
+import { usePageSeo } from '@/seo/usePageSeo'
 
 const { locale } = useI18n()
 const router = useRouter()
@@ -16,6 +17,7 @@ const layout = useTemplateRef<HTMLElement>('layout')
 const mainEl = useTemplateRef<HTMLElement>('main')
 const activeSection = useActiveSection(['hero', 'about'])
 
+usePageSeo()
 useScrollReveal(layout, { selector: 'header, footer' })
 
 watch(
