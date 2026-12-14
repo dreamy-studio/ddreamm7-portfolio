@@ -40,3 +40,21 @@ test('home page ships Person JSON-LD', async ({ page }) => {
   const json = await page.locator('script[type="application/ld+json"]').first().textContent()
   expect(JSON.parse(json ?? '{}')['@type']).toBe('Person')
 })
+
+test('404 page is noindex and has no canonical or hreflang', async ({ page }) => {
+  const response = await page.request.get('/definitely-not-a-route')
+  const html = await response.text()
+  expect(response.status()).toBe(404)
+  expect(html).toContain('noindex')
+  expect(html).not.toContain('rel="canonical"')
+  expect(html).not.toContain('hreflang=')
+})
+
+test('real route keeps canonical and hreflang', async ({ page }) => {
+  const response = await page.request.get('/skills')
+  const html = await response.text()
+  const canonicals = html.match(/rel="canonical"/g) ?? []
+  const hreflangs = html.match(/hreflang="/g) ?? []
+  expect(canonicals).toHaveLength(1)
+  expect(hreflangs).toHaveLength(3)
+})
