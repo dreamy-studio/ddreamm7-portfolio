@@ -111,6 +111,13 @@ Corrections discovered while executing. These override the task text above where
     `tel:` entries; filter to `http(s)` hrefs. `jobTitle` must come from a reactive `t()` call or a
     literal, never module-scope i18n.
 
+16. **Task 6 tsconfig include must also list imported src files.** Adding `scripts/**/*.ts` to
+    `tsconfig.node.json` was not enough because `scripts/gen-sitemap.ts` imports
+    `../src/seo/site.ts`; type-checking the script (TS6307) then required `src/seo/site.ts` to be
+    in that project's file list. Fixed by adding `"src/seo/site.ts"` to `tsconfig.node.json`
+    `include` (keeps the single source of truth for the URL). `scripts/serve-dist.ts` typechecked
+    clean under the same include.
+
 ## Prerequisites
 - `main` is at `5c2d713` (plan 02 archived). Branch: `feat/prerender-and-metadata`.
 - `pnpm lint:check && pnpm build && pnpm test:e2e` is green: **55 passed, 7 skipped** locally.

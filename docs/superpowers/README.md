@@ -22,21 +22,20 @@ Both `plans/` and `specs/` are currently empty. The next plan (03) has not been 
 
 ## Where the project stands
 
-Live site: Vue 3 SPA, history mode, six routes plus a catch-all 404.
+Live site: Vue 3 + vite-ssg prerendered static site, history mode, six routes plus a catch-all 404, in English (`/…`) and Spanish (`/es/…`).
 
 | Area | State |
 |---|---|
 | Deck + scroll | Native document scroll, GSAP reveals, desktop-only proximity snap. No scroll hijacking. |
-| Routing | `/`, `/skills`, `/projects`, `/projects/:slug`, `/experience`, `/contact`, in-place 404. |
-| Theming | Catppuccin flavors, runtime accent, `en`/`es` locales — all persisted, all applied before mount. |
-| Tests | Playwright, six specs. 59 passed / 8 skipped in CI across three projects. |
+| Routing | `/`, `/skills`, `/projects`, `/projects/:slug`, `/experience`, `/contact`, in-place 404. Spanish mirrors via route aliases (`/es/…`); locale is URL-derived. |
+| Prerender/SEO | `vite-ssg` emits one HTML per route per locale; per-route translated titles/descriptions/canonical/hreflang/OG, `sitemap.xml`, `robots.txt`, real 404 status. |
+| Theming | Catppuccin flavors, runtime accent — persisted, applied before mount. |
+| Tests | Playwright specs covering routes, history, scroll, i18n, hydration, metadata/SEO. |
 | CI | `.github/workflows/ci.yml`: lint → build → Playwright on every push to `main` and every PR. |
-| **Not done** | Prerender, SEO metadata, sitemap, real 404 status, route-aware analytics. |
+| **Not done** | Route-aware analytics, real case-study copy/covers/OG images (plan 04), ops/rename (plan 05). |
 
 Known gaps that the roadmap below exists to close:
 
-- The site is client-rendered only. Crawlers get an empty shell, every route shares one `<title>`,
-  and there are no OG cards. `vercel.json` still rewrites everything to `index.html`.
 - Five `TODO: replace placeholder copy` blocks remain in each of `src/i18n/locales/{en,es}.json`,
   and project covers are placeholders.
 - `@vercel/analytics` reports one page, because there is only ever one document request.
@@ -48,15 +47,11 @@ Known gaps that the roadmap below exists to close:
 | 00 | [Dependency refresh](archive/plans/00-dependency-refresh.md) · [spec](archive/specs/dependency-refresh.md) | pnpm 12.28.0, Node 26 (`.mise.toml`), pinned ranges, VueUse 15, vue-router 5, TypeScript held at `~6.0.3` with the reason documented in `AGENTS.md` | `main` |
 | 01 | [Native scroll nav & routing](archive/plans/01-native-scroll-nav-and-routing.md) · [spec](archive/specs/native-scroll-nav-and-routing.md) | Router shell, deck on `/`, four content routes, project detail page, history restore, focus management | `main` |
 | 02 | [Quality gates (Playwright)](archive/plans/02-quality-gates-playwright.md) · [spec](archive/specs/quality-gates-playwright.md) | Six Playwright specs, pinned-state fixture, CI workflow. WebKit runs in CI only (D2) — its bundle links against libs Arch does not ship | `main`, CI green |
+| 03 | [Prerender & metadata](plans/03-prerender-and-metadata.md) · [spec](specs/prerender-and-metadata.md) | vite-ssg prerender (22 HTML files), URL-locale (`/` en, `/es/…` es via aliases), per-route translated metadata + JSON-LD, real 404, sitemap/robots, static preview server | `feat/prerender-and-metadata` |
 
 ## In flight
 
-| # | Plan | Spec | Status | Depends on | Size |
-|---|---|---|---|---|---|
-| 03 | [Prerender & metadata](plans/03-prerender-and-metadata.md) | [spec](specs/prerender-and-metadata.md) | `planned` — written 2026-12-09, not started | 01 | 8 tasks |
-
-Locale paths are decided in the spec (D2/D3): **English at `/`, Spanish at `/es/…`**, no auto-redirect.
-Social cards ship title + description only; the 1200×630 images are plan 04's job.
+None.
 
 ## Next — not yet written
 
