@@ -8,14 +8,14 @@ Use **pnpm** (pinned `pnpm@12.28.0` via `packageManager`; lockfile `9.0`). `pnpm
 pnpm 12 and Node 26 — both pinned in `.mise.toml` (`mise install` on a fresh clone).
 
 - `pnpm dev` — dev server (port 5173)
-- `pnpm build` — `vue-tsc -b && vite build`; this is the real verification gate (type-check + build)
+- `pnpm build` — `vue-tsc -b && vite-ssg build && node scripts/gen-sitemap.ts`; type-checks, prerenders every route, then emits `sitemap.xml`/`robots.txt`. This is the real verification gate.
+- `pnpm preview` — serves `dist/` through `scripts/serve-dist.ts` (clean URLs, real 404). Not `vite preview`.
 - `pnpm type-check` — `vue-tsc --noEmit`
 - `pnpm lint` — ESLint with `--fix`; `pnpm lint:check` — no fix
-- `pnpm test:e2e` — builds, then runs Playwright against `vite preview` on 4173. Locally that is
+- `pnpm test:e2e` — builds, then runs Playwright against `pnpm preview` on 4173. Locally that is
   the `desktop` and `mobile` Chromium projects; CI adds `mobile-webkit` (scroll spec only), because
   the bundled WebKit cannot launch on Arch.
-- **E2E fixtures:** `e2e/fixtures.ts` pins the persisted global state (flavor, accent, locale). New
-  specs import `test`/`expect` from it, never from `@playwright/test` directly.
+- **E2E fixtures:** `e2e/fixtures.ts` pins persisted global state (flavor, accent). Locale is URL-derived, so no locale pin. New specs import `test`/`expect` from it, never from `@playwright/test` directly.
 
 CI (`.github/workflows/ci.yml`) runs `lint:check`, `build` and the Playwright suite on every push
 and pull request. Before committing, run `pnpm lint:check`, `pnpm build` and `pnpm test:e2e`.
@@ -25,11 +25,15 @@ and pull request. Before committing, run `pnpm lint:check`, `pnpm build` and `pn
 - **Use the `@/` alias** for all src imports (`@/composables/...`, `@/components/...`). Relative imports are not used.
 - `verbatimModuleSyntax` is on in `tsconfig.app.json`: type-only imports must use `import type`. TypeScript is strict with `noUnusedLocals`/`noUnusedParameters`.
 - ESLint allows unused vars prefixed `_` (`argsIgnorePattern: '^_'`).
-- **FOUC guard in `main.ts`:** global state composables (`useTheme()`, `useAccent()`, `useLocale()`) are invoked BEFORE `app.mount()` so the first paint already has the right theme/accent/locale. Add any new global-state init here, not in a component. `index.html` carries a matching inline `--accent` + `class="mocha"` default — do not remove.
+- **SSG bootstrap (`src/main.ts`):** app is created with `ViteSSG(...)` (not `createApp`/`mount`). `useTheme()`/`useAccent()` are invoked in the factory and are no-ops outside the browser (`src/composables/isBrowser.ts`). Locale is per-render (factory creates a fresh i18n) and synced from the route. `index.html` keeps a pre-JS default `lang`/`class`/theme-color and the scrollRestoration script — do not remove.
 - **i18n schema is type-checked:** `MessageSchema = typeof en` (`src/i18n/types.ts`). `en.json` is the source of truth and `es.json` must stay structurally identical. Any key added/removed requires editing BOTH `en.json` and `es.json` or the build fails.
+- **Locale is the URL:** English at `/…`, Spanish at `/es/…` via `route.alias` in `src/router/routes.ts` (`localizedPath`). Never add a `:locale` param or duplicate route names. `useLocale()` reads/writes the URL (`src/i18n/locale-path.ts`); pushing the twin URL of the current alias route needs `force: true` (vue-router treats alias+original as the same location).
 - **Theming:** a single `--accent` CSS var (overridden at runtime by `useAccent`) is bound to Tailwind utilities via `@theme inline` in `src/style.css` (`bg-accent`, `text-accent-soft`, etc.). Never hardcode accent colors in components. Runtime state for theme/accent/locale is persisted through `@vueuse/core`.
 - **Accent list** lives in `src/data/accents.ts`; the `AccentId` union type is in `src/types/index.ts`. Add/remove accents in both files.
 - **Routing:** route table lives in `src/router/routes.ts`. `/` is the deck (`HomeView` + `src/components/sections/HeroSection.vue`, `AboutSection.vue`) — `meta: { deck: true }` enables `useDeckSnap` (`scroll-snap-type: y proximity` on `<html>` via the `is-deck` class, desktop only, per D3). Every other route is `meta: { deck: false }` and scrolls as a normal page. To add a route: add it in `src/router/routes.ts` and create a view under `src/views/`. After a client-side navigation focus moves to `<main id="main" tabindex="-1">`.
+- **Locale is the URL:** English at `/…`, Spanish at `/es/…` via `route.alias` in `src/router/routes.ts` (`localizedPath` in `src/i18n/locale-path.ts`). Never add a `:locale` param or duplicate route names. `useLocale().set()` navigates; pushing the twin URL of the current alias route needs `force: true` (vue-router treats alias+original as the same location).
+- **Metadata/SEO:** page head is owned by `usePageSeo()` (called once in `AppLayout`) + `seo.*`/`site.name` keys in the locale files. Never write `document.title` by hand. `<html lang>` is owned by `usePageSeo`. `SITE_URL` comes from `VITE_SITE_URL` (default `https://ddreamm7-portfolio.vercel.app`) via `src/seo/site.ts`.
+- **SSR/prerender safety:** anything touching `window`/`document`/`localStorage` at module scope or in `setup()` breaks the build; guard with `isBrowser` or move to `onMounted`. `e2e/hydration.spec.ts` compares prerendered vs hydrated output and is the guard.
 - **History mode:** `createWebHistory` needs the catch-all rewrite in `vercel.json` (`/(.*)` → `/index.html`) or a hard refresh on `/projects/alpha` 404s at the edge. `scrollBehavior` in `src/router/index.ts` restores saved positions on Back/Forward, scrolls `#hash` targets below the sticky header (measured `--header-h`, `smooth` unless reduced motion), and otherwise resets to top. `index.html` pins `history.scrollRestoration = 'manual'` before any module loads so the browser cannot race the router's restoration — do not remove it. Header/footer links are `<RouterLink>`s; the header highlight comes from `useActiveSection(['hero', 'about'])` passed down by `AppLayout`.
 - **Scroll reveals:** `useScrollReveal(root, options?)` (GSAP ScrollTrigger.batch on `[data-reveal]`) drives section reveals and respects `prefers-reduced-motion`. Use `data-reveal` on elements that should animate in. Gate GSAP/JS effects behind `useReducedMotion`.
 - **Ambient motion:** `useAmbientLoop(isActive, setup)` starts/stops a setup/teardown pair and automatically respects `prefers-reduced-motion`. Use it for looping GSAP tween work when needed.
