@@ -1,0 +1,42 @@
+import { test, expect } from './fixtures'
+
+test('html carries prerendered content before scripts run', async ({ page }) => {
+  const response = await page.request.get('/skills')
+  const html = await response.text()
+  const text = html.replace(/<!--[\s\S]*?-->/g, '')
+  expect(text).toMatch(/<h1[^>]*>[^<]*Skills/i)
+  expect(text).toMatch(/<title>[^<]*Skills/i)
+})
+
+test('routes ship distinct translated titles', async ({ page }) => {
+  await page.goto('/experience')
+  await expect(page).toHaveTitle(/Experience/i)
+  await page.goto('/es/experience')
+  await expect(page).toHaveTitle(/Experiencia/i)
+})
+
+test('canonical follows the URL', async ({ page }) => {
+  await page.goto('/es/projects')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/es\/projects$/)
+})
+
+test('hreflang alternates point both ways', async ({ page }) => {
+  await page.goto('/projects')
+  const alternates = page.locator('link[rel="alternate"][hreflang]')
+  await expect(alternates).toHaveCount(3)
+  await expect(page.locator('link[hreflang="es"]')).toHaveAttribute('href', /\/es\/projects$/)
+  await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href', /\/projects$/)
+})
+
+test('sitemap lists both languages and no 404', async ({ page }) => {
+  const xml = await (await page.request.get('/sitemap.xml')).text()
+  expect(xml).toContain('<loc>')
+  expect(xml).toContain('/es/skills')
+  expect(xml).not.toContain('404')
+})
+
+test('home page ships Person JSON-LD', async ({ page }) => {
+  await page.goto('/')
+  const json = await page.locator('script[type="application/ld+json"]').first().textContent()
+  expect(JSON.parse(json ?? '{}')['@type']).toBe('Person')
+})
