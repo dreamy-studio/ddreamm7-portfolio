@@ -16,21 +16,33 @@ async function switchToSpanish(page: Page) {
   await localeSwitcher(page).click()
 }
 
-test('switching locale keeps the route and translates the detail', async ({ page }) => {
+async function clickNavLink(page: Page, name: RegExp) {
+  if (isMobile(page) && !(await page.locator('#mobile-nav').isVisible())) {
+    await page.getByTestId('menu-toggle').click()
+  }
+  await page.locator('header').getByRole('link', { name }).click()
+}
+
+test('switching locale moves to the /es URL and translates', async ({ page }) => {
   await page.goto('/projects/alpha')
   const heading = page.getByRole('heading', { level: 1 })
   await expect(heading).toHaveText(/project alpha/i)
 
   await switchToSpanish(page)
 
-  await expect(page).toHaveURL(/\/projects\/alpha$/)
+  await expect(page).toHaveURL(/\/es\/projects\/alpha$/)
   await expect(heading).not.toHaveText(/project alpha/i)
   await expect(page.locator('html')).toHaveAttribute('lang', 'es')
 })
 
-test('locale choice persists across routes', async ({ page }) => {
-  await page.goto('/')
-  await switchToSpanish(page)
-  await page.locator('header').getByRole('link', { name: /proyectos/i }).click()
+test('language survives navigation across routes', async ({ page }) => {
+  await page.goto('/es')
   await expect(page.locator('html')).toHaveAttribute('lang', 'es')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/hola/i)
+
+  await clickNavLink(page, /^proyectos$/i)
+
+  await expect(page).toHaveURL(/\/es\/projects$/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/proyectos/i)
 })

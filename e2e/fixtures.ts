@@ -5,7 +5,7 @@ export const test = base.extend({
     await page.addInitScript(() => {
       localStorage.setItem('dreamdev:flavor', 'mocha')
       localStorage.setItem('dreamdev:accent', 'mauve')
-      localStorage.setItem('dreamdev:locale', 'en')
+      // Locale is deliberately not pinned: the URL path decides the language now.
     })
     await use(page)
   },
