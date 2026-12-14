@@ -95,6 +95,21 @@ Corrections discovered while executing. These override the task text above where
     `#mobile-nav` (it watches `route.fullPath`), so the plan's bare `header` link click times out on the
     mobile project. The spec opens the panel first via a `clickNavLink` helper. Same for any future
     spec that clicks a header link after a route change.
+11. **Task 4 must be the single `<html lang>` owner.** `App.vue` already emits `htmlAttrs.lang` (item 9).
+    Move that into `usePageSeo` and delete it from `App.vue` rather than shipping two owners.
+12. **Task 6's expected sitemap count is 20, not 12.** The plan's 12 predates project detail
+    prerendering: 11 real routes × 2 locales (home, 4 static pages, 5 project details). The plan's
+    filter `file !== '404.html'` also leaves `es/404.html` in — exclude any path ending in `404.html`.
+13. **Task 7's raw-HTML regex cannot match Vue's SSR comment markers.** Prerendered output is
+    `<h1 ...><!--[-->Skills<!--]--></h1>`, so `/<h1[^>]*>[^<]*Skills/i` fails. Strip comments
+    (`html.replace(/<!--[\s\S]*?-->/g, '')`) before matching.
+14. **Task 6's `.ts` import needs a compiler option.** `import { resolveSiteUrl } from '../src/seo/site.ts'`
+    in `scripts/gen-sitemap.ts` requires `"allowImportingTsExtensions": true` in `tsconfig.node.json`
+    (safe — `noEmit` is already true). Adding `scripts/**/*.ts` to that include also type-checks
+    `scripts/serve-dist.ts`.
+15. **JSON-LD `sameAs` must skip non-URL socials.** `profile.socials` includes `mailto:` and
+    `tel:` entries; filter to `http(s)` hrefs. `jobTitle` must come from a reactive `t()` call or a
+    literal, never module-scope i18n.
 
 ## Prerequisites
 - `main` is at `5c2d713` (plan 02 archived). Branch: `feat/prerender-and-metadata`.
