@@ -1,7 +1,8 @@
 {
   "site": {
     "title": "dreamdev — Game Programmer & Frontend Web Developer",
-    "description": "Portfolio of dreamdev, game programmer and frontend web developer."
+    "description": "Portfolio of dreamdev, game programmer and frontend web developer.",
+    "name": "dreamdev"
   },
   "nav": {
     "skipToContent": "Skip to content",
@@ -201,5 +202,31 @@
     "sapphire": "Sapphire",
     "blue": "Blue",
     "lavender": "Lavender"
+  },
+  "seo": {
+    "home": {
+      "title": "dreamdev — Game Programmer & Frontend Web Developer",
+      "description": "Portfolio of Dream, a game programmer and frontend web developer building gameplay systems, interactive experiences, and polished web interfaces."
+    },
+    "skills": {
+      "title": "Skills — dreamdev",
+      "description": "Skills and tools used by Dream across gameplay programming and frontend web development, including engines, languages, frameworks, and design software."
+    },
+    "projects": {
+      "title": "Projects — dreamdev",
+      "description": "Game programming and frontend projects by Dream, from Unity and Unreal prototypes to browser tools and procedural generation experiments."
+    },
+    "experience": {
+      "title": "Experience — dreamdev",
+      "description": "Experience and background of Dream as a game programmer and frontend web developer, covering indie projects, team work, and self-driven learning."
+    },
+    "contact": {
+      "title": "Contact — dreamdev",
+      "description": "Get in touch with Dream for game programming or frontend web development work, collaborations, and new project opportunities."
+    },
+    "notFound": {
+      "title": "404 — dreamdev",
+      "description": "The page you requested could not be found on dreamdev's portfolio, focused on gameplay programming and frontend web development projects."
+    }
   }
 }

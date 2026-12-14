@@ -1,7 +1,8 @@
 {
   "site": {
     "title": "dreamdev — Programador de Videojuegos y Desarrollador Web",
-    "description": "Portfolio de dreamdev, programador de videojuegos y desarrollador web frontend."
+    "description": "Portfolio de dreamdev, programador de videojuegos y desarrollador web frontend.",
+    "name": "dreamdev"
   },
   "nav": {
     "skipToContent": "Saltar al contenido",
@@ -201,5 +202,31 @@
     "sapphire": "Zafiro",
     "blue": "Azul",
     "lavender": "Lavanda"
+  },
+  "seo": {
+    "home": {
+      "title": "dreamdev — Programador de Videojuegos y Desarrollador Web Frontend",
+      "description": "Portfolio de Dream, programador de videojuegos y desarrollador web frontend que crea sistemas de gameplay, experiencias interactivas e interfaces web pulidas."
+    },
+    "skills": {
+      "title": "Habilidades — dreamdev",
+      "description": "Habilidades y herramientas que usa Dream en programación de videojuegos y desarrollo web frontend, incluyendo motores, lenguajes, frameworks y diseño."
+    },
+    "projects": {
+      "title": "Proyectos — dreamdev",
+      "description": "Proyectos de programación de videojuegos y frontend de Dream, desde prototipos en Unity y Unreal hasta herramientas web y generación procedural."
+    },
+    "experience": {
+      "title": "Experiencia — dreamdev",
+      "description": "Experiencia y trayectoria de Dream como programador de videojuegos y desarrollador web frontend, con proyectos indie, trabajo en equipo y aprendizaje."
+    },
+    "contact": {
+      "title": "Contacto — dreamdev",
+      "description": "Ponte en contacto con Dream para trabajo de programación de videojuegos o desarrollo web frontend, colaboraciones y nuevas oportunidades."
+    },
+    "notFound": {
+      "title": "404 — dreamdev",
+      "description": "La página que buscabas no se encontró en el portfolio de dreamdev, centrado en programación de videojuegos y desarrollo web frontend."
+    }
   }
 }

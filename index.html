@@ -1,22 +1,18 @@
 <!doctype html>
-<html lang="en" class="mocha" style="--accent: var(--catppuccin-color-mauve)">
+<html lang="en" class="mocha">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#1e1e2e" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#eff1f5" media="(prefers-color-scheme: light)" />
-    <meta
-      name="description"
-      content="Portfolio of dreamdev, game programmer and frontend web developer."
-    />
-    <title>DreamSpace — Game Programmer &amp; Frontend Web Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
       // The router restores scroll itself (scrollBehavior's `savedPosition`).
       // Set this before any module runs so the browser's own back/forward
       // restore cannot race it and mask the router.
       history.scrollRestoration = 'manual'
     </script>
+    <meta name="theme-color" content="#1e1e2e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eff1f5" media="(prefers-color-scheme: light)" />
+    <!-- title, description, canonical, social and lang are owned by src/seo/usePageSeo.ts via @unhead/vue -->
   </head>
   <body>
     <div id="app"></div>
