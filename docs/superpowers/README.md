@@ -18,8 +18,7 @@ docs/superpowers/
 **The rule: if a file is in `plans/` or `specs/`, it is live. Anything under `archive/` is
 finished** — readable for history and the reasoning behind a decision, never for execution.
 
-Plan 03 is the only live work: it stays in `plans/`/`specs/` until it is merged, then it moves under
-`archive/`. Nothing else is queued.
+Both `plans/` and `specs/` are currently empty. The next plan has not been written yet.
 
 ## Where the project stands
 
@@ -50,7 +49,7 @@ Known gaps that the roadmap below exists to close:
 | 00 | [Dependency refresh](archive/plans/00-dependency-refresh.md) · [spec](archive/specs/dependency-refresh.md) | pnpm 12.28.0, Node 26 (`.mise.toml`), pinned ranges, VueUse 15, vue-router 5, TypeScript held at `~6.0.3` with the reason documented in `AGENTS.md` | `main` |
 | 01 | [Native scroll nav & routing](archive/plans/01-native-scroll-nav-and-routing.md) · [spec](archive/specs/native-scroll-nav-and-routing.md) | Router shell, deck on `/`, four content routes, project detail page, history restore, focus management | `main` |
 | 02 | [Quality gates (Playwright)](archive/plans/02-quality-gates-playwright.md) · [spec](archive/specs/quality-gates-playwright.md) | Six Playwright specs, pinned-state fixture, CI workflow. WebKit runs in CI only (D2) — its bundle links against libs Arch does not ship | `main`, CI green |
-| 03 | [Prerender & metadata](plans/03-prerender-and-metadata.md) · [spec](specs/prerender-and-metadata.md) | vite-ssg prerender (22 HTML files), URL-locale (`/` en, `/es/…` es via aliases), per-route translated metadata + JSON-LD, real 404, sitemap/robots, static preview server | `feat/prerender-and-metadata` |
+| 03 | [Prerender & metadata](archive/plans/03-prerender-and-metadata.md) · [spec](archive/specs/prerender-and-metadata.md) | vite-ssg prerender (22 HTML files), URL-locale (`/` en, `/es/…` es via aliases), per-route translated metadata + JSON-LD, real 404, sitemap/robots, static preview server | `main` (CI green, PR #5) |
 
 ## In flight
 
@@ -68,8 +67,7 @@ None.
 1. **`NN-` is execution order, not a date.** Dates live in git history. **`00-` is preflight**: work
    that must land before any numbered plan. One `00` at a time, so a late-arriving prerequisite does
    not force a renumber of an in-flight plan.
-2. **One spec, one plan, same stem.** `specs/prerender-and-metadata.md` pairs with
-   `plans/03-prerender-and-metadata.md`. A plan never argues from a spec that is not there.
+2. **One spec, one plan, same stem.** `specs/<stem>.md` pairs with `plans/NN-<stem>.md` (moved under `archive/` on completion). A plan never argues from a spec that is not there.
 3. **Archive on completion.** `git mv plans/NN-….md archive/plans/` and
    `git mv specs/<stem>.md archive/specs/`, then update the rows above. The live folders stay short.
 4. **`AGENTS.md` points at this README, never at a filename**, so nothing rots when a plan moves.
