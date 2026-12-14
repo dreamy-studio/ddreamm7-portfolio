@@ -7,6 +7,12 @@ const routes = [
   { path: '/projects/alpha', heading: /project alpha/i },
   { path: '/experience', heading: /experience/i },
   { path: '/contact', heading: /contact/i },
+  { path: '/es', heading: /hola, soy/i },
+  { path: '/es/skills', heading: /habilidades/i },
+  { path: '/es/projects', heading: /proyectos/i },
+  { path: '/es/projects/alpha', heading: /proyecto alpha/i },
+  { path: '/es/experience', heading: /experiencia/i },
+  { path: '/es/contact', heading: /contacto/i },
 ]
 
 for (const route of routes) {
