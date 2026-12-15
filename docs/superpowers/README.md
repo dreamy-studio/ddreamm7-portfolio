@@ -39,6 +39,8 @@ Known gaps that the roadmap below exists to close:
 
 - Five `TODO: replace placeholder copy` blocks remain in each of `src/i18n/locales/{en,es}.json`,
   and project covers are placeholders. Plan 04 closes both, and adds the per-route sharing cards.
+- Nothing on the site is presented as shipped work yet: `dark-forest` is the project being started next
+  (`github.com/dreamy-studio/dark-forest`, private and empty), and the other four entries are concepts.
 - `@vercel/analytics` is mounted once from the app shell; client-side route changes do not register as
   pageviews, even though every route now has its own prerendered document. Route-aware analytics is
   still to do.
@@ -56,7 +58,7 @@ Known gaps that the roadmap below exists to close:
 
 | # | Plan | Spec | Scope |
 |---|---|---|---|
-| 04 | [Content & assets](plans/04-content-and-assets.md) | [spec](specs/content-and-assets.md) | One shipped project + four labelled concepts, featured-first reusable projects section, screenshot grid, honest placeholder art, per-route 1200×630 sharing cards generated at build |
+| 04 | [Content & assets](plans/04-content-and-assets.md) | [spec](specs/content-and-assets.md) | Dark Forest (the next project, private repo — "In development", no invented detail, no dead links) + four labelled concepts, featured-first reusable projects section, screenshot grid, honest placeholder art, per-route 1200×630 sharing cards generated at build |
 
 ## Next — not yet written
 

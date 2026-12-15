@@ -2,9 +2,13 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Turn the projects area from scaffolding into a real section — one shipped project plus four clearly labelled concepts, a featured-first grid that survives 1, 2 or 8 projects, a project page with a screenshot grid, honest placeholder art where captures do not exist yet, and a 1200×630 sharing card generated for every prerendered page — so the home-page plan can place the block without touching it again.
+**Goal:** Turn the projects area from scaffolding into a real section — one entry for the project the owner
+is actually starting (labelled "In development", no invented detail and no dead links), four clearly
+labelled concepts, a featured-first grid that survives 1, 2 or 8 projects, a project page with a screenshot
+grid, honest placeholder art where captures do not exist yet, and a 1200×630 sharing card generated for
+every prerendered page — so the home-page plan can place the block without touching it again.
 
-**Architecture:** Copy and status move into `src/data/projects.ts` + the two locale files; the presentation is split into `ProjectsSection` (heading + grid + optional cap and "view all"), `ProjectGrid` (the featured rule), `ProjectCard` and `ProjectArt` (image or labelled frame). The sharing cards are a second post-build pass alongside `gen-sitemap.ts`: `usePageSeo` announces an absolute `og:image` URL computed by `src/seo/og-image.ts`, and `scripts/gen-og.ts` reads each emitted page's own `<title>`, `og:image:alt` and `og:url` to render that exact card with resvg. No network, no browser, no runtime service.
+**Architecture:** Copy and status move into `src/data/projects.ts` + the two locale files; the presentation is split into `ProjectsSection` (heading + grid + optional cap and "view all"), `ProjectGrid` (the featured rule), `ProjectCard` and `ProjectArt` (image or labelled frame). The sharing cards are a second post-build pass alongside `gen-sitemap.ts`: `usePageSeo` announces an absolute `og:image` URL computed by `src/seo/og-image.ts`, and `scripts/gen-og.ts` reads each emitted page's own `<title>`, `og:image:alt`, `og:url` and `og:site_name` to render that exact card with resvg. No network, no browser, no runtime service.
 
 **Tech Stack:** Vue 3.5, vue-router 5, vue-i18n 11, Vite 8 + `vite-ssg`, Tailwind v4 (Catppuccin), `@resvg/resvg-js` (devDependency), Playwright, Node 26, pnpm 12.28.0.
 
@@ -18,15 +22,15 @@ These signatures are fixed by the plan. Build against them; do not redesign them
 
 ```ts
 // src/types/index.ts
-export type ProjectSlug = 'alpha' | 'neon-runner' | 'voxel-shooter' | 'pixel-art-tool' | 'terra-gen'
+export type ProjectSlug = 'dark-forest' | 'neon-runner' | 'voxel-shooter' | 'pixel-art-tool' | 'terra-gen'
 
 export interface Project {
   slug: ProjectSlug
   year: number
-  stack: string[]
-  status: 'shipped' | 'concept'
-  cover?: string            // 16:9, e.g. '/projects/alpha/cover.webp'
-  screenshots?: string[]    // 16:9, e.g. '/projects/alpha/shot-01.webp'
+  stack: string[]                    // may be empty — an unknown stack is not a made-up one
+  status: 'shipped' | 'wip' | 'concept'
+  cover?: string            // 16:9, e.g. '/projects/dark-forest/cover.webp'
+  screenshots?: string[]    // 16:9, e.g. '/projects/dark-forest/shot-01.webp'
   links?: { source?: string; download?: string }
 }
 
@@ -56,52 +60,61 @@ Component contracts:
 - `pnpm lint:check && pnpm build && pnpm test:e2e` is green on `main`: **99 passed, 7 skipped** locally.
 - `pnpm test:e2e` builds first. **Never run bare `playwright test`** — it tests a stale `dist/`.
 - The only pre-existing lint noise is one `vue/no-v-html` warning in `AboutSection.vue`. It stays.
-- **Task 1 gates the whole plan.** If the `alpha` brief is missing, stop and ask the owner (D11).
-  Do not invent a shipped project's title, links or history.
+- **What the owner supplied about the first project** (all of it — do not add to it): it is a game called
+  **Dark Forest**; the repository is `github.com/dreamy-studio/dark-forest`, **private and empty**
+  (`"Test only."`, 0 commits, created 2026-12-15); it is the next project. No engine, genre, platform,
+  screenshots or public link exists. A private repo URL 404s for visitors, so it is **not linked** (D11).
 
 ---
 
-## Task 1: Record the shipped project's real brief (gate)
+## Task 1: Rename the placeholder slot to the real project
 
-Nothing else may claim to be shipped until this exists. If the owner has not supplied the brief, **stop
-here** and report what is missing — do not proceed with a fabricated project.
+`alpha` is not a name for anything — it is an unused placeholder at `/projects/dark-forest`. Rename it now, while
+nothing links to the site (D13).
 
-- [ ] **Step 1: Check the brief exists**
+- [ ] **Step 1: Rename the slug in the data module**
 
-The brief is supplied with the plan hand-off. It must contain, for `alpha`:
-
-1. the real project title (shown instead of "Project Alpha"),
-2. at least one real outbound link — a repository or a playable/demo URL,
-3. one paragraph of what was actually built,
-4. one paragraph of what was hard or what you would change,
-5. three highlights that are statements of work done, not of intent.
-
-If any of 1–2 is missing, stop.
-
-- [ ] **Step 2: Record it in the data module**
-
-`src/data/projects.ts`, first entry — links only, no prose:
+`src/data/projects.ts` — the first entry becomes:
 
 ```ts
 {
-  slug: 'alpha',
-  status: 'shipped',
-  year: <real year>,
-  stack: [<real stack>],
-  links: {
-    source: '<real repo or demo URL>',
-    download: '<real release URL — omit the key entirely if there is none>',
-  },
+  slug: 'dark-forest',
+  year: 2026,
+  stack: [],            // engine not chosen yet — an empty array is the honest value (D5a)
+  status: 'wip',
+  // no links: the repository is private and empty (D11)
+  // no cover / screenshots yet: ProjectArt renders labelled frames (D4)
 },
 ```
 
-Order matters: `alpha` stays first, because the featured rule (D1) uses array position.
+The other four entries keep their slugs and stay where they are; Task 2 gives them `status: 'concept'`.
 
-- [ ] **Step 3: Commit**
+- [ ] **Step 2: Rename the slug everywhere it is hardcoded**
 
 ```bash
-git add src/data/projects.ts
-git commit -m "feat(projects): record the shipped project's real links"
+grep -rn "'alpha'\|Project Alpha" src e2e docs AGENTS.md
+```
+
+Expected hits, all of which change to `dark-forest`:
+
+- `src/types/index.ts` (the union — Task 2 rewrites it anyway),
+- `e2e/routes.spec.ts`, `e2e/i18n.spec.ts`, `e2e/hydration.spec.ts`, `e2e/motion.spec.ts`,
+  `e2e/history.spec.ts`, `e2e/navigation.spec.ts`.
+
+Leave `e2e/routes.spec.ts`'s **heading** expectations alone; Task 6 changes the title and adjusts them.
+
+- [ ] **Step 3: Verify and commit**
+
+```bash
+pnpm lint:check && pnpm type-check && pnpm build && pnpm test:e2e
+```
+
+Expected: **99 passed, 7 skipped**. `dist/projects/dark-forest.html` exists; `dist/projects/dark-forest.html`
+does not. If a spec still points at `alpha`, it fails here — fix the spec, not the URL.
+
+```bash
+git add src/data/projects.ts src/types/index.ts e2e
+git commit -m "refactor(projects): rename the placeholder slot to dark-forest"
 ```
 
 ---
@@ -111,11 +124,12 @@ git commit -m "feat(projects): record the shipped project's real links"
 - [ ] **Step 1: Update the type**
 
 `src/types/index.ts` — replace the `Project` interface with the one in **Interfaces**. `slug` becomes
-`ProjectSlug` (exported), `status` is required, `cover`/`screenshots`/`links` are optional.
+`ProjectSlug` (exported), `status: 'shipped' | 'wip' | 'concept'` is required, `cover`/`screenshots`/`links`
+are optional.
 
-- [ ] **Step 2: Update the data module for the four concepts**
+- [ ] **Step 2: Label the four concepts**
 
-In `src/data/projects.ts`, leave `alpha` as Task 1 wrote it. For the other four:
+In `src/data/projects.ts`, leave `dark-forest` as Task 1 wrote it. For the other four:
 
 - add `status: 'concept'`,
 - delete the whole `links` object (no outbound buttons at all, per D5),
@@ -135,7 +149,7 @@ commit yet; commit at the end of Task 3, when the tree type-checks again.
 
 ---
 
-## Task 3: Concept chip, no buttons without links, image or frame
+## Task 3: Status chip, no buttons without links, image or frame
 
 - [ ] **Step 1: Create `src/components/projects/ProjectArt.vue`**
 
@@ -165,13 +179,16 @@ defineProps<{ title: string; caption?: string; src?: string }>()
 - the `<img>` block is replaced with `<ProjectArt :title="t(`projects.items.${props.project.slug}.title`)" :src="props.project.cover" />`
   with `class="block"`. A two-column card is already twice as wide, so its cover is twice as tall — no
   extra aspect class is needed (D1).
-- next to the `<h3>` title, after the description, add the concept chip when `props.project.status === 'concept'`:
+- a status chip after the description, rendered for any status other than `'shipped'`, from a single
+  source so the card and the page cannot disagree:
 
 ```vue
 <span
+  v-if="props.project.status !== 'shipped'"
   class="border-ctp-surface2 text-ctp-overlay1 w-fit rounded-full border px-2 py-0.5 text-[11px] font-medium tracking-wide uppercase"
   data-testid="project-status"
->{{ t('projects.concept') }}</span>
+  :data-status="props.project.status"
+>{{ t(`projects.status.${props.project.status}`) }}</span>
 ```
 
 - the button row renders only when `props.project.links` exists; inside it, the Source anchor is
@@ -183,7 +200,7 @@ defineProps<{ title: string; caption?: string; src?: string }>()
 `src/views/ProjectDetailView.vue` — only the mechanical fixes here (the real page work is Task 6):
 
 - cover block → `<ProjectArt :title="..." :src="project.cover" />` inside the existing rounded container,
-- the concept chip goes beside the role line, same markup/`data-testid` as the card,
+- the status chip goes beside the role line, same markup, `data-testid` and `data-status` as the card,
 - the outbound button row is wrapped in `v-if="project.links"`, with the same per-link `v-if`s.
 
 - [ ] **Step 4: Add the new locale keys**
@@ -191,14 +208,14 @@ defineProps<{ title: string; caption?: string; src?: string }>()
 `src/i18n/locales/en.json` under `projects`:
 
 ```json
-"concept": "Concept",
+"status": { "wip": "In development", "concept": "Concept" },
 "placeholder": "Placeholder"
 ```
 
 `src/i18n/locales/es.json`:
 
 ```json
-"concept": "Concepto",
+"status": { "wip": "En desarrollo", "concept": "Concepto" },
 "placeholder": "Marcador"
 ```
 
@@ -214,7 +231,7 @@ Expected: clean. Then:
 
 ```bash
 git add src/types/index.ts src/data/projects.ts src/components/projects src/views/ProjectDetailView.vue src/i18n/locales
-git commit -m "feat(projects): label concept work and render honest placeholder art"
+git commit -m "feat(projects): label in-development and concept work, render honest placeholder art"
 ```
 
 ---
@@ -350,6 +367,16 @@ Reuse `title` for the cover's `ProjectArt` and the `<h1>` so there is one source
 
 Guard the whole section on `project.value` (the existing `v-else` on the `<section>` already does this).
 
+- [ ] **Step 2b: Switch the list heading by status, and hide an empty Stack block**
+
+Same view:
+
+- the list under the write-up is headed by
+  `t(project.status === 'wip' ? 'projects.detail.nextSteps' : 'projects.detail.highlights')` (D5a) — a
+  project that has not shipped gets "Next steps", not "Highlights",
+- the Stack meta block renders only when `project.stack.length > 0`; a project whose engine is not chosen
+  yet shows Year and the status chip, not an empty row of chips.
+
 - [ ] **Step 3: Add the caption block for all five projects**
 
 `en.json` — inside each `projects.items.<slug>`:
@@ -360,9 +387,13 @@ Guard the whole section on `project.value` (the existing `v-else` on the `<secti
 
 Two captions per project, naming the shots the project will show (e.g. `"Overworld traversal"`,
 `"Inventory UI"`). Concepts are allowed to name intended shots because the frame behind them is visibly a
-placeholder (D4). Spanish mirror in `es.json`, same shape, translated.
+placeholder (D4). **Dark Forest's captions must be genre-free** — nothing is known about the game yet, so
+use `["First playable", "Work in progress"]` (es: `["Primera versión jugable", "Trabajo en curso"]`). No
+caption may describe a genre, engine, mechanic or platform (D11). Spanish mirror in `es.json`, same shape,
+translated.
 
-Also add under `projects.detail`: `"screenshots": "Screenshots"` (en) / `"screenshots": "Capturas"` (es).
+Also add under `projects.detail`: `"screenshots": "Screenshots"`, `"nextSteps": "Next steps"` (en) /
+`"screenshots": "Capturas"`, `"nextSteps": "Próximos pasos"` (es).
 
 - [ ] **Step 4: Verify and commit**
 
@@ -370,7 +401,7 @@ Also add under `projects.detail`: `"screenshots": "Screenshots"` (en) / `"screen
 pnpm lint:check && pnpm type-check && pnpm build
 ```
 
-Expected: build succeeds; `dist/projects/alpha.html` contains two `data-testid="project-art-placeholder"`
+Expected: build succeeds; `dist/projects/dark-forest.html` contains two `data-testid="project-art-placeholder"`
 frames and the "Screenshots" heading.
 
 ```bash
@@ -388,7 +419,8 @@ For each of the five projects, in both locales, replace `description`, `overview
 
 - delete the `"// TODO: replace placeholder copy": true` key from every block (it is currently in all ten),
 - delete every sentence that says the write-up is provisional, close to the summary, or a placeholder,
-- `alpha` uses the Task 1 brief: what was built, what was hard, three done-statement highlights,
+- `dark-forest` has no stack, no engine, no genre, no screenshots and no public link. Its copy says it has
+  started, that it is a game, and what happens next — nothing more (D10, D11),
 - the four concepts use present tense about the intended problem and approach and never imply a release,
   a user, a download or a measurement (D10).
 
@@ -401,10 +433,16 @@ Keep the existing block structure: `title`, `description`, `role`, `overview: st
 grep -n "TODO\|provisional\|placeholder" src/i18n/locales/en.json src/i18n/locales/es.json
 ```
 
-Expected: no output. If `alpha`'s real title differs from "Project Alpha", the specs that hardcode it must
-be updated in the same commit — `e2e/routes.spec.ts` (`/project alpha/i`, `/proyecto alpha/i`) and
-`e2e/i18n.spec.ts` (the `not.toHaveText(/project alpha/i)` pair). Update them to the new title; keep the
-slug (D13).
+Expected: no output. Every block now carries `title`, `description`, `role`, `overview` (2–3),
+`highlights` (3), `shots` (2). For `dark-forest` the array under `highlights` holds **next steps**, not
+completed work (D5a) — the heading switches to "Next steps" in Task 5.
+
+A project name is a proper noun: **"Dark Forest" stays "Dark Forest" in Spanish**, so the specs that
+hardcode the old title must change in this commit — `e2e/routes.spec.ts` (`/project alpha/i`,
+`/proyecto alpha/i`) and `e2e/i18n.spec.ts` (the `not.toHaveText(/project alpha/i)` pair). The Spanish
+heading now matches the English one, so the i18n spec must assert a **translated** string instead — the
+`h2` reading `/capturas/i` and the page's `figcaption` text. That is a stronger check than "the heading
+looks different in Spanish".
 
 - [ ] **Step 3: Verify and commit**
 
@@ -426,7 +464,7 @@ git commit -m "content(projects): replace the placeholder write-ups in both lang
 - [ ] **Step 1: Create `src/seo/og-image.ts`**
 
 ```ts
-/** '/', '/es', '/projects/alpha' -> '/og/index.png', '/og/es.png', '/og/projects/alpha.png' */
+/** '/', '/es', '/projects/dark-forest' -> '/og/index.png', '/og/es.png', '/og/projects/dark-forest.png' */
 export function ogImagePath(routePath: string): string {
   const clean = routePath.split('?')[0].split('#')[0].replace(/^\/+|\/+$/g, '')
   return `/og/${clean === '' ? 'index' : clean}.png`
@@ -439,8 +477,10 @@ export function ogImageUrl(siteUrl: string, routePath: string): string {
 
 - [ ] **Step 2: Emit the image tags in `src/seo/usePageSeo.ts`**
 
-Add a `subtitle` to the `page` computed: project pages `` `${t('projects.items.' + slug + '.role')} · ${project.year} · ${project.stack.join(', ')}` ``,
-every other page `t('hero.tagline')` (it already reads as the site tagline — do not add a new key).
+Add a `subtitle` to the `page` computed: project pages join only the parts that exist —
+`[t('projects.items.<slug>.role'), String(project.year), ...project.stack].join(' · ')` — so a project
+with an empty `stack` (Dark Forest) cannot emit a trailing separator (D5a); every other page uses
+`t('hero.tagline')` (it already reads as the site tagline — do not add a new key).
 
 Then, in the non-404 return (the 404 branch keeps no image at all — a 404 must not be shared):
 
@@ -454,11 +494,11 @@ Then, in the non-404 return (the 404 branch keeps no image at all — a 404 must
 
 ```bash
 pnpm build
-grep -o 'property="og:image" content="[^"]*"' dist/projects/alpha.html dist/es/projects/alpha.html dist/index.html
+grep -o 'property="og:image" content="[^"]*"' dist/projects/dark-forest.html dist/es/projects/dark-forest.html dist/index.html
 grep -c 'summary_large_image' dist/index.html
 ```
 
-Expected: three absolute URLs ending `/og/projects/alpha.png`, `/og/es/projects/alpha.png`,
+Expected: three absolute URLs ending `/og/projects/dark-forest.png`, `/og/es/projects/dark-forest.png`,
 `/og/index.png`; one `summary_large_image`. The files do not exist yet — Task 8 writes them.
 
 - [ ] **Step 4: Commit**
@@ -539,7 +579,7 @@ then `.render().asPng()`.
 ```bash
 pnpm build
 find dist/og -name '*.png' | wc -l          # expect 20
-file dist/og/index.png dist/og/es/projects/alpha.png
+file dist/og/index.png dist/og/es/projects/dark-forest.png
 node -e "const {readFileSync}=require('fs');const b=readFileSync('dist/og/index.png');console.log(b.readUInt32BE(16), b.readUInt32BE(20))"
 ```
 
@@ -562,31 +602,35 @@ git commit -m "build(og): generate a sharing card for every prerendered route"
 
 Tests:
 
-1. **the shipped project is unlabelled, the rest are concepts** — `/projects`: `[data-testid="project-card"]`
-   count is 5; `[data-testid="project-status"]` count is 4; the first card contains no status chip and its
-   inner text matches the shipped title.
-2. **concept entries offer no outbound links** — on `/projects`, within each card that has a status chip,
-   there is exactly one `<a>` (the title link) and no `href` containing `github.com` or `/releases/`;
-   then open `/projects/neon-runner` and assert the same page-level rule.
-3. **the shipped project keeps its links** — `/projects/alpha` has at least one `a[target="_blank"]` whose
-   `href` is an absolute `https://` URL.
+1. **status labels match the data** — `/projects`: `[data-testid="project-card"]` count is 5; exactly one
+   `[data-testid="project-status"][data-status="wip"]` reading "In development"; exactly four
+   `[data-status="concept"]` reading "Concept"; the first card (Dark Forest) carries the `wip` chip.
+2. **no outbound project links exist today** — on `/projects`, every card outside its title link has no
+   `<a>` with an external `href`; then, for all five slugs, open the detail page and assert the same. This
+   is the guard that stops a private repository URL from reaching the page (D11).
+3. **the in-development entry reads as unfinished** — `/projects/dark-forest`: the `wip` chip is present,
+   the list heading matches `/next steps/i` and not `/highlights/i`, the Stack block is absent, and no
+   `a[target="_blank"]` exists.
 4. **every project page has one h1 and a captioned screenshot grid** — loop the five slugs: one `h1`, a
    `h2` matching `/screenshots|capturas/i`, `figure` count ≥ 2, every `figure` has a non-empty
    `figcaption`.
 5. **every card link resolves** — collect the five card `href`s and `page.request.get` each, expecting 200.
-6. **Sharing cards** — for `/`, `/projects/alpha`, `/es/projects/alpha`, `/es`: `og:image` starts with
+6. **Sharing cards** — for `/`, `/projects/dark-forest`, `/es/projects/dark-forest`, `/es`: `og:image` starts with
    `https://`, `twitter:card` is `summary_large_image`, `og:image:width`/`:height` are `1200`/`630`, and
    fetching `og:image` with its origin replaced by `baseURL` returns 200 with `content-type: image/png` and
    a body starting with the PNG signature (`\x89PNG`). 404 keeps none of these.
-7. **Spanish pages get a Spanish card** — `/es/projects/alpha`'s `og:image` ends with
-   `/og/es/projects/alpha.png`, and its `og:image:alt` differs from the English page's.
+7. **Spanish pages get a Spanish card** — `/es/projects/dark-forest`'s `og:image` ends with
+   `/og/es/projects/dark-forest.png`, and its `og:image:alt` differs from the English page's (the role is
+   translated; the project name is not).
 
-- [ ] **Step 2: Teeth-check the two honesty tests**
+- [ ] **Step 2: Teeth-check the honesty tests**
 
-Temporarily add `links: { source: 'https://github.com/ddreamm7' }` to `neon-runner` in
-`src/data/projects.ts`; `pnpm test:e2e` must fail test 2. Revert. Then temporarily change `ogImagePath`'s
-output for one route to a name the build does not write; the image-fetch assertion in test 6 must fail with
-404. Revert both. A test that passes against broken code is not a test.
+Temporarily add `links: { source: 'https://github.com/dreamy-studio/dark-forest' }` to `dark-forest` in
+`src/data/projects.ts`; `pnpm test:e2e` must fail test 2 (and test 3, which asserts the absence of external
+anchors). Revert. Then set `dark-forest`'s `status` to `'shipped'` and confirm test 1 fails on the chip
+count. Revert. Then temporarily change `ogImagePath`'s output for one route to a name the build does not
+write; the image-fetch assertion in test 6 must fail with 404. Revert all three. A test that passes against
+broken code is not a test.
 
 - [ ] **Step 3: Run the full gate**
 
@@ -610,10 +654,16 @@ git commit -m "test(e2e): pin the project honesty and sharing-card contracts"
 
 - [ ] **Step 1: `AGENTS.md`**
 
-- `Project` shape: `status`, optional `cover`/`screenshots`/`links`; `ProjectArt` renders the frame when art
-  is absent, so never commit placeholder images.
+- `Project` shape: `status` (`'shipped' | 'wip' | 'concept'`), optional `cover`/`screenshots`/`links`,
+  and `stack` may be empty. `ProjectArt` renders the frame when art is absent, so never commit placeholder
+  images. Anything not shipped carries a visible status chip; a `wip` entry's list is headed "Next steps",
+  not "Highlights".
 - One projects block: `ProjectsSection` (`limit`, `level`) → `ProjectGrid` → `ProjectCard`; add a project by
   editing `src/data/projects.ts` plus both locale files, never a component.
+- **Dark Forest is the owner's next project, not a shipped one.** Its repository is private and empty, so it
+  has no link, no stack and no captures; the copy says only that it has started and what is next. When the
+  repo has content: fill `stack`, add `links.source`, drop in `cover`/`screenshots`, flip `status` to
+  `'shipped'`, and update the two e2e tests that forbid outbound links and require the `wip` chip.
 - Sharing cards: `usePageSeo` announces `og:image` via `src/seo/og-image.ts`; `scripts/gen-og.ts` writes
   the matching PNG from the page's own `<title>`, `og:image:alt` and `og:url`. Change a title and the card
   follows on the next build. Fonts are committed under `assets/fonts/` because resvg cannot read the
@@ -628,7 +678,8 @@ git commit -m "test(e2e): pin the project honesty and sharing-card contracts"
 - fix the standing nit: the **Prerender/SEO** row says every route has canonical/hreflang; the 404 is
   `noindex` by design and has neither,
 - drop the "Five `TODO: replace placeholder copy` blocks" gap once Task 6 lands, and re-word plan 05's
-  dependency if 04 changes it.
+  dependency if 04 changes it,
+- record that `/projects/alpha` became `/projects/dark-forest` (the old slug was never linked publicly).
 
 - [ ] **Step 3: Commit**
 

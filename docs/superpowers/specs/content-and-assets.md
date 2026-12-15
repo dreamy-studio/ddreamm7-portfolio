@@ -19,15 +19,17 @@ on its own route — so that plan can place it without touching it again.
 
 ## Goals
 
-1. One real project (`alpha`) presented as shipped; the other four labelled **Concept** and carrying no
-   outbound links.
+1. One real project — **Dark Forest**, in development — presented as such: no outbound link while its
+   repository is private and empty, no claim of shipped work. The other four are labelled **Concept**.
+   Nothing on the site carries an outbound project link yet.
 2. A reusable projects block: featured-first grid, capped by an optional `limit`, followed by a
    "View all projects" link when capped. `/projects` uses the full list; the home plan will use a cap.
-3. A project page worth landing on: cover, role/year/stack, write-up, highlights, and a two-up
-   screenshot grid with captions.
-4. A 1200×630 sharing card for every prerendered route, generated at build from the page's own cover and
-   title — no runtime service, no external host.
-5. Copy for all five projects in both languages, with no sentence that admits it is placeholder.
+3. A project page worth landing on: cover, role/year/stack, write-up, highlights or next steps, and a
+   two-up screenshot grid with captions.
+4. A 1200×630 sharing card for every prerendered route, generated at build from the page's own title and
+   subtitle — no runtime service, no external host, no embedded screenshot.
+5. Copy for all five projects in both languages, with no sentence that admits it is placeholder and no
+   sentence that describes work which does not exist.
 6. Honest art until real captures exist: a neutral frame that says it is a placeholder, never invented
    screenshots or invented poster art.
 
@@ -42,11 +44,12 @@ on its own route — so that plan can place it without touching it again.
 ## Anti-goals
 
 - A generated image that reads as a screenshot of software that does not exist.
-- Concept entries that look identical to shipped work, or links that 404.
+- Concept or in-development entries that look identical to shipped work, or links that 404 (a private
+  repository URL is a 404 to every visitor).
 - Two implementations of the project grid (one for the route, one for home).
 - A runtime OG endpoint, a third-party image service, or any build step that reaches the network.
 - Per-locale cover art — one image set serves both languages.
-- Copy that invents users, downloads, benchmarks or outcomes.
+- Copy that invents users, downloads, benchmarks, outcomes, engines or a genre the owner never named.
 
 ## Constraints
 
@@ -70,10 +73,11 @@ not exist yet.
 taller cover; (c) one wide feature panel plus compact rows. Chosen: **b** — with one or two projects the
 row reads as deliberate instead of unfinished, and it reuses the existing card component unchanged.
 
-**How sample work is presented.** (a) Visible Concept chip and no outbound links; (b) silently mixed in
-with the real project; (c) only the real project, with a "more coming" state. Chosen: **a** — the
-layout still exercises five projects (the growth case the owner asked to see) without claiming work
-that did not ship.
+**How sample work is presented.** (a) A status chip on everything that has not shipped, and no outbound
+links while nothing is public; (b) silently mixed in with real work; (c) only completed work, with a "more
+coming" state. Chosen: **a** — the layout still exercises five projects (the growth case the owner asked to
+see) without claiming work that does not exist. Today that means one "In development" entry and four
+"Concept" entries, with zero outbound links on the site.
 
 **Sharing cards.** (a) Rasterised at build from an SVG template (`@resvg/resvg-js`); (b) PNGs rendered
 once and committed; (c) a runtime OG endpoint. Chosen: **a** — deterministic and offline, regenerated
@@ -82,10 +86,10 @@ first time a title changes; (c) adds a runtime dependency for bytes that never c
 
 ## Decisions
 
-**D1. The grid stays one card component; the featured rule is CSS.** `ProjectGrid` renders the same
-`ProjectCard` for every entry and marks the first child to span two columns at `sm` and up. No variant
-component, no per-project `featured` flag — display order is the data array's order, and `alpha` is
-first.
+**D1. The grid stays one card component; the featured rule is positional.** `ProjectGrid` renders the same
+`ProjectCard` for every entry and passes `featured` to the first one, which spans two columns at `sm` and
+up. No variant component and no per-project `featured` flag in the data — display order is the array's
+order, and Dark Forest is first.
 
 **D2. `ProjectsSection.vue` is the only composition of heading + grid + link.**
 `ProjectsView` renders `<ProjectsSection />`. The component takes `limit?: number`; when set it slices
@@ -93,14 +97,14 @@ the list and renders a `View all projects` link. The home plan mounts `<Projects
 without changing the component. Tests for the capped mode land with the home plan, because nothing
 mounts it capped yet.
 
-**D3. `Project` gains optional fields, not required ones.**
+**D3. `Project` gains a status and optional fields.**
 
 ```ts
 export interface Project {
   slug: ProjectSlug
   year: number
-  stack: string[]
-  status: 'shipped' | 'concept'
+  stack: string[]                    // may be empty: an unknown stack is not a made-up one
+  status: 'shipped' | 'wip' | 'concept'
   cover?: string            // 16:9, /projects/<slug>/cover.webp
   screenshots?: string[]    // 16:9, /projects/<slug>/shot-01.webp
   links?: { source?: string; download?: string }
@@ -108,7 +112,9 @@ export interface Project {
 ```
 
 `ProjectSlug` moves from an inline union to `src/types/index.ts`. `cover` and `screenshots` are optional
-so a project can ship before its captures exist; `links` is optional so a concept has no buttons at all.
+so a project can exist before its captures do; `links` is optional so an entry with no public home has no
+buttons at all. Only Dark Forest is `'wip'`; nothing is `'shipped'` yet, and the type keeps the value so
+the day something does ship, nothing has to be restructured.
 
 **D4. Missing art is a component, not a committed asset.** `ProjectArt.vue` takes
 `{ title, caption?, src? }` and renders `<img>` when `src` is present, otherwise a neutral 16:9 frame
@@ -117,9 +123,20 @@ built in CSS/SVG from tokens: the project title, the optional caption, and a vis
 "placeholder" cannot be mistaken for a capture, and there is nothing to keep in sync when real art
 lands (drop a path into `cover`/`screenshots` and the frame disappears).
 
-**D5. Concept is a visible chip, not a footnote.** `status: 'concept'` renders a chip next to the role on
-the project page and in the card's meta row, from `t('projects.concept')`. A concept project renders no
-Source/Download buttons; its `links` field is simply absent.
+**D5. Status is a visible chip, not a footnote.** Any status other than `'shipped'` renders a chip next to
+the role on the project page and in the card's meta row, from `projects.status.<status>`
+(`wip` → "In development" / "En desarrollo", `concept` → "Concept" / "Concepto"). Which slot the chip
+fills is data, not markup: `status` drives it, so shipping Dark Forest later is a one-word edit. An entry
+with no `links` renders no Source/Download buttons at all.
+
+**D5a. A `wip` entry is written in terms of what is next, not what was done.** The overview says the
+project has started and what it is meant to be; the list under the write-up comes from
+`projects.detail.nextSteps` ("Next steps") instead of `projects.detail.highlights` ("Highlights"), so no
+bullet claims completed work. Today Dark Forest's next steps are honest and generic — set up the
+repository, pick the engine and scope a first playable — because those are the only facts the owner has
+supplied. It has no `stack` (the engine is not chosen yet) and the Stack block is hidden when the array is
+empty. The card's and page's subtitle line joins only the parts that exist (`role · year`, `role · year ·
+stack`), so an empty stack cannot produce a dangling separator.
 
 **D6. Screenshots are a two-up grid with captions from the locale files.** The detail page renders a
 `Screenshots` section below the highlights: `grid sm:grid-cols-2`, each tile a `<figure>` holding
@@ -136,10 +153,11 @@ five captures renders five tiles.
 
 **D7. Sharing cards are generated at build by `scripts/gen-og.ts`, from the pages themselves.** The
 script walks the emitted `dist/**/*.html` (same source of truth as the sitemap, 404s excluded), and for
-each page reads exactly three things out of the HTML: `<title>`, `<meta property="og:image:alt">` (the
-subtitle line — see D9) and `<meta property="og:url">` (the page's own URL). It renders a template from
-`scripts/og/template.ts` — title, subtitle, a per-route accent band, the site mark — and rasterises it
-with `@resvg/resvg-js` (devDependency) to `dist/og/<path>.png` at 1200×630.
+each page reads exactly four things out of the HTML: `<title>`, `<meta property="og:image:alt">` (the
+subtitle line — see D9), `<meta property="og:url">` (the page's own URL) and
+`<meta property="og:site_name">` (the footer mark). It renders a template from `scripts/og/template.ts` —
+title, subtitle, a per-route accent band, the site name — and rasterises it with `@resvg/resvg-js`
+(devDependency) to `dist/og/<path>.png` at 1200×630.
 
 Reading the HTML instead of importing `src/data/projects.ts` and the locale files is what makes Spanish
 pages free: the card is built from the copy the page actually ships, so it cannot drift, and the script
@@ -166,8 +184,8 @@ non-404 route gets `og:image` = `${SITE_URL}${ogImagePath(route.path)}`, `og:ima
 both `usePageSeo` and `gen-og.ts`, so the announced URL and the written file cannot disagree:
 
 ```ts
-ogImagePath('/')                      // '/og/index.png'
-ogImagePath('/es/projects/alpha')     // '/og/es/projects/alpha.png'
+ogImagePath('/')                            // '/og/index.png'
+ogImagePath('/es/projects/dark-forest')     // '/og/es/projects/dark-forest.png'
 ```
 
 Absolute URLs are required — crawlers do not resolve relative `og:image`. The page's own metadata is the
@@ -183,21 +201,24 @@ vue-tsc -b && vite-ssg build && node scripts/gen-sitemap.ts && node scripts/gen-
 ```
 
 **D10. Copy rules are part of the deliverable.** No invented numbers, users, downloads, benchmarks or
-quotes. A shipped project states what was built and what was hard; a concept states the intended
-problem and the approach, present tense, without implying a release. The `// TODO: replace placeholder
-copy` markers and the "This write-up is provisional" sentences are deleted, and no replacement sentence
-may say the copy is temporary.
+quotes, and no invented engine, genre or platform. A `wip` entry states that the project has started, what
+it is meant to be, and what happens next; a concept states the intended problem and the approach, present
+tense, without implying a release. The `// TODO: replace placeholder copy` markers and the "This write-up
+is provisional" sentences are deleted, and no replacement sentence may say the copy is temporary.
 
-**D11. The real project's copy comes from the owner, not from the agent.** `alpha`'s brief (what it is,
-what was actually built, the hard part, real links) is a prerequisite recorded in the plan; the plan's
-first task is to fail loudly if the brief is still the placeholder. The agent must not invent detail for
-the one project that claims to be real.
+**D11. No project copy may exceed what the owner supplied.** The only facts about Dark Forest are that it
+is a game, that its repository (`github.com/dreamy-studio/dark-forest`) exists, is private and is empty,
+and that it is the next project. A private repository URL 404s for every visitor, so it is not linked; an
+empty repository has no stack, screenshots or history, so none is described. The agent writes the copy
+from those facts alone and leaves a noted seam — `links`, `stack`, `cover`, `screenshots` are all optional
+precisely so the entry can gain them the day they exist, without a rewrite.
 
 **D12. Tests pin the honesty rules, not just the rendering.** `e2e/routes.spec.ts` and a new
-`e2e/projects.spec.ts` assert: five cards; exactly four Concept chips with alpha unlabelled; no anchor on
-a concept card or page; the alpha page keeps Source; every project page renders one `h1`, a screenshots
-section, and at least two captioned tiles; every card links to a 200 page; `og:image` is absolute,
-`summary_large_image` is set, and every announced image resolves to a PNG.
+`e2e/projects.spec.ts` assert: five cards; exactly one "In development" chip (Dark Forest) and four
+"Concept" chips; no outbound `href` anywhere in the projects area — card or detail page — while every
+entry is private or conceptual; every project page renders one `h1`, a screenshots section, and at least
+two captioned tiles; the `wip` page shows "Next steps" and not "Highlights"; every card link resolves;
+`og:image` is absolute, `summary_large_image` is set, and every announced image resolves to a PNG.
 
 **D12a. The image test rewrites the origin.** `og:image` is absolute against `SITE_URL`
 (`https://ddreamm7-portfolio.vercel.app` by default) while Playwright serves `dist/` on
@@ -205,10 +226,11 @@ section, and at least two captioned tiles; every card links to a 200 page; `og:i
 produced; pointing `VITE_SITE_URL` at the preview origin instead would quietly change canonical,
 hreflang and the sitemap, which are supposed to be absolute against production.
 
-**D13. Project slugs do not change in this plan.** The real project keeps the slug `alpha` even though its
-title and copy are rewritten. A slug change alters prerendered URLs, the sitemap, the hreflang pairs and
-every existing spec, and the rename work in plan 05 already touches the sitemap. Content can be corrected
-without moving a URL.
+**D13. The slug becomes `dark-forest` now.** `alpha` was never a name for anything — it is an unused
+placeholder whose URL has been live for a week on a site nobody has linked to. Renaming it is cheapest
+today and expensive after plan 05's rename/resubmit; leaving a `dark-forest` project at `/projects/alpha`
+would be a small lie in every shared link forever. The five spec files that hardcode `/projects/alpha` are
+updated in the same commit. No redirect is added: there is nothing to preserve.
 
 **D14. The homepage composition is a separate plan.** Nothing here mounts `ProjectsSection` on the deck.
 The component accepts `limit` and `level` so that plan only has to place it; the capped-mode tests land
@@ -216,19 +238,19 @@ with the page that uses them.
 
 ## What's left to the builder
 
-- The exact copy for all ten locale blocks (five projects × two languages), following D10.
+- The exact copy for all ten locale blocks (five projects × two languages), following D10/D11.
 - The two OG fonts and their licence — fetched once from the URLs in D8, then committed.
 - The precise composition of the placeholder frame and of the OG template.
-- How many screenshots each project will really carry (the grid handles any count; the placeholder state
-  shows two).
+- How many screenshots each project really carries (the grid handles any count; the placeholder state shows
+  two).
 
-## Open question for the owner
+## Known seam (not an open question)
 
-`alpha` is the real project, but nothing in the repo describes it: the title is literally "Project Alpha",
-the copy is a generic Unity prototype paragraph, and the links point at a GitHub profile. Its page cannot
-claim to be shipped until the owner supplies the real title, real links (repo or demo), what was actually
-built and what was hard. The plan's first task gates on that brief and stops if it is missing; the
-placeholder is not to be dressed up as real.
+Dark Forest is the project the owner is starting next. Everything about it beyond "a game, private repo,
+next up" is unknown, so the page describes exactly that and nothing more. When the repository has content:
+set `stack`, add `links.source`, drop in a `cover` and `screenshots`, and change `status` to `'shipped'` —
+the components render all of it without further work, and the two e2e tests that forbid outbound links and
+require the "In development" chip are the ones to update alongside the data.
 
 The other four keep their names and premise as **Concept** entries — the layout was designed against five
 projects on purpose, and a concept labelled as one is not a false claim.
