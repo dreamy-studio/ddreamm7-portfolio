@@ -59,7 +59,10 @@
     }
   },
   "projects": {
-    "status": { "wip": "In development", "concept": "Concept" },
+    "status": {
+      "wip": "In development",
+      "concept": "Concept"
+    },
     "placeholder": "Placeholder",
     "viewAll": "View all projects",
     "heading": "Projects",
@@ -75,19 +78,17 @@
     "download": "Download",
     "items": {
       "dark-forest": {
-        "// TODO: replace placeholder copy": true,
-        "title": "Project Alpha",
-        "description": "A short action-adventure prototype built in Unity with C#.",
-        "role": "Gameplay Programmer",
+        "title": "Dark Forest",
+        "description": "A game in development. The project has started and its direction is being defined.",
+        "role": "Game Developer",
         "overview": [
-          "Project Alpha is a small action-adventure prototype: a short overworld to explore, a few items to pick up and simple enemies to fight.",
-          "It was built to try out movement, combat and inventory loops in Unity before carrying them into bigger projects.",
-          "This write-up is provisional copy, kept close to the one-line summary until the real notes are written."
+          "Dark Forest is a game in development and the next project in this portfolio.",
+          "The project has started; the first step is to define its scope and build a first playable version."
         ],
         "highlights": [
-          "Player movement, camera and interaction written from scratch in Unity.",
-          "A small inventory with item pickups and a simple UI.",
-          "Enemy behaviour driven by lightweight state machines."
+          "Set up the repository and the project foundation.",
+          "Choose the engine and define the scope of a first playable version.",
+          "Build and iterate on the first playable version."
         ],
         "shots": [
           "First playable",
@@ -95,19 +96,17 @@
         ]
       },
       "neon-runner": {
-        "// TODO: replace placeholder copy": true,
         "title": "Neon Runner",
-        "description": "An endless cyberpunk runner made in Unreal Engine 5.",
-        "role": "Gameplay Programmer",
+        "description": "A concept for an endless runner built around speed, readable obstacles, and a clear score chase.",
+        "role": "Programmer & Designer",
         "overview": [
-          "Neon Runner is an endless cyberpunk runner: three lanes, procedurally placed obstacles and a speed curve that never lets up.",
-          "The goal was to finish a complete loop - run, die, retry - in Unreal Engine 5 while keeping the frame time flat on modest hardware.",
-          "This write-up is provisional copy, kept close to the one-line summary until the real notes are written."
+          "Neon Runner is a concept for an endless runner focused on fast movement and readable obstacle patterns.",
+          "The design centers on a simple loop: run, react, and push for a higher score."
         ],
         "highlights": [
-          "Endless track generation with safe lanes and difficulty ramping.",
-          "Character controller and lane switching tuned for quick retries.",
-          "A small save file that keeps the best run between sessions."
+          "Keeps movement responsive so each run feels immediate and controlled.",
+          "Uses obstacle patterns that stay readable as the pace increases.",
+          "Frames the score as the main reason to start another run."
         ],
         "shots": [
           "Endless run",
@@ -115,19 +114,17 @@
         ]
       },
       "voxel-shooter": {
-        "// TODO: replace placeholder copy": true,
         "title": "Voxel Shooter",
-        "description": "A voxel-based FPS prototype with destructible environments.",
-        "role": "Engine & Gameplay Programmer",
+        "description": "A concept for a first-person shooter where voxel environments break apart under fire.",
+        "role": "Programmer",
         "overview": [
-          "Voxel Shooter is a first-person prototype set in a destructible voxel world you can dig through and rebuild.",
-          "Most of the work went into the chunk system: meshing, streaming and editing blocks without dropping frames.",
-          "This write-up is provisional copy, kept close to the one-line summary until the real notes are written."
+          "Voxel Shooter is a concept for a first-person shooter set in destructible voxel arenas.",
+          "The core idea is simple: combat changes the space, and the space changes how combat plays out."
         ],
         "highlights": [
-          "Chunked voxel world with greedy meshing and block edits at runtime.",
-          "Destruction and rebuilding handled by the same edit pipeline.",
-          "First-person shooting built on top of the voxel collision queries."
+          "Makes the environment part of combat through destructible voxel structures.",
+          "Aims for firefights where cover and sightlines can change during play.",
+          "Keeps the arena readable even as the terrain breaks apart."
         ],
         "shots": [
           "Combat arena",
@@ -135,19 +132,17 @@
         ]
       },
       "pixel-art-tool": {
-        "// TODO: replace placeholder copy": true,
         "title": "Pixel Art Tool",
-        "description": "A browser-based pixel art editor with layers and export.",
+        "description": "A concept for a small browser-based editor for drawing and exporting pixel art sprites.",
         "role": "Frontend Developer",
         "overview": [
-          "Pixel Art Tool is a browser editor for small sprites: draw on a pixel grid, organise work in layers and export the result.",
-          "It is a front-end project first - a canvas that stays responsive while the toolbar, palette and layer panel stay in sync with it.",
-          "This write-up is provisional copy, kept close to the one-line summary until the real notes are written."
+          "Pixel Art Tool is a concept for a lightweight browser editor focused on pixel art sprites.",
+          "It is designed around a direct canvas workflow: draw, adjust, and export without extra setup."
         ],
         "highlights": [
-          "Canvas drawing with zoom, pan and per-pixel editing.",
-          "Layers with reordering, visibility and opacity.",
-          "PNG export that matches the on-screen pixel grid."
+          "Focuses the interface on the canvas so drawing stays the main action.",
+          "Keeps common sprite-editing actions close at hand.",
+          "Includes a straightforward path from a finished sprite to an exported file."
         ],
         "shots": [
           "Canvas editor",
@@ -155,19 +150,17 @@
         ]
       },
       "terra-gen": {
-        "// TODO: replace placeholder copy": true,
         "title": "Terra Gen",
-        "description": "Procedural terrain generation tool using FastNoise and Godot.",
-        "role": "Tools Programmer",
+        "description": "A concept for a procedural terrain generator with adjustable noise controls.",
+        "role": "Programmer",
         "overview": [
-          "Terra Gen is a procedural terrain tool: noise parameters in, a walkable heightmap out.",
-          "It was written as a Godot tool to iterate on terrain shapes quickly, with FastNoise doing the heavy lifting and a small inspector driving it.",
-          "This write-up is provisional copy, kept close to the one-line summary until the real notes are written."
+          "Terra Gen is a concept for a procedural terrain generator built around noise-based landscapes.",
+          "The idea is to make terrain generation explorable by exposing a small set of clear controls."
         ],
         "highlights": [
-          "Layered noise parameters exposed as a small tool inspector.",
-          "Heightmap to mesh generation suitable for quick previews.",
-          "Reusable settings that can be saved and reloaded per scene."
+          "Generates terrain from noise so each result can vary while staying coherent.",
+          "Exposes a small set of controls for shaping the landscape.",
+          "Makes it easy to compare how parameter changes affect the generated terrain."
         ],
         "shots": [
           "Generated terrain",

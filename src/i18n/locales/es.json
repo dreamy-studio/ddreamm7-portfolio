@@ -59,7 +59,10 @@
     }
   },
   "projects": {
-    "status": { "wip": "En desarrollo", "concept": "Concepto" },
+    "status": {
+      "wip": "En desarrollo",
+      "concept": "Concepto"
+    },
     "placeholder": "Marcador",
     "viewAll": "Ver todos los proyectos",
     "heading": "Proyectos",
@@ -75,19 +78,17 @@
     "download": "Descargar",
     "items": {
       "dark-forest": {
-        "// TODO: replace placeholder copy": true,
-        "title": "Proyecto Alpha",
-        "description": "Un prototipo corto de acción-aventura hecho en Unity con C#.",
-        "role": "Programador de gameplay",
+        "title": "Dark Forest",
+        "description": "Un juego en desarrollo. El proyecto ha comenzado y su dirección se está definiendo.",
+        "role": "Desarrollador de juegos",
         "overview": [
-          "Proyecto Alpha es un prototipo corto de acción-aventura: un pequeño mundo que explorar, unos cuantos objetos que recoger y enemigos sencillos a los que enfrentarse.",
-          "Se construyó para probar el movimiento, el combate y el inventario en Unity antes de llevarlos a proyectos más grandes.",
-          "Este texto es contenido provisional, cercano al resumen de una línea, hasta que se escriban las notas definitivas."
+          "Dark Forest es un juego en desarrollo y el próximo proyecto de este portafolio.",
+          "El proyecto ya comenzó; el primer paso es definir su alcance y construir una primera versión jugable."
         ],
         "highlights": [
-          "Movimiento del jugador, cámara e interacción escritos desde cero en Unity.",
-          "Un inventario pequeño con recogida de objetos y una interfaz sencilla.",
-          "Comportamiento de los enemigos con máquinas de estado ligeras."
+          "Preparar el repositorio y la base del proyecto.",
+          "Elegir el motor y definir el alcance de una primera versión jugable.",
+          "Construir e iterar sobre la primera versión jugable."
         ],
         "shots": [
           "Primera versión jugable",
@@ -95,39 +96,35 @@
         ]
       },
       "neon-runner": {
-        "// TODO: replace placeholder copy": true,
         "title": "Neon Runner",
-        "description": "Un endless runner cyberpunk hecho en Unreal Engine 5.",
-        "role": "Programador de gameplay",
+        "description": "Un concepto de endless runner centrado en la velocidad, obstáculos legibles y una puntuación clara por superar.",
+        "role": "Programador y diseñador",
         "overview": [
-          "Neon Runner es un endless runner cyberpunk: tres carriles, obstáculos colocados de forma procedural y una curva de velocidad que no da tregua.",
-          "El objetivo era cerrar un bucle completo —correr, morir, reintentar— en Unreal Engine 5 manteniendo el tiempo de frame estable en hardware modesto.",
-          "Este texto es contenido provisional, cercano al resumen de una línea, hasta que se escriban las notas definitivas."
+          "Neon Runner es un concepto de endless runner enfocado en el movimiento rápido y patrones de obstáculos legibles.",
+          "El diseño se centra en un bucle simple: correr, reaccionar y buscar una puntuación más alta."
         ],
         "highlights": [
-          "Generación infinita de pista con carriles seguros y dificultad creciente.",
-          "Controlador de personaje y cambio de carril pensados para reintentos rápidos.",
-          "Un guardado pequeño que conserva la mejor partida entre sesiones."
+          "Mantiene el movimiento responsivo para que cada partida se sienta inmediata y controlada.",
+          "Usa patrones de obstáculos que siguen siendo legibles a medida que aumenta el ritmo.",
+          "Plantea la puntuación como la razón principal para volver a intentarlo."
         ],
         "shots": [
           "Carrera infinita",
-          "Puntuación"
+          "Persecución de puntuación"
         ]
       },
       "voxel-shooter": {
-        "// TODO: replace placeholder copy": true,
         "title": "Voxel Shooter",
-        "description": "Un prototipo FPS basado en vóxeles con entornos destruibles.",
-        "role": "Programador de motor y gameplay",
+        "description": "Un concepto de shooter en primera persona donde los entornos de vóxeles se destruyen bajo el fuego.",
+        "role": "Programador",
         "overview": [
-          "Voxel Shooter es un prototipo en primera persona ambientado en un mundo de vóxeles destruible que se puede cavar y reconstruir.",
-          "La mayor parte del trabajo se fue en el sistema de chunks: mallado, streaming y edición de bloques sin perder frames.",
-          "Este texto es contenido provisional, cercano al resumen de una línea, hasta que se escriban las notas definitivas."
+          "Voxel Shooter es un concepto de shooter en primera persona ambientado en arenas de vóxeles destructibles.",
+          "La idea central es simple: el combate cambia el espacio y el espacio cambia cómo se desarrolla el combate."
         ],
         "highlights": [
-          "Mundo de vóxeles por chunks con mallado greedy y edición en tiempo de ejecución.",
-          "Destrucción y reconstrucción con el mismo flujo de edición.",
-          "Disparo en primera persona apoyado en las consultas de colisión del mundo de vóxeles."
+          "Hace que el entorno forme parte del combate mediante estructuras de vóxeles destructibles.",
+          "Apunta a enfrentamientos donde la cobertura y las líneas de visión pueden cambiar durante la partida.",
+          "Mantiene la arena legible incluso mientras el terreno se rompe."
         ],
         "shots": [
           "Arena de combate",
@@ -135,19 +132,17 @@
         ]
       },
       "pixel-art-tool": {
-        "// TODO: replace placeholder copy": true,
         "title": "Pixel Art Tool",
-        "description": "Un editor de pixel art en el navegador con capas y exportación.",
+        "description": "Un concepto de editor pequeño en el navegador para dibujar y exportar sprites de pixel art.",
         "role": "Desarrollador frontend",
         "overview": [
-          "Pixel Art Tool es un editor de sprites pequeños en el navegador: se dibuja sobre una rejilla de píxeles, se organiza el trabajo en capas y se exporta el resultado.",
-          "Es ante todo un proyecto de frontend: un canvas que sigue siendo fluido mientras la barra de herramientas, la paleta y el panel de capas se mantienen sincronizados.",
-          "Este texto es contenido provisional, cercano al resumen de una línea, hasta que se escriban las notas definitivas."
+          "Pixel Art Tool es un concepto de editor ligero en el navegador enfocado en sprites de pixel art.",
+          "Está diseñado alrededor de un flujo directo sobre el lienzo: dibujar, ajustar y exportar sin configuración extra."
         ],
         "highlights": [
-          "Dibujo sobre canvas con zoom, paneo y edición píxel a píxel.",
-          "Capas con reordenación, visibilidad y opacidad.",
-          "Exportación a PNG que respeta la rejilla de píxeles en pantalla."
+          "Enfoca la interfaz en el lienzo para que dibujar siga siendo la acción principal.",
+          "Mantiene a mano las acciones comunes de edición de sprites.",
+          "Incluye un camino directo desde un sprite terminado hasta un archivo exportado."
         ],
         "shots": [
           "Editor de lienzo",
@@ -155,19 +150,17 @@
         ]
       },
       "terra-gen": {
-        "// TODO: replace placeholder copy": true,
         "title": "Terra Gen",
-        "description": "Herramienta de generación procedural de terreno con FastNoise y Godot.",
-        "role": "Programador de herramientas",
+        "description": "Un concepto de generador procedural de terrenos con controles de ruido ajustables.",
+        "role": "Programador",
         "overview": [
-          "Terra Gen es una herramienta de terreno procedural: entran parámetros de ruido, sale un heightmap por el que se puede caminar.",
-          "Se escribió como herramienta de Godot para iterar rápido sobre formas de terreno, con FastNoise haciendo el trabajo pesado y un inspector pequeño manejándolo.",
-          "Este texto es contenido provisional, cercano al resumen de una línea, hasta que se escriban las notas definitivas."
+          "Terra Gen es un concepto de generador procedural de terrenos basado en paisajes creados con ruido.",
+          "La idea es hacer que la generación de terrenos se pueda explorar mediante un conjunto pequeño de controles claros."
         ],
         "highlights": [
-          "Parámetros de ruido por capas expuestos en un inspector de herramienta.",
-          "Generación de malla a partir del heightmap para vistas previas rápidas.",
-          "Ajustes reutilizables que se guardan y recargan por escena."
+          "Genera terrenos a partir de ruido para que cada resultado pueda variar sin perder coherencia.",
+          "Expone un conjunto pequeño de controles para dar forma al paisaje.",
+          "Facilita comparar cómo los cambios de parámetros afectan al terreno generado."
         ],
         "shots": [
           "Terreno generado",
