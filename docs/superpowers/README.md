@@ -18,8 +18,9 @@ docs/superpowers/
 **The rule: if a file is in `plans/` or `specs/`, it is live. Anything under `archive/` is
 finished** — readable for history and the reasoning behind a decision, never for execution.
 
-Both folders are live again: plan 04 is in flight (`plans/04-content-and-assets.md` +
-`specs/content-and-assets.md`).
+Both folders are live again: plans 05 and 06 are written and queued (`plans/05-design-system.md` +
+`specs/design-system.md`, `plans/06-home-composition.md` + `specs/home-composition.md`), in that
+execution order, both branching from the `main` plan 04 landed on.
 
 ## Where the project stands
 
@@ -33,12 +34,14 @@ Live site: Vue 3 + vite-ssg prerendered static site, history mode, six routes pl
 | Theming | Catppuccin flavors, runtime accent — persisted, applied before mount. |
 | Tests | Playwright specs covering routes, history, scroll, i18n, hydration, metadata/SEO. |
 | CI | `.github/workflows/ci.yml`: lint → build → Playwright on every push to `main` and every PR. |
-| **Not done** | Route-aware analytics, real case-study copy/covers/OG images (plan 04), ops/rename (plan 05). |
+| **Not done** | Route-aware analytics, the Material 3 design system (plan 05), the one-page composition (plan 06), ops/rename (plan 07). |
 
 Known gaps that the roadmap below exists to close:
 
-- Nothing on the site is presented as shipped work yet: `dark-forest` is the project being started next
-  (`github.com/dreamy-studio/dark-forest`, private and empty), and the other four entries are concepts.
+- The projects section is honest about maturity: `dark-forest` is the project being started next
+  (`github.com/dreamy-studio/dark-forest`, private and empty) and carries an "in development" status with
+  a "next steps" list, while the other four entries are labelled concepts. No cover or screenshot art is
+  invented — missing art renders a labelled frame.
 - `@vercel/analytics` is mounted once from the app shell; client-side route changes do not register as
   pageviews, even though every route now has its own prerendered document. Route-aware analytics is
   still to do.
@@ -51,19 +54,17 @@ Known gaps that the roadmap below exists to close:
 | 01 | [Native scroll nav & routing](archive/plans/01-native-scroll-nav-and-routing.md) · [spec](archive/specs/native-scroll-nav-and-routing.md) | Router shell, deck on `/`, four content routes, project detail page, history restore, focus management | `main` |
 | 02 | [Quality gates (Playwright)](archive/plans/02-quality-gates-playwright.md) · [spec](archive/specs/quality-gates-playwright.md) | Six Playwright specs, pinned-state fixture, CI workflow. WebKit runs in CI only (D2) — its bundle links against libs Arch does not ship | `main`, CI green |
 | 03 | [Prerender & metadata](archive/plans/03-prerender-and-metadata.md) · [spec](archive/specs/prerender-and-metadata.md) | vite-ssg prerender (22 HTML files), URL-locale (`/` en, `/es/…` es via aliases), per-route translated metadata + JSON-LD, real 404, sitemap/robots, static preview server | `main` (CI green, PR #5) |
+| 04 | [Content & assets](archive/plans/04-content-and-assets.md) · [spec](archive/specs/content-and-assets.md) | Dark Forest reseeded as the in-development project (status model, "next steps" list, no dead links), four labelled concepts, reusable `ProjectsSection` with `limit`/`level`, captioned screenshot grids, honest placeholder art, per-route 1200×630 sharing cards from `scripts/gen-og.ts` | `main` (20 URLs, 20 cards, 113 passed / 7 skipped) |
 
 ## In flight
 
-| # | Plan | Spec | Scope |
-|---|---|---|---|
-| 04 | [Content & assets](plans/04-content-and-assets.md) | [spec](specs/content-and-assets.md) | Dark Forest (the next project, private repo — "In development", no invented detail, no dead links) + four labelled concepts, featured-first reusable projects section, screenshot grid, honest placeholder art, per-route 1200×630 sharing cards generated at build |
+Nothing is in flight. Plan 04 is merged; plans 05 and 06 are written and queued below.
 
 ## Next — not yet written
 
 | # | Plan | Why | Depends on |
 |---|---|---|---|
-| 05 | Ops | Route-aware pageviews, per-route Core Web Vitals, preview deploys, and the **rename** — repo → `dreamystudio-portfolio`, Vercel project → `dreamystudio` (`dreamystudio.vercel.app`), `VITE_SITE_URL`, sitemap resubmit, custom domain decision. Names are decided and verified unclaimed; see the appendix in plan 03. | 03, 04 |
-| — | Home composition | The home deck still shows only `hero` and `about`; the other sections are reachable only by URL. Plan 04 ships `ProjectsSection` with `limit`/`level` so this plan only has to place it, not build it. | 04 |
+| 07 | Ops | Route-aware pageviews, per-route Core Web Vitals, preview deploys, and the **rename** — repo → `dreamystudio-portfolio`, Vercel project → `dreamystudio` (`dreamystudio.vercel.app`), `VITE_SITE_URL`, sitemap resubmit, custom domain decision. Names are decided and verified unclaimed; see the appendix in plan 03. | 03, 04, 06 |
 
 ## Conventions
 
