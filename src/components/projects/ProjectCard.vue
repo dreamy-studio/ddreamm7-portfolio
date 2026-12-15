@@ -17,12 +17,19 @@ const linkClass =
   >
     <div class="bg-ctp-crust relative aspect-video w-full overflow-hidden">
       <img
+        v-if="props.project.cover"
         :src="props.project.cover"
         :alt="t(`projects.items.${props.project.slug}.title`)"
         class="h-full w-full object-cover"
         loading="lazy"
         decoding="async"
       >
+      <div
+        v-else
+        class="text-ctp-overlay1 flex h-full w-full items-center justify-center text-sm"
+      >
+        {{ t(`projects.items.${props.project.slug}.title`) }}
+      </div>
     </div>
 
     <div class="flex flex-1 flex-col gap-2 p-4 sm:p-6">
@@ -39,8 +46,12 @@ const linkClass =
         {{ t(`projects.items.${props.project.slug}.description`) }}
       </p>
 
-      <div class="mt-auto flex flex-wrap items-stretch gap-2 pt-2">
+      <div
+        v-if="props.project.links?.source || props.project.links?.download"
+        class="mt-auto flex flex-wrap items-stretch gap-2 pt-2"
+      >
         <a
+          v-if="props.project.links?.source"
           :href="props.project.links.source"
           target="_blank"
           rel="noopener noreferrer"
@@ -64,7 +75,7 @@ const linkClass =
         </a>
 
         <a
-          v-if="props.project.links.download"
+          v-if="props.project.links?.download"
           :href="props.project.links.download"
           target="_blank"
           rel="noopener noreferrer"

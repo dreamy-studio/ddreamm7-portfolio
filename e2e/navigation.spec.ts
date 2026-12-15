@@ -57,7 +57,7 @@ test.describe('desktop navigation', () => {
   })
 
   test('projects stays current on a detail page', async ({ page }) => {
-    await page.goto('/projects/alpha')
+    await page.goto('/projects/dark-forest')
     await expect(page.locator('header').getByRole('link', { name: 'Projects', exact: true }))
       .toHaveAttribute('aria-current', 'page')
   })

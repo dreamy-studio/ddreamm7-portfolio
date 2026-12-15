@@ -24,13 +24,13 @@ async function clickNavLink(page: Page, name: RegExp) {
 }
 
 test('switching locale moves to the /es URL and translates', async ({ page }) => {
-  await page.goto('/projects/alpha')
+  await page.goto('/projects/dark-forest')
   const heading = page.getByRole('heading', { level: 1 })
   await expect(heading).toHaveText(/project alpha/i)
 
   await switchToSpanish(page)
 
-  await expect(page).toHaveURL(/\/es\/projects\/alpha$/)
+  await expect(page).toHaveURL(/\/es\/projects\/dark-forest$/)
   await expect(heading).not.toHaveText(/project alpha/i)
   await expect(page.locator('html')).toHaveAttribute('lang', 'es')
 })

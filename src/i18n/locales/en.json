@@ -69,7 +69,7 @@
     "source": "Source",
     "download": "Download",
     "items": {
-      "alpha": {
+      "dark-forest": {
         "// TODO: replace placeholder copy": true,
         "title": "Project Alpha",
         "description": "A short action-adventure prototype built in Unity with C#.",

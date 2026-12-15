@@ -105,12 +105,19 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
           class="bg-ctp-crust relative aspect-video w-full overflow-hidden rounded-2xl"
         >
           <img
+            v-if="project.cover"
             :src="project.cover"
             :alt="t(`projects.items.${project.slug}.title`)"
             class="h-full w-full object-cover"
             loading="lazy"
             decoding="async"
           >
+          <div
+            v-else
+            class="text-ctp-overlay1 flex h-full w-full items-center justify-center text-sm"
+          >
+            {{ t(`projects.items.${project.slug}.title`) }}
+          </div>
         </div>
 
         <div class="flex max-w-3xl flex-col gap-4">
@@ -146,10 +153,12 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
         </div>
 
         <div
+          v-if="project.links?.source || project.links?.download"
           data-reveal
           class="flex flex-wrap items-stretch gap-3"
         >
           <a
+            v-if="project.links?.source"
             :href="project.links.source"
             target="_blank"
             rel="noopener noreferrer"
@@ -173,7 +182,7 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
           </a>
 
           <a
-            v-if="project.links.download"
+            v-if="project.links?.download"
             :href="project.links.download"
             target="_blank"
             rel="noopener noreferrer"

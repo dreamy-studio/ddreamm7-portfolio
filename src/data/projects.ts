@@ -2,14 +2,12 @@ import type { Project } from '@/types'
 
 export const projects: Project[] = [
   {
-    slug: 'alpha',
-    year: 2025,
-    stack: ['Unity', 'C#'],
-    cover: '/project-placeholder.svg',
-    links: {
-      source: 'https://github.com/ddreamm7',
-      download: 'https://github.com/ddreamm7/alpha/releases/latest',
-    },
+    slug: 'dark-forest',
+    year: 2026,
+    stack: [], // engine not chosen yet — an empty array is the honest value (D5a)
+    status: 'wip',
+    // no links: the repository is private and empty (D11)
+    // no cover / screenshots yet: ProjectArt renders labelled frames (D4)
   },
   {
     slug: 'neon-runner',

@@ -24,13 +24,17 @@ export interface SocialLink {
   href: string
 }
 
+export type ProjectSlug = 'dark-forest' | 'neon-runner' | 'voxel-shooter' | 'pixel-art-tool' | 'terra-gen'
+
 export interface Project {
-  slug: 'alpha' | 'neon-runner' | 'voxel-shooter' | 'pixel-art-tool' | 'terra-gen'
+  slug: ProjectSlug
   year: number
   stack: string[]
-  cover: string
-  links: {
-    source: string
+  status?: 'shipped' | 'wip' | 'concept'
+  cover?: string
+  screenshots?: string[]
+  links?: {
+    source?: string
     download?: string
   }
 }

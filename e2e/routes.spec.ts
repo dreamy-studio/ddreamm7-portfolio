@@ -4,13 +4,13 @@ const routes = [
   { path: '/', heading: /hi, i'm/i },
   { path: '/skills', heading: /skills/i },
   { path: '/projects', heading: /projects/i },
-  { path: '/projects/alpha', heading: /project alpha/i },
+  { path: '/projects/dark-forest', heading: /project alpha/i },
   { path: '/experience', heading: /experience/i },
   { path: '/contact', heading: /contact/i },
   { path: '/es', heading: /hola, soy/i },
   { path: '/es/skills', heading: /habilidades/i },
   { path: '/es/projects', heading: /proyectos/i },
-  { path: '/es/projects/alpha', heading: /proyecto alpha/i },
+  { path: '/es/projects/dark-forest', heading: /proyecto alpha/i },
   { path: '/es/experience', heading: /experiencia/i },
   { path: '/es/contact', heading: /contacto/i },
 ]
@@ -46,7 +46,7 @@ test('unknown paths answer 404, not 200', async ({ page }) => {
 })
 
 test('every real route answers 200', async ({ page }) => {
-  for (const path of ['/', '/skills', '/es', '/es/projects', '/es/projects/alpha']) {
+  for (const path of ['/', '/skills', '/es', '/es/projects', '/es/projects/dark-forest']) {
     const response = await page.goto(path)
     expect(response?.status(), path).toBe(200)
   }

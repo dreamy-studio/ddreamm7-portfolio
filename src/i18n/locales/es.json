@@ -69,7 +69,7 @@
     "source": "Código",
     "download": "Descargar",
     "items": {
-      "alpha": {
+      "dark-forest": {
         "// TODO: replace placeholder copy": true,
         "title": "Proyecto Alpha",
         "description": "Un prototipo corto de acción-aventura hecho en Unity con C#.",
