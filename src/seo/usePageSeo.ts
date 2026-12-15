@@ -4,6 +4,7 @@ import { useHead } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
 import { localeFromPath, localizedPath } from '@/i18n/locale-path'
 import { resolveSiteUrl } from './site'
+import { ogImageUrl } from './og-image'
 import { getProject } from '@/data/projects'
 import { profile } from '@/data/profile'
 
@@ -27,16 +28,30 @@ export function usePageSeo(): void {
     if (name === 'project') {
       const project = getProject(String(route.params.slug ?? ''))
       if (project) {
+        const parts = [
+          t(`projects.items.${project.slug}.role`),
+          String(project.year),
+          ...project.stack,
+        ].filter(Boolean)
         return {
           title: `${t(`projects.items.${project.slug}.title`)} — ${t('site.name')}`,
           description: t(`projects.items.${project.slug}.description`),
+          subtitle: parts.join(' · '),
         }
       }
-      return { title: t('seo.notFound.title'), description: t('seo.notFound.description') }
+      return {
+        title: t('seo.notFound.title'),
+        description: t('seo.notFound.description'),
+        subtitle: t('hero.tagline'),
+      }
     }
     const key =
       name in SEO_KEYS ? SEO_KEYS[name as keyof typeof SEO_KEYS] : SEO_KEYS.home
-    return { title: t(`seo.${key}.title`), description: t(`seo.${key}.description`) }
+    return {
+      title: t(`seo.${key}.title`),
+      description: t(`seo.${key}.description`),
+      subtitle: t('hero.tagline'),
+    }
   })
 
   const canonical = computed(() => `${SITE_URL}${route.path === '/' ? '' : route.path}`)
@@ -66,6 +81,8 @@ export function usePageSeo(): void {
           })
         : null
 
+    const imageUrl = ogImageUrl(SITE_URL, route.path)
+
     const baseMeta = [
       { name: 'description', content: page.value.description },
       { property: 'og:type', content: route.name === 'project' ? 'article' : 'website' },
@@ -73,7 +90,6 @@ export function usePageSeo(): void {
       { property: 'og:title', content: page.value.title },
       { property: 'og:description', content: page.value.description },
       { property: 'og:locale', content: current === 'es' ? 'es_ES' : 'en_US' },
-      { name: 'twitter:card', content: 'summary' },
       { name: 'twitter:title', content: page.value.title },
       { name: 'twitter:description', content: page.value.description },
     ]
@@ -82,7 +98,11 @@ export function usePageSeo(): void {
       return {
         htmlAttrs: { lang: current },
         title: page.value.title,
-        meta: [...baseMeta, { name: 'robots', content: 'noindex' }],
+        meta: [
+          ...baseMeta,
+          { name: 'twitter:card', content: 'summary' },
+          { name: 'robots', content: 'noindex' },
+        ],
       }
     }
 
@@ -95,7 +115,16 @@ export function usePageSeo(): void {
         alternate(es, 'es'),
         alternate(en, 'x-default'),
       ],
-      meta: [...baseMeta, { property: 'og:url', content: canonical.value }],
+      meta: [
+        ...baseMeta,
+        { property: 'og:url', content: canonical.value },
+        { property: 'og:image', content: imageUrl },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: page.value.subtitle },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:image', content: imageUrl },
+      ],
       script: personJsonLd
         ? [{ type: 'application/ld+json', innerHTML: personJsonLd }]
         : [],
