@@ -29,7 +29,7 @@ Live site: Vue 3 + vite-ssg prerendered static site, history mode, six routes pl
 |---|---|
 | Deck + scroll | Native document scroll, GSAP reveals, desktop-only proximity snap. No scroll hijacking. |
 | Routing | `/`, `/skills`, `/projects`, `/projects/:slug`, `/experience`, `/contact`, in-place 404. Spanish mirrors via route aliases (`/es/…`); locale is URL-derived. |
-| Prerender/SEO | `vite-ssg` emits one HTML per route per locale; per-route translated titles/descriptions/canonical/hreflang/OG, `sitemap.xml`, `robots.txt`, real 404 status. The 404 is `noindex` and carries no canonical, hreflang or `og:url`. |
+| Prerender/SEO | `vite-ssg` emits one HTML per route per locale; per-route translated titles/descriptions/canonical/hreflang/OG, `sitemap.xml`, `robots.txt`, real 404 status. The 404 is `noindex` and carries no canonical, hreflang or `og:url`. Sharing cards (1200×630) are generated at build from each page's own meta. |
 | Theming | Catppuccin flavors, runtime accent — persisted, applied before mount. |
 | Tests | Playwright specs covering routes, history, scroll, i18n, hydration, metadata/SEO. |
 | CI | `.github/workflows/ci.yml`: lint → build → Playwright on every push to `main` and every PR. |
@@ -37,8 +37,6 @@ Live site: Vue 3 + vite-ssg prerendered static site, history mode, six routes pl
 
 Known gaps that the roadmap below exists to close:
 
-- Five `TODO: replace placeholder copy` blocks remain in each of `src/i18n/locales/{en,es}.json`,
-  and project covers are placeholders. Plan 04 closes both, and adds the per-route sharing cards.
 - Nothing on the site is presented as shipped work yet: `dark-forest` is the project being started next
   (`github.com/dreamy-studio/dark-forest`, private and empty), and the other four entries are concepts.
 - `@vercel/analytics` is mounted once from the app shell; client-side route changes do not register as

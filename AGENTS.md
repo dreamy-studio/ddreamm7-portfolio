@@ -8,7 +8,7 @@ Use **pnpm** (pinned `pnpm@12.28.0` via `packageManager`; lockfile `9.0`). `pnpm
 pnpm 12 and Node 26 — both pinned in `.mise.toml` (`mise install` on a fresh clone).
 
 - `pnpm dev` — dev server (port 5173)
-- `pnpm build` — `vue-tsc -b && vite-ssg build && node scripts/gen-sitemap.ts`; type-checks, prerenders every route, then emits `sitemap.xml`/`robots.txt`. This is the real verification gate.
+- `pnpm build` — `vue-tsc -b && vite-ssg build && node scripts/gen-sitemap.ts && node scripts/gen-og.ts`; type-checks, prerenders every route, then emits `sitemap.xml`/`robots.txt` and per-route 1200×630 OG cards. This is the real verification gate.
 - `pnpm preview` — serves `dist/` through `scripts/serve-dist.ts` (clean URLs, real 404). Not `vite preview`.
 - `pnpm type-check` — `vue-tsc --noEmit`
 - `pnpm lint` — ESLint with `--fix`; `pnpm lint:check` — no fix
@@ -37,6 +37,9 @@ and pull request. Before committing, run `pnpm lint:check`, `pnpm build` and `pn
 - **Scroll reveals:** `useScrollReveal(root, options?)` (GSAP ScrollTrigger.batch on `[data-reveal]`) drives section reveals and respects `prefers-reduced-motion`. Use `data-reveal` on elements that should animate in. Gate GSAP/JS effects behind `useReducedMotion`.
 - **Ambient motion:** `useAmbientLoop(isActive, setup)` starts/stops a setup/teardown pair and automatically respects `prefers-reduced-motion`. Use it for looping GSAP tween work when needed.
 - **Content/data edits** go in `src/data/*.ts` (`profile.ts`, `projects.ts`, `skills.ts`, `experience.ts`, `accents.ts`) plus the matching locale files — not in components.
+- **Projects:** `Project` has `status` (`'shipped' | 'wip' | 'concept'`), optional `cover`/`screenshots`/`links`, and `stack` may be empty. `ProjectArt` renders an honest labeled frame when art is absent — never commit placeholder screenshot/cover images. Anything not shipped carries a visible status chip; a `wip` entry's list is headed "Next steps", not "Highlights". One projects block: `ProjectsSection` (`limit`, `level`) → `ProjectGrid` → `ProjectCard`; add a project by editing `src/data/projects.ts` plus both locale files, never a component.
+- **Dark Forest is the owner's next project, not a shipped one.** Its repository is private and empty, so it has no link, no stack and no captures; the copy says only that it has started and what is next. When the repo has content: fill `stack`, add `links.source`, drop in `cover`/`screenshots`, flip `status` to `'shipped'`, and update the two e2e tests that forbid outbound links and require the `wip` chip.
+- **Sharing cards:** `usePageSeo` announces `og:image` via `src/seo/og-image.ts`; `scripts/gen-og.ts` writes the matching PNG from the page's own `<title>`, `og:image:alt` and `og:url`. Change a title and the card follows on the next build. Fonts are committed under `assets/fonts/` because resvg cannot read the `woff2` shipped to browsers.
 - **Planning docs start at `docs/superpowers/README.md`** — the status board. `plans/` and `specs/` hold live work only; landed plans live under `archive/`. Never execute anything from `archive/`.
 
 ## Version expectations
