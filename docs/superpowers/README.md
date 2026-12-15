@@ -18,7 +18,8 @@ docs/superpowers/
 **The rule: if a file is in `plans/` or `specs/`, it is live. Anything under `archive/` is
 finished** — readable for history and the reasoning behind a decision, never for execution.
 
-Both `plans/` and `specs/` are currently empty. The next plan has not been written yet.
+Both folders are live again: plan 04 is in flight (`plans/04-content-and-assets.md` +
+`specs/content-and-assets.md`).
 
 ## Where the project stands
 
@@ -28,7 +29,7 @@ Live site: Vue 3 + vite-ssg prerendered static site, history mode, six routes pl
 |---|---|
 | Deck + scroll | Native document scroll, GSAP reveals, desktop-only proximity snap. No scroll hijacking. |
 | Routing | `/`, `/skills`, `/projects`, `/projects/:slug`, `/experience`, `/contact`, in-place 404. Spanish mirrors via route aliases (`/es/…`); locale is URL-derived. |
-| Prerender/SEO | `vite-ssg` emits one HTML per route per locale; per-route translated titles/descriptions/canonical/hreflang/OG, `sitemap.xml`, `robots.txt`, real 404 status. |
+| Prerender/SEO | `vite-ssg` emits one HTML per route per locale; per-route translated titles/descriptions/canonical/hreflang/OG, `sitemap.xml`, `robots.txt`, real 404 status. The 404 is `noindex` and carries no canonical, hreflang or `og:url`. |
 | Theming | Catppuccin flavors, runtime accent — persisted, applied before mount. |
 | Tests | Playwright specs covering routes, history, scroll, i18n, hydration, metadata/SEO. |
 | CI | `.github/workflows/ci.yml`: lint → build → Playwright on every push to `main` and every PR. |
@@ -37,7 +38,7 @@ Live site: Vue 3 + vite-ssg prerendered static site, history mode, six routes pl
 Known gaps that the roadmap below exists to close:
 
 - Five `TODO: replace placeholder copy` blocks remain in each of `src/i18n/locales/{en,es}.json`,
-  and project covers are placeholders.
+  and project covers are placeholders. Plan 04 closes both, and adds the per-route sharing cards.
 - `@vercel/analytics` is mounted once from the app shell; client-side route changes do not register as
   pageviews, even though every route now has its own prerendered document. Route-aware analytics is
   still to do.
@@ -53,14 +54,16 @@ Known gaps that the roadmap below exists to close:
 
 ## In flight
 
-None.
+| # | Plan | Spec | Scope |
+|---|---|---|---|
+| 04 | [Content & assets](plans/04-content-and-assets.md) | [spec](specs/content-and-assets.md) | One shipped project + four labelled concepts, featured-first reusable projects section, screenshot grid, honest placeholder art, per-route 1200×630 sharing cards generated at build |
 
 ## Next — not yet written
 
 | # | Plan | Why | Depends on |
 |---|---|---|---|
-| 04 | Content & assets | Real case studies in place of the placeholder copy, 16:9 covers, 1200×630 OG cards. Prerendered pages with placeholder prose unfurl badly, so this gates 03's *value* — the plumbing ships without it. | 01 |
-| 05 | Ops | Route-aware pageviews, per-route Core Web Vitals, preview deploys, and the **rename** — repo → `dreamystudio-portfolio`, Vercel project → `dreamystudio` (`dreamystudio.vercel.app`), `VITE_SITE_URL`, sitemap resubmit, custom domain decision. Names are decided and verified unclaimed; see the appendix in plan 03. | 03 |
+| 05 | Ops | Route-aware pageviews, per-route Core Web Vitals, preview deploys, and the **rename** — repo → `dreamystudio-portfolio`, Vercel project → `dreamystudio` (`dreamystudio.vercel.app`), `VITE_SITE_URL`, sitemap resubmit, custom domain decision. Names are decided and verified unclaimed; see the appendix in plan 03. | 03, 04 |
+| — | Home composition | The home deck still shows only `hero` and `about`; the other sections are reachable only by URL. Plan 04 ships `ProjectsSection` with `limit`/`level` so this plan only has to place it, not build it. | 04 |
 
 ## Conventions
 
