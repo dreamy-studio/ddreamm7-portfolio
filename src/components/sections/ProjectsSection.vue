@@ -25,7 +25,6 @@ const shown = computed(() => (props.limit ? projects.slice(0, props.limit) : pro
       <div class="flex flex-col gap-6 section-container sm:gap-10">
         <SectionHeading
           :level="props.level"
-          shimmer
         >
           {{ t('projects.heading') }}
         </SectionHeading>

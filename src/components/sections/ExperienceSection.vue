@@ -16,7 +16,6 @@ const { t } = useI18n()
       <div data-reveal>
         <SectionHeading
           :level="1"
-          shimmer
         >
           {{ t('experience.heading') }}
         </SectionHeading>

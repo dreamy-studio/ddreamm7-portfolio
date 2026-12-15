@@ -30,7 +30,7 @@ function isTypewriter(p: string): boolean {
     <div class="relative z-10 flex flex-col justify-center section-container">
       <div class="flex flex-col gap-4 sm:gap-6">
         <div data-reveal>
-          <SectionHeading shimmer>
+          <SectionHeading>
             {{ t('about.heading') }}
           </SectionHeading>
         </div>
