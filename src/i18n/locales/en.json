@@ -61,6 +61,7 @@
   "projects": {
     "status": { "wip": "In development", "concept": "Concept" },
     "placeholder": "Placeholder",
+    "viewAll": "View all projects",
     "heading": "Projects",
     "back": "All projects",
     "detail": {
