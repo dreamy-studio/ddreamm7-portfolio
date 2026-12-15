@@ -29,14 +29,11 @@ export type ProjectSlug = 'dark-forest' | 'neon-runner' | 'voxel-shooter' | 'pix
 export interface Project {
   slug: ProjectSlug
   year: number
-  stack: string[]
-  status?: 'shipped' | 'wip' | 'concept'
-  cover?: string
-  screenshots?: string[]
-  links?: {
-    source?: string
-    download?: string
-  }
+  stack: string[]                    // may be empty: an unknown stack is not a made-up one
+  status: 'shipped' | 'wip' | 'concept'
+  cover?: string            // 16:9, /projects/<slug>/cover.webp
+  screenshots?: string[]    // 16:9, /projects/<slug>/shot-01.webp
+  links?: { source?: string; download?: string }
 }
 
 export type SkillCategory = 'engines' | 'languages' | 'frontend' | 'design' | 'tools'
