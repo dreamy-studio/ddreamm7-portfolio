@@ -22,7 +22,8 @@
   "include": [
     "vite.config.ts",
     "scripts/**/*.ts",
-    "src/seo/site.ts"
+    "src/seo/site.ts",
+    "src/seo/og-image.ts"
   ],
   "exclude": [
     "eslint.config.ts"
