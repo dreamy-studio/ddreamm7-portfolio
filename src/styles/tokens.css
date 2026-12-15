@@ -1,0 +1,139 @@
+/* Material 3 system roles mapped to Catppuccin. Only raw values live here. */
+
+:root {
+  /* Color roles (Mocha default) */
+  --md-sys-color-primary: var(--accent);
+  --md-sys-color-on-primary: var(--catppuccin-color-crust);
+  --md-sys-color-primary-container: color-mix(in oklab, var(--accent) 24%, var(--catppuccin-color-surface0));
+  --md-sys-color-on-primary-container: var(--catppuccin-color-text);
+
+  --md-sys-color-secondary: var(--catppuccin-color-blue);
+  --md-sys-color-on-secondary: var(--catppuccin-color-crust);
+  --md-sys-color-secondary-container: color-mix(in oklab, var(--catppuccin-color-blue) 24%, var(--catppuccin-color-surface0));
+  --md-sys-color-on-secondary-container: var(--catppuccin-color-text);
+
+  --md-sys-color-tertiary: var(--catppuccin-color-teal);
+  --md-sys-color-on-tertiary: var(--catppuccin-color-crust);
+  --md-sys-color-tertiary-container: color-mix(in oklab, var(--catppuccin-color-teal) 24%, var(--catppuccin-color-surface0));
+  --md-sys-color-on-tertiary-container: var(--catppuccin-color-text);
+
+  --md-sys-color-error: var(--catppuccin-color-red);
+  --md-sys-color-on-error: var(--catppuccin-color-crust);
+  --md-sys-color-error-container: color-mix(in oklab, var(--catppuccin-color-red) 24%, var(--catppuccin-color-surface0));
+  --md-sys-color-on-error-container: var(--catppuccin-color-text);
+
+  --md-sys-color-surface: var(--catppuccin-color-base);
+  --md-sys-color-on-surface: var(--catppuccin-color-text);
+  --md-sys-color-surface-variant: var(--catppuccin-color-surface0);
+  --md-sys-color-on-surface-variant: var(--catppuccin-color-subtext1);
+
+  --md-sys-color-surface-container-lowest: var(--catppuccin-color-crust);
+  --md-sys-color-surface-container-low: var(--catppuccin-color-mantle);
+  --md-sys-color-surface-container: var(--catppuccin-color-surface0);
+  --md-sys-color-surface-container-high: var(--catppuccin-color-surface1);
+  --md-sys-color-surface-container-highest: var(--catppuccin-color-surface2);
+
+  --md-sys-color-outline: var(--catppuccin-color-surface2);
+  --md-sys-color-outline-variant: var(--catppuccin-color-surface1);
+
+  --md-sys-color-scrim: color-mix(in oklab, var(--catppuccin-color-crust) 60%, transparent);
+
+  /* Shape */
+  --md-sys-shape-none: 0px;
+  --md-sys-shape-xs: 4px;
+  --md-sys-shape-sm: 8px;
+  --md-sys-shape-md: 12px;
+  --md-sys-shape-lg: 16px;
+  --md-sys-shape-xl: 28px;
+  --md-sys-shape-full: 9999px;
+
+  /* Elevation (Mocha: dark surfaces need soft tinted shadows) */
+  --md-sys-elevation-0: none;
+  --md-sys-elevation-1:
+    0 1px 2px 0 color-mix(in oklab, var(--catppuccin-color-crust) 50%, transparent),
+    0 1px 3px 1px color-mix(in oklab, var(--catppuccin-color-crust) 28%, transparent);
+  --md-sys-elevation-2:
+    0 1px 2px 0 color-mix(in oklab, var(--catppuccin-color-crust) 52%, transparent),
+    0 2px 6px 2px color-mix(in oklab, var(--catppuccin-color-crust) 30%, transparent);
+  --md-sys-elevation-3:
+    0 1px 3px 0 color-mix(in oklab, var(--catppuccin-color-crust) 55%, transparent),
+    0 4px 8px 3px color-mix(in oklab, var(--catppuccin-color-crust) 32%, transparent);
+  --md-sys-elevation-4:
+    0 2px 3px 0 color-mix(in oklab, var(--catppuccin-color-crust) 55%, transparent),
+    0 6px 10px 4px color-mix(in oklab, var(--catppuccin-color-crust) 34%, transparent);
+  --md-sys-elevation-5:
+    0 4px 4px 0 color-mix(in oklab, var(--catppuccin-color-crust) 58%, transparent),
+    0 8px 12px 6px color-mix(in oklab, var(--catppuccin-color-crust) 36%, transparent);
+
+  /* State layer opacities */
+  --md-sys-state-hover-opacity: 0.08;
+  --md-sys-state-focus-opacity: 0.10;
+  --md-sys-state-pressed-opacity: 0.10;
+  --md-sys-state-dragged-opacity: 0.16;
+
+  /* Motion */
+  --md-sys-motion-duration-short: 100ms;
+  --md-sys-motion-duration-medium: 200ms;
+  --md-sys-motion-duration-long: 300ms;
+  --md-sys-motion-duration-entrance: 500ms;
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+.latte {
+  --md-sys-color-primary: var(--accent);
+  --md-sys-color-on-primary: var(--catppuccin-color-base);
+  --md-sys-color-primary-container: color-mix(in oklab, var(--accent) 22%, var(--catppuccin-color-base));
+  --md-sys-color-on-primary-container: var(--catppuccin-color-text);
+
+  --md-sys-color-secondary: var(--catppuccin-color-blue);
+  --md-sys-color-on-secondary: var(--catppuccin-color-base);
+  --md-sys-color-secondary-container: color-mix(in oklab, var(--catppuccin-color-blue) 22%, var(--catppuccin-color-base));
+  --md-sys-color-on-secondary-container: var(--catppuccin-color-text);
+
+  --md-sys-color-tertiary: var(--catppuccin-color-teal);
+  --md-sys-color-on-tertiary: var(--catppuccin-color-base);
+  --md-sys-color-tertiary-container: color-mix(in oklab, var(--catppuccin-color-teal) 22%, var(--catppuccin-color-base));
+  --md-sys-color-on-tertiary-container: var(--catppuccin-color-text);
+
+  --md-sys-color-error: var(--catppuccin-color-red);
+  --md-sys-color-on-error: var(--catppuccin-color-base);
+  --md-sys-color-error-container: color-mix(in oklab, var(--catppuccin-color-red) 22%, var(--catppuccin-color-base));
+  --md-sys-color-on-error-container: var(--catppuccin-color-text);
+
+  --md-sys-color-surface: var(--catppuccin-color-base);
+  --md-sys-color-on-surface: var(--catppuccin-color-text);
+  --md-sys-color-surface-variant: var(--catppuccin-color-surface0);
+  --md-sys-color-on-surface-variant: var(--catppuccin-color-subtext1);
+
+  /* Latte ramp is monotonic away from page in the opposite direction. */
+  --md-sys-color-surface-container-lowest: var(--catppuccin-color-mantle);
+  --md-sys-color-surface-container-low: var(--catppuccin-color-crust);
+  --md-sys-color-surface-container: var(--catppuccin-color-surface0);
+  --md-sys-color-surface-container-high: var(--catppuccin-color-surface1);
+  --md-sys-color-surface-container-highest: var(--catppuccin-color-surface2);
+
+  --md-sys-color-outline: var(--catppuccin-color-surface2);
+  --md-sys-color-outline-variant: var(--catppuccin-color-surface1);
+
+  --md-sys-color-scrim: color-mix(in oklab, var(--catppuccin-color-crust) 32%, transparent);
+
+  /* Lighter, cooler shadows for Latte. */
+  --md-sys-elevation-0: none;
+  --md-sys-elevation-1:
+    0 1px 2px 0 color-mix(in oklab, var(--catppuccin-color-crust) 28%, transparent),
+    0 1px 3px 1px color-mix(in oklab, var(--catppuccin-color-text) 6%, transparent);
+  --md-sys-elevation-2:
+    0 1px 2px 0 color-mix(in oklab, var(--catppuccin-color-crust) 30%, transparent),
+    0 2px 6px 2px color-mix(in oklab, var(--catppuccin-color-text) 6%, transparent);
+  --md-sys-elevation-3:
+    0 1px 3px 0 color-mix(in oklab, var(--catppuccin-color-crust) 32%, transparent),
+    0 4px 8px 3px color-mix(in oklab, var(--catppuccin-color-text) 8%, transparent);
+  --md-sys-elevation-4:
+    0 2px 3px 0 color-mix(in oklab, var(--catppuccin-color-crust) 34%, transparent),
+    0 6px 10px 4px color-mix(in oklab, var(--catppuccin-color-text) 8%, transparent);
+  --md-sys-elevation-5:
+    0 4px 4px 0 color-mix(in oklab, var(--catppuccin-color-crust) 36%, transparent),
+    0 8px 12px 6px color-mix(in oklab, var(--catppuccin-color-text) 10%, transparent);
+}

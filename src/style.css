@@ -1,19 +1,68 @@
 @import 'tailwindcss';
 @import '@catppuccin/tailwindcss/mocha.css';
+@import './styles/tokens.css';
 
 /* Default global accent — Mauve. Overridden at runtime by useAccent(). */
 :root {
   --accent: var(--catppuccin-color-mauve);
 }
 
-/* Register the accent tokens as Tailwind v4 native colors.
-   `inline` keeps them bound to the live --accent variable
-   so they update reactively when the user picks a new accent. */
+/* Register tokens as Tailwind v4 native utilities.
+   `inline` keeps values bound to live CSS variables (reactive accent/flavor). */
 @theme inline {
   --color-accent: var(--accent);
   --color-accent-soft: color-mix(in oklab, var(--accent) 30%, transparent);
   --color-accent-strong: color-mix(in oklab, var(--accent) 100%, black 18%);
-  --color-accent-on: var(--catppuccin-color-base);
+
+  --color-primary: var(--md-sys-color-primary);
+  --color-on-primary: var(--md-sys-color-on-primary);
+  --color-primary-container: var(--md-sys-color-primary-container);
+  --color-on-primary-container: var(--md-sys-color-on-primary-container);
+
+  --color-secondary: var(--md-sys-color-secondary);
+  --color-on-secondary: var(--md-sys-color-on-secondary);
+  --color-secondary-container: var(--md-sys-color-secondary-container);
+  --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+
+  --color-tertiary: var(--md-sys-color-tertiary);
+  --color-on-tertiary: var(--md-sys-color-on-tertiary);
+  --color-tertiary-container: var(--md-sys-color-tertiary-container);
+  --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+
+  --color-error: var(--md-sys-color-error);
+  --color-on-error: var(--md-sys-color-on-error);
+  --color-error-container: var(--md-sys-color-error-container);
+  --color-on-error-container: var(--md-sys-color-on-error-container);
+
+  --color-surface: var(--md-sys-color-surface);
+  --color-on-surface: var(--md-sys-color-on-surface);
+  --color-surface-variant: var(--md-sys-color-surface-variant);
+  --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+
+  --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+  --color-surface-container-low: var(--md-sys-color-surface-container-low);
+  --color-surface-container: var(--md-sys-color-surface-container);
+  --color-surface-container-high: var(--md-sys-color-surface-container-high);
+  --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+
+  --color-outline: var(--md-sys-color-outline);
+  --color-outline-variant: var(--md-sys-color-outline-variant);
+  --color-scrim: var(--md-sys-color-scrim);
+}
+
+@theme {
+  --radius-xs: var(--md-sys-shape-xs);
+  --radius-sm: var(--md-sys-shape-sm);
+  --radius-md: var(--md-sys-shape-md);
+  --radius-lg: var(--md-sys-shape-lg);
+  --radius-xl: var(--md-sys-shape-xl);
+  --radius-2xl: var(--md-sys-shape-xl);
+  --radius-3xl: var(--md-sys-shape-xl);
+  --radius-full: var(--md-sys-shape-full);
+
+  --shadow-elevation-1: var(--md-sys-elevation-1);
+  --shadow-elevation-2: var(--md-sys-elevation-2);
+  --shadow-elevation-3: var(--md-sys-elevation-3);
 }
 
 /* ─────────── Global resets & base ─────────── */
@@ -63,14 +112,48 @@ pre,
 
 /* ─────────── Selection & focus ─────────── */
 ::selection {
-  background: var(--accent);
-  color: var(--catppuccin-color-base);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-surface);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--md-sys-color-on-surface);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 2px;
+}
+
+/* ─────────── Material state layer ─────────── */
+.state-layer {
+  position: relative;
+  isolation: isolate;
+}
+
+.state-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.state-layer:hover::after {
+  opacity: var(--md-sys-state-hover-opacity);
+}
+
+.state-layer:focus-visible::after {
+  opacity: var(--md-sys-state-focus-opacity);
+}
+
+.state-layer:active::after {
+  opacity: var(--md-sys-state-pressed-opacity);
+}
+
+.state-layer:disabled::after,
+.state-layer[aria-disabled='true']::after {
+  opacity: 0;
 }
 
 /* ─────────── Section container (responsive max-width) ─────────── */

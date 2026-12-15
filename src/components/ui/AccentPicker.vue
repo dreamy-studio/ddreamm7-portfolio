@@ -3,13 +3,11 @@ import { computed, ref } from 'vue'
 import { onClickOutside, onKeyStroke } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { useAccent } from '@/composables/useAccent'
-import { useTheme } from '@/composables/useTheme'
 import { accents } from '@/data/accents'
 import type { AccentId } from '@/types'
 
 const { t } = useI18n()
 const { accent, set } = useAccent()
-const { flavor } = useTheme()
 
 const open = ref(false)
 const root = ref<HTMLElement | null>(null)
@@ -26,15 +24,12 @@ const swatches = computed(() =>
   accents.map((a) => ({
     id: a.id,
     label: t(`accents.${a.id}`),
-    color: flavor.value === 'mocha' ? a.mochaHex : a.latteHex,
+    color: a.color,
     isActive: a.id === accent.value,
   })),
 )
 
-const currentSwatch = computed(() => {
-  const active = accents.find((a) => a.id === accent.value)
-  return flavor.value === 'mocha' ? active?.mochaHex : active?.latteHex
-})
+const currentSwatch = computed(() => accents.find((a) => a.id === accent.value)?.color)
 </script>
 
 <template>
