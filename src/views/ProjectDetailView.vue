@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { getProject } from '@/data/projects'
 import TagChip from '@/components/ui/TagChip.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
+import ProjectArt from '@/components/projects/ProjectArt.vue'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 
 const route = useRoute()
@@ -71,12 +72,20 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
           >
             {{ t(`projects.items.${project.slug}.title`) }}
           </h1>
-          <p
+          <div
             data-reveal
-            class="text-accent-soft text-sm font-medium sm:text-base"
+            class="flex flex-wrap items-center gap-3"
           >
-            {{ t(`projects.items.${project.slug}.role`) }}
-          </p>
+            <p class="text-accent-soft text-sm font-medium sm:text-base">
+              {{ t(`projects.items.${project.slug}.role`) }}
+            </p>
+            <span
+              v-if="project.status !== 'shipped'"
+              class="border-ctp-surface2 text-ctp-overlay1 w-fit rounded-full border px-2 py-0.5 text-[11px] font-medium tracking-wide uppercase"
+              data-testid="project-status"
+              :data-status="project.status"
+            >{{ t(`projects.status.${project.status}`) }}</span>
+          </div>
         </div>
 
         <div
@@ -102,22 +111,12 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
 
         <div
           data-reveal
-          class="bg-ctp-crust relative aspect-video w-full overflow-hidden rounded-2xl"
+          class="bg-ctp-crust overflow-hidden rounded-2xl"
         >
-          <img
-            v-if="project.cover"
+          <ProjectArt
+            :title="t(`projects.items.${project.slug}.title`)"
             :src="project.cover"
-            :alt="t(`projects.items.${project.slug}.title`)"
-            class="h-full w-full object-cover"
-            loading="lazy"
-            decoding="async"
-          >
-          <div
-            v-else
-            class="text-ctp-overlay1 flex h-full w-full items-center justify-center text-sm"
-          >
-            {{ t(`projects.items.${project.slug}.title`) }}
-          </div>
+          />
         </div>
 
         <div class="flex max-w-3xl flex-col gap-4">

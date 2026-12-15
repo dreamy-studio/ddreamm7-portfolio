@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import type { Project } from '@/types'
+import ProjectArt from '@/components/projects/ProjectArt.vue'
 
-const props = defineProps<{ project: Project }>()
+const props = defineProps<{ project: Project; featured?: boolean }>()
 
 const { t } = useI18n()
 
@@ -14,23 +15,13 @@ const linkClass =
   <article
     data-testid="project-card"
     class="border-ctp-surface1 bg-ctp-mantle/40 hover:border-accent flex flex-col overflow-hidden rounded-2xl border transition-colors"
+    :class="props.featured ? 'sm:col-span-2' : ''"
   >
-    <div class="bg-ctp-crust relative aspect-video w-full overflow-hidden">
-      <img
-        v-if="props.project.cover"
-        :src="props.project.cover"
-        :alt="t(`projects.items.${props.project.slug}.title`)"
-        class="h-full w-full object-cover"
-        loading="lazy"
-        decoding="async"
-      >
-      <div
-        v-else
-        class="text-ctp-overlay1 flex h-full w-full items-center justify-center text-sm"
-      >
-        {{ t(`projects.items.${props.project.slug}.title`) }}
-      </div>
-    </div>
+    <ProjectArt
+      class="block"
+      :title="t(`projects.items.${props.project.slug}.title`)"
+      :src="props.project.cover"
+    />
 
     <div class="flex flex-1 flex-col gap-2 p-4 sm:p-6">
       <h3 class="text-lg font-semibold">
@@ -45,6 +36,13 @@ const linkClass =
       <p class="text-ctp-subtext1 line-clamp-2 text-sm">
         {{ t(`projects.items.${props.project.slug}.description`) }}
       </p>
+
+      <span
+        v-if="props.project.status !== 'shipped'"
+        class="border-ctp-surface2 text-ctp-overlay1 w-fit rounded-full border px-2 py-0.5 text-[11px] font-medium tracking-wide uppercase"
+        data-testid="project-status"
+        :data-status="props.project.status"
+      >{{ t(`projects.status.${props.project.status}`) }}</span>
 
       <div
         v-if="props.project.links?.source || props.project.links?.download"

@@ -59,6 +59,8 @@
     }
   },
   "projects": {
+    "status": { "wip": "In development", "concept": "Concept" },
+    "placeholder": "Placeholder",
     "heading": "Projects",
     "back": "All projects",
     "detail": {
