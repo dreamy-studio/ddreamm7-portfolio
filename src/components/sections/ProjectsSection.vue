@@ -6,7 +6,7 @@ import ProjectGrid from '@/components/projects/ProjectGrid.vue'
 import { projects } from '@/data/projects'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 
-const props = withDefaults(defineProps<{ limit?: number; level?: 1 | 2 }>(), { level: 2 })
+const props = withDefaults(defineProps<{ limit?: number; level?: 1 | 2 }>(), { limit: undefined, level: 2 })
 
 const { t } = useI18n()
 const root = useTemplateRef<HTMLElement>('root')
