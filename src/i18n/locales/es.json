@@ -67,7 +67,9 @@
     "detail": {
       "year": "Año",
       "stack": "Stack",
-      "highlights": "Highlights"
+      "highlights": "Destacados",
+      "screenshots": "Capturas",
+      "nextSteps": "Próximos pasos"
     },
     "source": "Código",
     "download": "Descargar",
@@ -86,6 +88,10 @@
           "Movimiento del jugador, cámara e interacción escritos desde cero en Unity.",
           "Un inventario pequeño con recogida de objetos y una interfaz sencilla.",
           "Comportamiento de los enemigos con máquinas de estado ligeras."
+        ],
+        "shots": [
+          "Primera versión jugable",
+          "Trabajo en curso"
         ]
       },
       "neon-runner": {
@@ -102,6 +108,10 @@
           "Generación infinita de pista con carriles seguros y dificultad creciente.",
           "Controlador de personaje y cambio de carril pensados para reintentos rápidos.",
           "Un guardado pequeño que conserva la mejor partida entre sesiones."
+        ],
+        "shots": [
+          "Carrera infinita",
+          "Puntuación"
         ]
       },
       "voxel-shooter": {
@@ -118,6 +128,10 @@
           "Mundo de vóxeles por chunks con mallado greedy y edición en tiempo de ejecución.",
           "Destrucción y reconstrucción con el mismo flujo de edición.",
           "Disparo en primera persona apoyado en las consultas de colisión del mundo de vóxeles."
+        ],
+        "shots": [
+          "Arena de combate",
+          "Destrucción de vóxeles"
         ]
       },
       "pixel-art-tool": {
@@ -134,6 +148,10 @@
           "Dibujo sobre canvas con zoom, paneo y edición píxel a píxel.",
           "Capas con reordenación, visibilidad y opacidad.",
           "Exportación a PNG que respeta la rejilla de píxeles en pantalla."
+        ],
+        "shots": [
+          "Editor de lienzo",
+          "Exportación de sprites"
         ]
       },
       "terra-gen": {
@@ -150,6 +168,10 @@
           "Parámetros de ruido por capas expuestos en un inspector de herramienta.",
           "Generación de malla a partir del heightmap para vistas previas rápidas.",
           "Ajustes reutilizables que se guardan y recargan por escena."
+        ],
+        "shots": [
+          "Terreno generado",
+          "Controles de ruido"
         ]
       }
     }

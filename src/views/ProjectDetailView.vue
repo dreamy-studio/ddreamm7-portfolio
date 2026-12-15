@@ -19,6 +19,8 @@ const project = computed(() => {
   return typeof slug === 'string' ? getProject(slug) : undefined
 })
 
+const title = computed(() => (project.value ? t(`projects.items.${project.value.slug}.title`) : ''))
+
 const overview = computed(() => {
   const slug = project.value?.slug
   return slug ? (tm(`projects.items.${slug}.overview`) as string[]) : []
@@ -27,6 +29,18 @@ const overview = computed(() => {
 const highlights = computed(() => {
   const slug = project.value?.slug
   return slug ? (tm(`projects.items.${slug}.highlights`) as string[]) : []
+})
+
+const screenshots = computed(() => {
+  const slug = project.value?.slug
+  if (!slug) return []
+  const caption = (tm(`projects.items.${slug}.shots`) as string[]) ?? []
+  const src = project.value?.screenshots ?? []
+  const count = Math.max(caption.length, src.length, 2) // D6: never an empty section
+  return Array.from({ length: count }, (_, i) => ({
+    caption: caption[i] ?? title.value,
+    src: src[i],
+  }))
 })
 
 const linkClass =
@@ -70,7 +84,7 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
             data-reveal
             class="text-ctp-text text-3xl font-bold sm:text-4xl"
           >
-            {{ t(`projects.items.${project.slug}.title`) }}
+            {{ title }}
           </h1>
           <div
             data-reveal
@@ -97,7 +111,10 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
             <span class="text-ctp-text text-sm font-medium">{{ project.year }}</span>
           </div>
 
-          <div class="flex flex-col gap-1.5">
+          <div
+            v-if="project.stack.length > 0"
+            class="flex flex-col gap-1.5"
+          >
             <span :class="metaLabelClass">{{ t('projects.detail.stack') }}</span>
             <div class="flex flex-wrap gap-2">
               <TagChip
@@ -114,7 +131,7 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
           class="bg-ctp-crust overflow-hidden rounded-2xl"
         >
           <ProjectArt
-            :title="t(`projects.items.${project.slug}.title`)"
+            :title="title"
             :src="project.cover"
           />
         </div>
@@ -135,7 +152,7 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
             data-reveal
             class="text-ctp-text text-xl font-semibold sm:text-2xl"
           >
-            {{ t('projects.detail.highlights') }}
+            {{ t(project.status === 'wip' ? 'projects.detail.nextSteps' : 'projects.detail.highlights') }}
           </h2>
 
           <ul class="flex flex-col gap-2">
@@ -149,6 +166,33 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
               {{ highlight }}
             </li>
           </ul>
+        </div>
+
+        <div class="flex max-w-5xl flex-col gap-4">
+          <h2
+            data-reveal
+            class="text-ctp-text text-xl font-semibold sm:text-2xl"
+          >
+            {{ t('projects.detail.screenshots') }}
+          </h2>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <figure
+              v-for="(shot, i) in screenshots"
+              :key="i"
+              data-reveal
+              class="flex flex-col gap-2"
+            >
+              <ProjectArt
+                class="rounded-xl"
+                :title="title"
+                :caption="shot.caption"
+                :src="shot.src"
+              />
+              <figcaption class="text-ctp-overlay1 text-xs">
+                {{ shot.caption }}
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
         <div

@@ -67,7 +67,9 @@
     "detail": {
       "year": "Year",
       "stack": "Stack",
-      "highlights": "Highlights"
+      "highlights": "Highlights",
+      "screenshots": "Screenshots",
+      "nextSteps": "Next steps"
     },
     "source": "Source",
     "download": "Download",
@@ -86,6 +88,10 @@
           "Player movement, camera and interaction written from scratch in Unity.",
           "A small inventory with item pickups and a simple UI.",
           "Enemy behaviour driven by lightweight state machines."
+        ],
+        "shots": [
+          "First playable",
+          "Work in progress"
         ]
       },
       "neon-runner": {
@@ -102,6 +108,10 @@
           "Endless track generation with safe lanes and difficulty ramping.",
           "Character controller and lane switching tuned for quick retries.",
           "A small save file that keeps the best run between sessions."
+        ],
+        "shots": [
+          "Endless run",
+          "Score chase"
         ]
       },
       "voxel-shooter": {
@@ -118,6 +128,10 @@
           "Chunked voxel world with greedy meshing and block edits at runtime.",
           "Destruction and rebuilding handled by the same edit pipeline.",
           "First-person shooting built on top of the voxel collision queries."
+        ],
+        "shots": [
+          "Combat arena",
+          "Voxel destruction"
         ]
       },
       "pixel-art-tool": {
@@ -134,6 +148,10 @@
           "Canvas drawing with zoom, pan and per-pixel editing.",
           "Layers with reordering, visibility and opacity.",
           "PNG export that matches the on-screen pixel grid."
+        ],
+        "shots": [
+          "Canvas editor",
+          "Sprite export"
         ]
       },
       "terra-gen": {
@@ -150,6 +168,10 @@
           "Layered noise parameters exposed as a small tool inspector.",
           "Heightmap to mesh generation suitable for quick previews.",
           "Reusable settings that can be saved and reloaded per scene."
+        ],
+        "shots": [
+          "Generated terrain",
+          "Noise controls"
         ]
       }
     }
