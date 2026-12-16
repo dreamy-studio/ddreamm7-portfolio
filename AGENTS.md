@@ -41,6 +41,7 @@ and pull request. Before committing, run `pnpm lint:check`, `pnpm build` and `pn
 - **Dark Forest is the owner's next project, not a shipped one.** Its repository is private and empty, so it has no link, no stack and no captures; the copy says only that it has started and what is next. When the repo has content: fill `stack`, add `links.source`, drop in `cover`/`screenshots`, flip `status` to `'shipped'`, and update the two e2e tests that forbid outbound links and require the `wip` chip.
 - **Sharing cards:** `usePageSeo` announces `og:image` via `src/seo/og-image.ts`; `scripts/gen-og.ts` writes the matching PNG from the page's own `<title>`, `og:image:alt` and `og:url`. Change a title and the card follows on the next build. Fonts are committed under `assets/fonts/` because resvg cannot read the `woff2` shipped to browsers.
 - **Planning docs start at `docs/superpowers/README.md`** — the status board. `plans/` and `specs/` hold live work only; landed plans live under `archive/`. Never execute anything from `archive/`.
+- **Design guide:** `docs/design/style-guide.md` is the living Material 3 + Catppuccin guide. Every new component follows it; resolve conflicts by changing the guide and the token/component together.
 
 ## Version expectations
 
