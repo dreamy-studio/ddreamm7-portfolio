@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { skillCategories } from '@/data/skills'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import AppChip from '@/components/ui/AppChip.vue'
+import AppCard from '@/components/ui/AppCard.vue'
 
 const { t } = useI18n()
 </script>
@@ -21,14 +22,15 @@ const { t } = useI18n()
       </div>
 
       <div class="grid gap-3 sm:grid-cols-2 sm:gap-6">
-        <div
+        <AppCard
           v-for="cat in skillCategories"
           :key="cat.id"
           data-reveal
-          class="border-ctp-surface1 bg-ctp-mantle/40 hover:border-accent flex flex-col gap-2.5 rounded-2xl border p-4 transition-colors sm:gap-4 sm:p-6"
+          variant="filled"
+          class="flex flex-col gap-2.5 sm:gap-4"
         >
-          <h3 class="text-ctp-text flex items-center gap-2 text-lg font-semibold">
-            <span class="bg-accent block h-1.5 w-1.5 rounded-full" />
+          <h3 class="text-on-surface flex items-center gap-2 text-title-medium font-semibold">
+            <span class="bg-primary block h-1.5 w-1.5 rounded-full" />
             {{ t(`skills.categories.${cat.id}`) }}
           </h3>
           <div class="flex flex-wrap gap-2">
@@ -39,7 +41,7 @@ const { t } = useI18n()
               :href="item.url"
             />
           </div>
-        </div>
+        </AppCard>
       </div>
     </div>
   </section>

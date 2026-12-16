@@ -2,19 +2,23 @@
 import { useI18n } from 'vue-i18n'
 import type { Project } from '@/types'
 import ProjectArt from '@/components/projects/ProjectArt.vue'
+import AppCard from '@/components/ui/AppCard.vue'
 
 const props = defineProps<{ project: Project; featured?: boolean }>()
 
 const { t } = useI18n()
 
 const linkClass =
-  'flex-1 border border-ctp-surface1 bg-ctp-surface0/60 text-ctp-subtext1 hover:border-accent hover:text-accent inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors'
+  'state-layer flex-1 border border-outline bg-surface text-on-surface inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-label-large font-medium transition-colors'
 </script>
 
 <template>
-  <article
+  <AppCard
+    as="article"
     data-testid="project-card"
-    class="border-ctp-surface1 bg-ctp-mantle/40 hover:border-accent flex flex-col overflow-hidden rounded-2xl border transition-colors"
+    variant="elevated"
+    :interactive="true"
+    class="!p-0 flex flex-col overflow-hidden"
     :class="props.featured ? 'sm:col-span-2' : ''"
   >
     <ProjectArt
@@ -24,22 +28,22 @@ const linkClass =
     />
 
     <div class="flex flex-1 flex-col gap-2 p-4 sm:p-6">
-      <h3 class="text-lg font-semibold">
+      <h3 class="text-title-large font-semibold">
         <RouterLink
           :to="{ name: 'project', params: { slug: props.project.slug } }"
-          class="text-ctp-text hover:text-accent transition-colors"
+          class="text-on-surface transition-colors"
         >
           {{ t(`projects.items.${props.project.slug}.title`) }}
         </RouterLink>
       </h3>
 
-      <p class="text-ctp-subtext1 line-clamp-2 text-sm">
+      <p class="text-on-surface-variant line-clamp-2 text-body-medium">
         {{ t(`projects.items.${props.project.slug}.description`) }}
       </p>
 
       <span
         v-if="props.project.status !== 'shipped'"
-        class="border-ctp-surface2 text-ctp-overlay1 w-fit rounded-full border px-2 py-0.5 text-[11px] font-medium tracking-wide uppercase"
+        class="border-outline text-on-surface-variant w-fit rounded-full border px-2 py-0.5 text-label-small font-medium tracking-wide uppercase"
         data-testid="project-status"
         :data-status="props.project.status"
       >{{ t(`projects.status.${props.project.status}`) }}</span>
@@ -97,5 +101,5 @@ const linkClass =
         </a>
       </div>
     </div>
-  </article>
+  </AppCard>
 </template>
