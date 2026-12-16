@@ -62,7 +62,7 @@ test.describe('desktop navigation', () => {
       ['Contact', '/#contact'],
     ] as const) {
       await footerNav.getByRole('link', { name: label, exact: true }).click()
-      await expect(page).toHaveURL(new RegExp(`${path.replace('#', '#')}$`))
+      await expect(page).toHaveURL(new RegExp(`${path}$`))
       if (path.startsWith('/#')) {
         await expect(page.locator(path.slice(1))).toBeInViewport()
       }
