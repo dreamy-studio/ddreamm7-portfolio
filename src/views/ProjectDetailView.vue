@@ -3,7 +3,7 @@ import { computed, useTemplateRef } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { getProject } from '@/data/projects'
-import TagChip from '@/components/ui/TagChip.vue'
+import AppChip from '@/components/ui/AppChip.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 import ProjectArt from '@/components/projects/ProjectArt.vue'
 import { useScrollReveal } from '@/composables/useScrollReveal'
@@ -117,7 +117,7 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
           >
             <span :class="metaLabelClass">{{ t('projects.detail.stack') }}</span>
             <div class="flex flex-wrap gap-2">
-              <TagChip
+              <AppChip
                 v-for="tech in project.stack"
                 :key="tech"
                 :label="tech"

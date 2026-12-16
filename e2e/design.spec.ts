@@ -77,4 +77,36 @@ test.describe('design system', () => {
     )
     expect(after).not.toBe(before)
   })
+
+  test('chips use material sizing and keep external-link attributes', async ({ page }) => {
+    await page.goto('/skills')
+    const chip = page.locator('a:has-text("Vue")').first()
+    await expect(chip).toBeVisible()
+
+    const styles = await chip.evaluate((el) => {
+      const cs = getComputedStyle(el)
+      const root = getComputedStyle(document.documentElement)
+      return {
+        height: cs.height,
+        color: cs.color,
+        expected: root.getPropertyValue('--md-sys-color-on-surface-variant').trim(),
+        target: el.getAttribute('target'),
+        rel: el.getAttribute('rel'),
+      }
+    })
+
+    expect(styles.height).toBe('32px')
+    expect(styles.target).toBe('_blank')
+    expect(styles.rel).toContain('noopener')
+
+    const expected = await page.evaluate((value) => {
+      const probe = document.createElement('div')
+      probe.style.color = value
+      document.body.appendChild(probe)
+      const color = getComputedStyle(probe).color
+      probe.remove()
+      return color
+    }, styles.expected)
+    expect(styles.color).toBe(expected)
+  })
 })

@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { skillCategories } from '@/data/skills'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
-import TagChip from '@/components/ui/TagChip.vue'
+import AppChip from '@/components/ui/AppChip.vue'
 
 const { t } = useI18n()
 </script>
@@ -15,9 +15,7 @@ const { t } = useI18n()
   >
     <div class="flex flex-col gap-6 sm:gap-10 section-container">
       <div data-reveal>
-        <SectionHeading
-          :level="1"
-        >
+        <SectionHeading :level="1">
           {{ t('skills.heading') }}
         </SectionHeading>
       </div>
@@ -34,11 +32,11 @@ const { t } = useI18n()
             {{ t(`skills.categories.${cat.id}`) }}
           </h3>
           <div class="flex flex-wrap gap-2">
-            <TagChip
+            <AppChip
               v-for="item in cat.items"
               :key="item.name"
               :label="item.name"
-              :url="item.url"
+              :href="item.url"
             />
           </div>
         </div>
