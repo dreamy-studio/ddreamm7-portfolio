@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import TypewriterText from '@/components/ui/TypewriterText.vue'
-import GradientButton from '@/components/ui/GradientButton.vue'
+import AppButton from '@/components/ui/AppButton.vue'
 
 const { tm, t, locale } = useI18n()
 
@@ -35,7 +35,7 @@ function isTypewriter(p: string): boolean {
           </SectionHeading>
         </div>
 
-        <div class="text-ctp-subtext1 flex flex-col gap-4 text-base leading-relaxed sm:text-lg">
+        <div class="text-on-surface-variant flex flex-col gap-4 text-body-large leading-relaxed sm:text-title-medium">
           <template
             v-for="(p, i) in paragraphs"
             :key="i"
@@ -65,18 +65,18 @@ function isTypewriter(p: string): boolean {
           class="mt-10 flex flex-wrap gap-3"
           data-reveal
         >
-          <GradientButton
-            variant="primary"
+          <AppButton
+            variant="filled"
             :to="{ name: 'projects' }"
           >
             {{ t('nav.items.projects') }}
-          </GradientButton>
-          <GradientButton
-            variant="outline"
+          </AppButton>
+          <AppButton
+            variant="outlined"
             :to="{ name: 'contact' }"
           >
             {{ t('nav.items.contact') }}
-          </GradientButton>
+          </AppButton>
         </div>
       </div>
     </div>

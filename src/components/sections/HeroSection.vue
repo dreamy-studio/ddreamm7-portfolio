@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { profile } from '@/data/profile'
-import GradientButton from '@/components/ui/GradientButton.vue'
+import AppButton from '@/components/ui/AppButton.vue'
 
 const { t } = useI18n()
 </script>
@@ -15,26 +15,26 @@ const { t } = useI18n()
     <div class="section-container relative z-10 flex flex-col gap-8">
       <span
         data-reveal
-        class="border-ctp-surface1 bg-ctp-surface0/60 text-ctp-subtext1 inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium"
+        class="border-outline-variant bg-surface-container text-on-surface-variant inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-label-medium font-medium"
       >
-        <span class="bg-accent block h-2 w-2 animate-pulse rounded-full" />
+        <span class="bg-primary block h-2 w-2 animate-pulse rounded-full" />
         {{ profile.location }}
       </span>
 
       <h1
         data-reveal
-        class="text-4xl leading-[1.05] font-extrabold tracking-tight break-words sm:text-5xl md:text-7xl lg:text-8xl"
+        class="text-display-small sm:text-display-medium lg:text-display-large relative leading-[1.05] font-extrabold tracking-tight break-words text-on-surface"
       >
         <span
-          class="from-accent via-accent to-accent-strong bg-gradient-to-br bg-clip-text text-transparent"
-        >
-          {{ t('hero.greeting', { name: profile.displayName }) }}
-        </span>
+          aria-hidden="true"
+          class="bg-accent/20 pointer-events-none absolute -inset-x-6 top-1/2 -z-10 h-24 -translate-y-1/2 rounded-full blur-3xl sm:h-32"
+        />
+        {{ t('hero.greeting', { name: profile.displayName }) }}
       </h1>
 
       <p
         data-reveal
-        class="text-ctp-subtext1 max-w-3xl text-lg sm:text-xl md:text-2xl"
+        class="text-on-surface-variant max-w-3xl text-body-large sm:text-title-large"
       >
         {{ t('hero.tagline') }}
       </p>
@@ -43,25 +43,25 @@ const { t } = useI18n()
         data-reveal
         class="flex flex-wrap items-center gap-3"
       >
-        <GradientButton
-          variant="primary"
+        <AppButton
+          variant="filled"
           size="lg"
           :to="{ name: 'contact' }"
         >
           {{ t('hero.ctaContact') }}
-        </GradientButton>
-        <GradientButton
-          variant="outline"
+        </AppButton>
+        <AppButton
+          variant="outlined"
           size="lg"
           :to="{ name: 'projects' }"
         >
           {{ t('nav.items.projects') }}
-        </GradientButton>
+        </AppButton>
       </div>
 
       <div
         data-reveal
-        class="text-accent mt-6 flex items-center gap-2 self-center text-xs tracking-[0.3em] uppercase sm:self-start"
+        class="text-on-surface-variant mt-6 flex items-center gap-2 self-center text-label-medium tracking-[0.3em] uppercase sm:self-start"
         :aria-label="t('hero.scroll')"
       >
         <span>{{ t('hero.scroll') }}</span>
