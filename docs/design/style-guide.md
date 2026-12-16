@@ -91,7 +91,7 @@ Inter Variable for all roles; JetBrains Mono only for code/monospace numerals. T
 ## 4. Patterns
 - **Sections:** `section-container` + `py-16 sm:py-24`; section headings use `SectionHeading` (level 1 on route pages, level 2 on home per plan 06).
 - **Cards:** project cards elevated+interactive; skill groups filled; experience entries outlined; contact container filled.
-- **Navigation:** top app bar + nav links `text-on-surface-variant` current=`text-on-surface` with primary underline (not accent text). Mobile nav is `AppDialog` anchored panel.
+- **Navigation:** top app bar with four in-page anchors (About/Skills/Experience/Contact → home `#hash`) plus one real route (Projects). On `/`, the current item follows `useActiveSection` (hero/about/skills/projects/experience/contact); on other routes only the matching route is current (a project detail counts as Projects). Current styling is `text-on-surface` with a primary underline — not accent text — so the accent stays decorative and the cue remains readable across all accents/flavors. Mobile nav is an anchored `AppDialog` panel.
 - **Dialogs/popovers:** accent picker is a dialog/popover surface (`surface-container-high`, elevation 2, shape md) with `aria-pressed` swatches. Every dialog gets its `label` and `closeLabel` from the locale files.
 - **Anchored dialogs:** the mobile nav is `AppDialog` in `anchored` mode — an inline panel under the top bar. It keeps the modal contract (focus trap, Escape, focus restore, body scroll lock) and therefore declares `aria-modal="true"`, even though the page behind stays pointer-reachable. That is deliberate and is the one place the declaration is broader than the visual gating; do not copy it to a surface that neither traps focus nor locks scroll.
 

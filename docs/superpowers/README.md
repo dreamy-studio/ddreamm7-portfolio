@@ -24,20 +24,21 @@ and `docs/design/style-guide.md` is the rulebook new components follow.
 
 ## Where the project stands
 
-Live site: Vue 3 + vite-ssg prerendered static site, history mode, six routes plus a catch-all 404, in English (`/…`) and Spanish (`/es/…`).
+Live site: Vue 3 + vite-ssg prerendered static site, history mode, a one-page home plus projects and project detail pages (and a catch-all 404), in English (`/…`) and Spanish (`/es/…`).
 
 | Area | State |
 |---|---|
 | Deck + scroll | Native document scroll, GSAP reveals, desktop-only proximity snap. No scroll hijacking. |
-| Routing | `/`, `/skills`, `/projects`, `/projects/:slug`, `/experience`, `/contact`, in-place 404. Spanish mirrors via route aliases (`/es/…`); locale is URL-derived. |
+| Routing | `/` (one-page: hero, about, skills, projects preview, experience, contact), `/projects`, `/projects/:slug`, in-place 404. Spanish mirrors via route aliases (`/es/…`); locale is URL-derived. |
 | Prerender/SEO | `vite-ssg` emits one HTML per route per locale; per-route translated titles/descriptions/canonical/hreflang/OG, `sitemap.xml`, `robots.txt`, real 404 status. The 404 is `noindex` and carries no canonical, hreflang or `og:url`. Sharing cards (1200×630) are generated at build from each page's own meta. |
 | Theming | Catppuccin Mocha/Latte under a Material 3 token layer (`src/styles/tokens.css`): roles, type scale, shape, elevation, state layers. Runtime accent, persisted and applied before mount. `docs/design/style-guide.md` is the living rulebook. |
 | Tests | Playwright specs covering routes, history, scroll, i18n, hydration, metadata/SEO, the 28-pair accent contrast matrix and the component contracts. `scripts/check-style-tokens.ts` runs inside `pnpm lint:check` and fails on token drift (hex, `ctp-*` utilities, accent-as-text, missing roles). |
 | CI | `.github/workflows/ci.yml`: lint → build → Playwright on every push to `main` and every PR. |
-| **Not done** | Route-aware analytics, the one-page composition (plan 06), ops/rename (plan 07). |
+| **Not done** | Route-aware analytics, ops/rename (plan 07). |
 
 Known gaps that the roadmap below exists to close:
 
+- The site is a one-page portfolio with project detail pages. `/` carries every section (projects as a capped preview); `/projects` is the full list and `/projects/:slug` the detail. The deleted `/skills`, `/experience` and `/contact` URLs return a real 404.
 - The projects section is honest about maturity: `dark-forest` is the project being started next
   (`github.com/dreamy-studio/dark-forest`, private and empty) and carries an "in development" status with
   a "next steps" list, while the other four entries are labelled concepts. No cover or screenshot art is
