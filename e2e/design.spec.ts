@@ -134,4 +134,29 @@ test.describe('design system', () => {
     expect(restored.overflow).toBe('')
     expect(restored.activeTestId).toBe('menu-toggle')
   })
+
+  test('no horizontal overflow at 320px and hero heading uses on-surface', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    for (const path of ['/', '/projects', '/projects/dark-forest']) {
+      await page.goto(path)
+      const overflow = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+      }))
+      expect(overflow.scrollWidth, path).toBeLessThanOrEqual(overflow.innerWidth + 1)
+    }
+
+    await page.goto('/')
+    const h1 = page.locator('h1').first()
+    const color = await h1.evaluate((el) => getComputedStyle(el).color)
+    const expected = await page.evaluate(() => {
+      const probe = document.createElement('div')
+      probe.style.color = 'var(--md-sys-color-on-surface)'
+      document.body.appendChild(probe)
+      const c = getComputedStyle(probe).color
+      probe.remove()
+      return c
+    })
+    expect(color).toBe(expected)
+  })
 })

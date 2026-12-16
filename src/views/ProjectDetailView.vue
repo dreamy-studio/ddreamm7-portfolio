@@ -44,9 +44,9 @@ const screenshots = computed(() => {
 })
 
 const linkClass =
-  'border-ctp-surface1 bg-ctp-surface0/60 text-ctp-subtext1 hover:border-accent hover:text-accent inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-colors'
+  'state-layer border border-outline bg-surface text-on-surface inline-flex items-center justify-center gap-1.5 rounded-full px-4 h-10 text-label-large font-medium transition-colors'
 
-const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppercase'
+const metaLabelClass = 'text-on-surface-variant text-label-small font-medium tracking-wide uppercase'
 </script>
 
 <template>
@@ -60,7 +60,7 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
       <div class="flex flex-col gap-6 section-container sm:gap-8">
         <RouterLink
           :to="{ name: 'projects' }"
-          class="text-ctp-subtext1 hover:text-accent inline-flex w-fit items-center gap-1.5 text-sm font-medium transition-colors"
+          class="text-on-surface-variant state-layer inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-1 text-label-large font-medium transition-colors"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -82,7 +82,7 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
         <div class="flex flex-col gap-2">
           <h1
             data-reveal
-            class="text-ctp-text text-3xl font-bold sm:text-4xl"
+            class="text-on-surface text-headline-medium font-bold sm:text-headline-large"
           >
             {{ title }}
           </h1>
@@ -90,12 +90,12 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
             data-reveal
             class="flex flex-wrap items-center gap-3"
           >
-            <p class="text-accent-soft text-sm font-medium sm:text-base">
+            <p class="text-on-surface-variant text-title-medium font-medium">
               {{ t(`projects.items.${project.slug}.role`) }}
             </p>
             <span
               v-if="project.status !== 'shipped'"
-              class="border-ctp-surface2 text-ctp-overlay1 w-fit rounded-full border px-2 py-0.5 text-[11px] font-medium tracking-wide uppercase"
+              class="border-outline text-on-surface-variant w-fit rounded-full border px-2 py-0.5 text-label-small font-medium tracking-wide uppercase"
               data-testid="project-status"
               :data-status="project.status"
             >{{ t(`projects.status.${project.status}`) }}</span>
@@ -108,7 +108,7 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
         >
           <div class="flex flex-col gap-1">
             <span :class="metaLabelClass">{{ t('projects.detail.year') }}</span>
-            <span class="text-ctp-text text-sm font-medium">{{ project.year }}</span>
+            <span class="text-on-surface text-body-medium font-medium">{{ project.year }}</span>
           </div>
 
           <div
@@ -128,7 +128,7 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
 
         <div
           data-reveal
-          class="bg-ctp-crust overflow-hidden rounded-2xl"
+          class="overflow-hidden rounded-md"
         >
           <ProjectArt
             :title="title"
@@ -141,7 +141,7 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
             v-for="(paragraph, i) in overview"
             :key="i"
             data-reveal
-            class="text-ctp-subtext1 leading-relaxed"
+            class="text-on-surface-variant text-body-large leading-relaxed"
           >
             {{ paragraph }}
           </p>
@@ -150,7 +150,7 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
         <div class="flex max-w-3xl flex-col gap-3">
           <h2
             data-reveal
-            class="text-ctp-text text-xl font-semibold sm:text-2xl"
+            class="text-on-surface text-title-large font-semibold sm:text-headline-small"
           >
             {{ t(project.status === 'wip' ? 'projects.detail.nextSteps' : 'projects.detail.highlights') }}
           </h2>
@@ -160,9 +160,9 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
               v-for="(highlight, i) in highlights"
               :key="i"
               data-reveal
-              class="text-ctp-subtext1 flex items-start gap-2.5 leading-relaxed"
+              class="text-on-surface-variant flex items-start gap-2.5 text-body-large leading-relaxed"
             >
-              <span class="bg-accent mt-2 block h-1.5 w-1.5 shrink-0 rounded-full" />
+              <span class="bg-primary mt-2 block h-1.5 w-1.5 shrink-0 rounded-full" />
               {{ highlight }}
             </li>
           </ul>
@@ -171,7 +171,7 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
         <div class="flex max-w-5xl flex-col gap-4">
           <h2
             data-reveal
-            class="text-ctp-text text-xl font-semibold sm:text-2xl"
+            class="text-on-surface text-title-large font-semibold sm:text-headline-small"
           >
             {{ t('projects.detail.screenshots') }}
           </h2>
@@ -183,12 +183,12 @@ const metaLabelClass = 'text-ctp-overlay1 text-xs font-medium tracking-wide uppe
               class="flex flex-col gap-2"
             >
               <ProjectArt
-                class="rounded-xl"
+                class="rounded-md"
                 :title="title"
                 :caption="shot.caption"
                 :src="shot.src"
               />
-              <figcaption class="text-ctp-overlay1 text-xs">
+              <figcaption class="text-on-surface-variant text-label-small">
                 {{ shot.caption }}
               </figcaption>
             </figure>

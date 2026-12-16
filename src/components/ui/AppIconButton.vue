@@ -52,6 +52,7 @@ const classes = computed(() => [
     :aria-label="label"
     :title="label"
     :class="classes"
+    v-bind="$attrs"
   >
     <slot />
   </a>

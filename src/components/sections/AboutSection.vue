@@ -84,59 +84,13 @@ function isTypewriter(p: string): boolean {
 </template>
 
 <style scoped>
-:deep(.bio-link-osu) {
-  background: linear-gradient(90deg, #ffffff, #ff66aa, #ffffff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  background-size: 200% 100%;
-  animation: osu-shimmer 3s linear infinite;
-  text-decoration: underline;
-  font-weight: 700;
-}
-
-@keyframes osu-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
-}
-
+:deep(.bio-link-osu),
 :deep(.bio-link-catppuccin) {
-  background: linear-gradient(
-    90deg,
-    #f5e0dc,
-    #f2cdcd,
-    #f5c2e7,
-    #cba6f7,
-    #f38ba8,
-    #eba0ac,
-    #fab387,
-    #f9e2af,
-    #a6e3a1,
-    #94e2d5,
-    #89dceb,
-    #74c7ec,
-    #89b4fa,
-    #b4befe
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  background-size: 200% 100%;
-  animation: catpuccin-shimmer 4s linear infinite;
-  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
   text-decoration: underline;
-}
-
-@keyframes catpuccin-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
+  text-decoration-color: var(--md-sys-color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  font-weight: 700;
 }
 </style>
