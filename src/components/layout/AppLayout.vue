@@ -15,7 +15,7 @@ const router = useRouter()
 const progress = useScrollProgress()
 const layout = useTemplateRef<HTMLElement>('layout')
 const mainEl = useTemplateRef<HTMLElement>('main')
-const activeSection = useActiveSection(['hero', 'about'])
+const activeSection = useActiveSection(['hero', 'about', 'skills', 'projects', 'experience', 'contact'])
 
 usePageSeo()
 useScrollReveal(layout, { selector: 'header, footer' })

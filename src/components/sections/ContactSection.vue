@@ -4,13 +4,15 @@ import SectionHeading from '@/components/ui/SectionHeading.vue'
 import SocialIconLink from '@/components/ui/SocialIconLink.vue'
 import AppCard from '@/components/ui/AppCard.vue'
 
+withDefaults(defineProps<{ level?: 1 | 2 | 3 }>(), { level: 1 })
+
 const { t } = useI18n()
 </script>
 
 <template>
   <section
     id="contact"
-    class="flex min-h-[calc(100dvh-var(--header-h))] w-full items-center py-16"
+    class="w-full py-16 sm:py-24"
     aria-label="Contact"
   >
     <div class="section-container">
@@ -19,7 +21,7 @@ const { t } = useI18n()
         class="flex flex-col items-center gap-8 text-center"
       >
         <div data-reveal>
-          <SectionHeading :level="1">
+          <SectionHeading :level="level">
             {{ t('contact.heading') }}
           </SectionHeading>
         </div>

@@ -4,6 +4,10 @@ import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import HeroSection from '@/components/sections/HeroSection.vue'
 import AboutSection from '@/components/sections/AboutSection.vue'
+import SkillsSection from '@/components/sections/SkillsSection.vue'
+import ProjectsSection from '@/components/sections/ProjectsSection.vue'
+import ExperienceSection from '@/components/sections/ExperienceSection.vue'
+import ContactSection from '@/components/sections/ContactSection.vue'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useDeckSnap } from '@/composables/useDeckSnap'
 
@@ -28,5 +32,12 @@ useScrollReveal(deck)
     </a>
     <HeroSection />
     <AboutSection />
+    <SkillsSection :level="2" />
+    <ProjectsSection
+      :limit="3"
+      :level="2"
+    />
+    <ExperienceSection :level="2" />
+    <ContactSection :level="2" />
   </div>
 </template>
