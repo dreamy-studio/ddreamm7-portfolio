@@ -42,6 +42,7 @@ const currentSwatch = computed(() => accents.find((a) => a.id === accent.value)?
       :label="t('header.accent')"
       :aria-expanded="open"
       aria-haspopup="dialog"
+      aria-controls="accent-picker-dialog"
       @click="open = !open"
     >
       <span
@@ -60,14 +61,15 @@ const currentSwatch = computed(() => accents.find((a) => a.id === accent.value)?
     >
       <div
         v-if="open"
+        id="accent-picker-dialog"
         role="dialog"
         :aria-label="t('header.accent')"
-        class="border-outline-variant bg-surface-container-high absolute top-full right-0 z-[100] mt-2 w-64 origin-top-right rounded-md border p-3 shadow-elevation-2"
+        class="border-outline-variant bg-surface-container-high absolute top-full right-0 z-[100] mt-2 w-72 origin-top-right rounded-md border p-3 shadow-elevation-2"
       >
         <div class="text-on-surface-variant mb-2 px-1 text-label-medium font-semibold tracking-wider uppercase">
           {{ t('header.accent') }}
         </div>
-        <div class="grid grid-cols-7 gap-2">
+        <div class="flex flex-col">
           <button
             v-for="s in swatches"
             :key="s.id"
@@ -76,27 +78,32 @@ const currentSwatch = computed(() => accents.find((a) => a.id === accent.value)?
             :aria-label="s.label"
             :aria-pressed="s.isActive"
             :title="s.label"
-            class="state-layer ring-outline-variant relative flex aspect-square cursor-pointer items-center justify-center rounded-full ring-1 transition-transform hover:scale-110 focus-visible:scale-110"
-            :class="s.isActive ? 'ring-primary ring-2' : ''"
-            :style="{ backgroundColor: s.color }"
+            class="state-layer text-on-surface flex items-center gap-3 rounded-sm px-2 py-2 text-left text-label-large"
             @click="pick(s.id)"
           >
-            <svg
-              v-if="s.isActive"
-              xmlns="http://www.w3.org/2000/svg"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="text-surface"
-              aria-hidden="true"
+            <span
+              class="ring-outline-variant relative inline-flex size-6 shrink-0 items-center justify-center rounded-full ring-1"
+              :class="s.isActive ? 'ring-primary ring-2' : ''"
+              :style="{ backgroundColor: s.color }"
             >
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
+              <svg
+                v-if="s.isActive"
+                xmlns="http://www.w3.org/2000/svg"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="text-surface"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <span class="text-on-surface-variant">{{ s.label }}</span>
           </button>
         </div>
       </div>

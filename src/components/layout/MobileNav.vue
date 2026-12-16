@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import LocaleSwitcher from '@/components/ui/LocaleSwitcher.vue'
 import ThemeToggle from '@/components/ui/ThemeToggle.vue'
 import AccentPicker from '@/components/ui/AccentPicker.vue'
 import AppIconButton from '@/components/ui/AppIconButton.vue'
+import AppDialog from '@/components/ui/AppDialog.vue'
 import { NAV_SECTIONS, isNavItemCurrent } from '@/router/nav'
 
 const props = defineProps<{ activeSection?: string }>()
@@ -20,13 +21,6 @@ watch(
     open.value = false
   },
 )
-
-function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && open.value) open.value = false
-}
-
-onMounted(() => document.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
@@ -57,10 +51,12 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
       </span>
     </AppIconButton>
 
-    <div
-      v-show="open"
-      id="mobile-nav"
-      class="border-outline-variant bg-surface-container-high absolute inset-x-0 top-full z-50 border-b shadow-elevation-2"
+    <AppDialog
+      :open="open"
+      :label="t('nav.menu')"
+      anchored
+      panel-id="mobile-nav"
+      @close="open = false"
     >
       <nav class="flex flex-col p-4">
         <RouterLink
@@ -81,6 +77,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
         <ThemeToggle />
         <AccentPicker />
       </div>
-    </div>
+    </AppDialog>
   </div>
 </template>

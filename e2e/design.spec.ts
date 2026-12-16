@@ -109,4 +109,29 @@ test.describe('design system', () => {
     }, styles.expected)
     expect(styles.color).toBe(expected)
   })
+
+  test('mobile dialog traps escape and restores focus', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+
+    const trigger = page.getByTestId('menu-toggle')
+    await expect(trigger).toBeVisible()
+    await trigger.click()
+
+    const dialog = page.getByRole('dialog', { name: /menu|menú/i })
+    await expect(dialog).toBeVisible()
+
+    const overflow = await page.evaluate(() => document.body.style.overflow)
+    expect(overflow).toBe('hidden')
+
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+
+    const restored = await page.evaluate(() => ({
+      overflow: document.body.style.overflow,
+      activeTestId: (document.activeElement as HTMLElement | null)?.dataset.testid ?? null,
+    }))
+    expect(restored.overflow).toBe('')
+    expect(restored.activeTestId).toBe('menu-toggle')
+  })
 })
