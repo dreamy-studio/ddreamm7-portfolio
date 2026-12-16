@@ -3,7 +3,11 @@ import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 interface Props {
   open: boolean
+  /** Accessible name of the panel. */
   label: string
+  /** Accessible name of the scrim close affordance. Required, because the site
+   *  is bilingual and an English label would leak onto `/es`. */
+  closeLabel: string
   /** Render as an anchored panel (no scrim/teleport centering). */
   anchored?: boolean
   panelId?: string
@@ -111,7 +115,7 @@ onBeforeUnmount(() => {
     <button
       type="button"
       class="bg-scrim absolute inset-0"
-      aria-label="Close dialog"
+      :aria-label="props.closeLabel"
       tabindex="-1"
       @click="close"
     />

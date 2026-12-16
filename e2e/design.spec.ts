@@ -135,6 +135,13 @@ test.describe('design system', () => {
     expect(restored.activeTestId).toBe('menu-toggle')
   })
 
+  test('mobile dialog label follows the page language', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/es')
+    await page.getByTestId('menu-toggle').click()
+    await expect(page.getByRole('dialog', { name: 'Menú' })).toBeVisible()
+  })
+
   test('no horizontal overflow at 320px and hero heading uses on-surface', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 })
     for (const path of ['/', '/projects', '/projects/dark-forest']) {

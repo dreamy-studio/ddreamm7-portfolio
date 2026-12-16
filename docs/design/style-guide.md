@@ -83,7 +83,7 @@ Inter Variable for all roles; JetBrains Mono only for code/monospace numerals. T
 | `AppIconButton` | required `label` (aria-label+title), 44×44 min (`size-11`), rounded-full, variants standard/filled/tonal, icon uses currentColor (never accent). |
 | `AppChip` | h-8 rounded-sm `text-label-large`; rest `border-outline text-on-surface-variant`; selected/filter `bg-primary-container text-on-surface` + check icon; `href` renders external link. |
 | `AppCard` | variants filled(`bg-surface-container`) / elevated(`bg-surface-container-low shadow-elevation-1`) / outlined(`bg-surface-container-lowest border-outline-variant`), rounded-md p-4/6, optional `interactive` state-layer. |
-| `AppDialog` | `open`, `label`; scrim `bg-scrim`, panel `bg-surface-container-high rounded-xl shadow-elevation-3`, focus trap + Escape + focus restore + body scroll lock; `anchored` for inline anchored panel. |
+| `AppDialog` | `open`, `label`, `closeLabel` (both translated — never hardcode a dialog string), optional `panelId`; scrim `bg-scrim`, panel `bg-surface-container-high rounded-xl shadow-elevation-3`, focus trap + Escape + focus restore + body scroll lock; `anchored` for the inline anchored panel. |
 | `AppTopBar` | sticky `bg-surface/85` + blur + `border-b border-outline-variant`, no elevation. |
 | `SectionHeading` | eyebrow `text-label-large uppercase text-on-surface-variant` with primary rule; heading `text-headline-* text-on-surface font-bold`. |
 | `ProjectArt` | `aspect-video rounded-md border-outline-variant bg-surface-container-low`; placeholder uses on-surface-variant label/body text. |
@@ -92,7 +92,8 @@ Inter Variable for all roles; JetBrains Mono only for code/monospace numerals. T
 - **Sections:** `section-container` + `py-16 sm:py-24`; section headings use `SectionHeading` (level 1 on route pages, level 2 on home per plan 06).
 - **Cards:** project cards elevated+interactive; skill groups filled; experience entries outlined; contact container filled.
 - **Navigation:** top app bar + nav links `text-on-surface-variant` current=`text-on-surface` with primary underline (not accent text). Mobile nav is `AppDialog` anchored panel.
-- **Dialogs/popovers:** accent picker is a dialog/popover surface (`surface-container-high`, elevation 2, shape md) with `aria-pressed` swatches.
+- **Dialogs/popovers:** accent picker is a dialog/popover surface (`surface-container-high`, elevation 2, shape md) with `aria-pressed` swatches. Every dialog gets its `label` and `closeLabel` from the locale files.
+- **Anchored dialogs:** the mobile nav is `AppDialog` in `anchored` mode — an inline panel under the top bar. It keeps the modal contract (focus trap, Escape, focus restore, body scroll lock) and therefore declares `aria-modal="true"`, even though the page behind stays pointer-reachable. That is deliberate and is the one place the declaration is broader than the visual gating; do not copy it to a surface that neither traps focus nor locks scroll.
 
 ## 5. Do / don't
 

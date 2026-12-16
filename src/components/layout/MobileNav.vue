@@ -54,6 +54,7 @@ watch(
     <AppDialog
       :open="open"
       :label="t('nav.menu')"
+      :close-label="t('nav.close')"
       anchored
       panel-id="mobile-nav"
       @close="open = false"
