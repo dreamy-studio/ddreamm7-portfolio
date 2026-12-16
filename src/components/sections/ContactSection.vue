@@ -4,8 +4,6 @@ import SectionHeading from '@/components/ui/SectionHeading.vue'
 import SocialIconLink from '@/components/ui/SocialIconLink.vue'
 import AppCard from '@/components/ui/AppCard.vue'
 
-withDefaults(defineProps<{ level?: 1 | 2 | 3 }>(), { level: 1 })
-
 const { t } = useI18n()
 </script>
 
@@ -21,7 +19,7 @@ const { t } = useI18n()
         class="flex flex-col items-center gap-8 text-center"
       >
         <div data-reveal>
-          <SectionHeading :level="level">
+          <SectionHeading :level="2">
             {{ t('contact.heading') }}
           </SectionHeading>
         </div>

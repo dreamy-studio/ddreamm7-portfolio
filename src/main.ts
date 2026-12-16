@@ -14,7 +14,7 @@ import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
 import './style.css'
 
-const STATIC_PATHS = ['/', '/skills', '/projects', '/experience', '/contact', '/404']
+const STATIC_PATHS = ['/', '/projects', '/404']
 
 export const createApp = ViteSSG(
   App,
@@ -36,7 +36,7 @@ export const createApp = ViteSSG(
       const current = localeFromPath(from.path)
       if (current === DEFAULT_LOCALE) return true
       const expected = localizedPath(to.path, current)
-      if (expected === from.path) return false // already there in this language
+      if (expected === from.path && to.hash === from.hash) return false // already there in this language
       return { path: expected, hash: to.hash, query: to.query }
     })
 

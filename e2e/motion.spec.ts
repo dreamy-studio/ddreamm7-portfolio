@@ -2,7 +2,7 @@ import { test, expect } from './fixtures'
 
 test.use({ reducedMotion: 'reduce' })
 
-for (const path of ['/', '/skills', '/projects', '/projects/dark-forest', '/experience', '/contact']) {
+for (const path of ['/', '/projects', '/projects/dark-forest']) {
   test(`no reveal is left hidden at ${path}`, async ({ page }) => {
     await page.goto(path)
     const hidden = await page.locator('[data-reveal]').evaluateAll((els) =>

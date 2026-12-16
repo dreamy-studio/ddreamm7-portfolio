@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures'
 
-const ROUTES = ['/', '/skills', '/projects', '/projects/dark-forest', '/experience', '/contact']
+const ROUTES = ['/', '/projects', '/projects/dark-forest']
 
 const collapse = (text: string | null) => (text ?? '').replace(/\s+/g, ' ').trim()
 

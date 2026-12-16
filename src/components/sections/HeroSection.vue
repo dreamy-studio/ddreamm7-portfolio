@@ -46,7 +46,7 @@ const { t } = useI18n()
         <AppButton
           variant="filled"
           size="lg"
-          :to="{ name: 'contact' }"
+          :to="{ name: 'home', hash: '#contact' }"
         >
           {{ t('hero.ctaContact') }}
         </AppButton>

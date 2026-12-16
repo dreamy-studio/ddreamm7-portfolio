@@ -12,9 +12,19 @@ test.describe('mobile menu', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'false')
     await toggle.click()
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-    await page.locator('header').getByRole('link', { name: 'Skills', exact: true }).click()
-    await expect(page).toHaveURL(/\/skills$/)
+    await page.locator('header').getByRole('link', { name: 'Projects', exact: true }).click()
+    await expect(page).toHaveURL(/\/projects$/)
     await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  test('anchor link scrolls home and closes', async ({ page }) => {
+    await page.goto('/')
+    const toggle = page.getByTestId('menu-toggle')
+    await toggle.click()
+    await page.locator('header').getByRole('link', { name: 'Skills', exact: true }).click()
+    await expect(page).toHaveURL(/\/#skills$/)
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.locator('#skills')).toBeInViewport()
   })
 
   test('closes on Escape', async ({ page }) => {
@@ -42,17 +52,20 @@ test.describe('desktop navigation', () => {
     await expect(page.getByTestId('menu-toggle')).toBeHidden()
   })
 
-  test('footer nav reaches every page', async ({ page }) => {
+  test('footer nav reaches every destination', async ({ page }) => {
     await page.goto('/')
     const footerNav = page.locator('footer nav')
     for (const [label, path] of [
-      ['Skills', '/skills'],
+      ['Skills', '/#skills'],
       ['Projects', '/projects'],
-      ['Experience', '/experience'],
-      ['Contact', '/contact'],
+      ['Experience', '/#experience'],
+      ['Contact', '/#contact'],
     ] as const) {
       await footerNav.getByRole('link', { name: label, exact: true }).click()
-      await expect(page).toHaveURL(new RegExp(`${path}$`))
+      await expect(page).toHaveURL(new RegExp(`${path.replace('#', '#')}$`))
+      if (path.startsWith('/#')) {
+        await expect(page.locator(path.slice(1))).toBeInViewport()
+      }
     }
   })
 
@@ -67,10 +80,10 @@ test('focus moves to main after client-side navigation', async ({ page }) => {
   await page.goto('/')
   if (isMobile(page)) {
     await page.getByTestId('menu-toggle').click()
-    await page.locator('#mobile-nav').getByRole('link', { name: 'Skills', exact: true }).click()
+    await page.locator('#mobile-nav').getByRole('link', { name: 'Projects', exact: true }).click()
   } else {
-    await page.locator('header').getByRole('link', { name: 'Skills', exact: true }).click()
+    await page.locator('header').getByRole('link', { name: 'Projects', exact: true }).click()
   }
-  await expect(page).toHaveURL(/\/skills$/)
+  await expect(page).toHaveURL(/\/projects$/)
   await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('main')
 })

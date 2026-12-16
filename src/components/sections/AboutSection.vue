@@ -73,7 +73,7 @@ function isTypewriter(p: string): boolean {
           </AppButton>
           <AppButton
             variant="outlined"
-            :to="{ name: 'contact' }"
+            :to="{ name: 'home', hash: '#contact' }"
           >
             {{ t('nav.items.contact') }}
           </AppButton>

@@ -79,8 +79,8 @@ test.describe('design system', () => {
   })
 
   test('chips use material sizing and keep external-link attributes', async ({ page }) => {
-    await page.goto('/skills')
-    const chip = page.locator('a:has-text("Vue")').first()
+    await page.goto('/')
+    const chip = page.locator('#skills a:has-text("Vue")').first()
     await expect(chip).toBeVisible()
 
     const styles = await chip.evaluate((el) => {

@@ -1,18 +1,18 @@
 import { test, expect } from './fixtures'
 
 test('html carries prerendered content before scripts run', async ({ page }) => {
-  const response = await page.request.get('/skills')
+  const response = await page.request.get('/projects')
   const html = await response.text()
   const text = html.replace(/<!--[\s\S]*?-->/g, '')
-  expect(text).toMatch(/<h1[^>]*>[^<]*Skills/i)
-  expect(text).toMatch(/<title>[^<]*Skills/i)
+  expect(text).toMatch(/<h1[^>]*>[^<]*Projects/i)
+  expect(text).toMatch(/<title>[^<]*Projects/i)
 })
 
 test('routes ship distinct translated titles', async ({ page }) => {
-  await page.goto('/experience')
-  await expect(page).toHaveTitle(/Experience/i)
-  await page.goto('/es/experience')
-  await expect(page).toHaveTitle(/Experiencia/i)
+  await page.goto('/projects')
+  await expect(page).toHaveTitle(/Projects/i)
+  await page.goto('/es/projects')
+  await expect(page).toHaveTitle(/Proyectos/i)
 })
 
 test('canonical follows the URL', async ({ page }) => {
@@ -31,7 +31,8 @@ test('hreflang alternates point both ways', async ({ page }) => {
 test('sitemap lists both languages and no 404', async ({ page }) => {
   const xml = await (await page.request.get('/sitemap.xml')).text()
   expect(xml).toContain('<loc>')
-  expect(xml).toContain('/es/skills')
+  expect(xml).toContain('/es/projects')
+  expect(xml).not.toContain('/skills')
   expect(xml).not.toContain('404')
 })
 
@@ -51,7 +52,7 @@ test('404 page is noindex and has no canonical or hreflang', async ({ page }) =>
 })
 
 test('real route keeps canonical and hreflang', async ({ page }) => {
-  const response = await page.request.get('/skills')
+  const response = await page.request.get('/projects')
   const html = await response.text()
   const canonicals = html.match(/rel="canonical"/g) ?? []
   const hreflangs = html.match(/hreflang="/g) ?? []

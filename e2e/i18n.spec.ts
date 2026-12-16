@@ -48,3 +48,11 @@ test('language survives navigation across routes', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'es')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/proyectos/i)
 })
+
+test('anchor navigation keeps the Spanish URL', async ({ page }) => {
+  await page.goto('/es/projects')
+  await clickNavLink(page, /^habilidades$/i)
+  await expect(page).toHaveURL(/\/es#skills$/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es')
+  await expect(page.locator('#skills')).toBeInViewport()
+})

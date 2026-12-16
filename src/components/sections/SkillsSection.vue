@@ -5,8 +5,6 @@ import SectionHeading from '@/components/ui/SectionHeading.vue'
 import AppChip from '@/components/ui/AppChip.vue'
 import AppCard from '@/components/ui/AppCard.vue'
 
-withDefaults(defineProps<{ level?: 1 | 2 | 3 }>(), { level: 1 })
-
 const { t } = useI18n()
 </script>
 
@@ -18,7 +16,7 @@ const { t } = useI18n()
   >
     <div class="flex flex-col gap-6 sm:gap-10 section-container">
       <div data-reveal>
-        <SectionHeading :level="level">
+        <SectionHeading :level="2">
           {{ t('skills.heading') }}
         </SectionHeading>
       </div>

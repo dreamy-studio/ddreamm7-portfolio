@@ -5,13 +5,6 @@ import HomeView from '@/views/HomeView.vue'
 export const routes: RouteRecordRaw[] = [
   { path: '/', name: 'home', component: HomeView, meta: { deck: true }, alias: '/es' },
   {
-    path: '/skills',
-    name: 'skills',
-    component: () => import('@/views/SkillsView.vue'),
-    meta: { deck: false },
-    alias: localizedPath('/skills', 'es'),
-  },
-  {
     path: '/projects',
     name: 'projects',
     component: () => import('@/views/ProjectsView.vue'),
@@ -24,20 +17,6 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/ProjectDetailView.vue'),
     meta: { deck: false },
     alias: localizedPath('/projects/:slug', 'es'),
-  },
-  {
-    path: '/experience',
-    name: 'experience',
-    component: () => import('@/views/ExperienceView.vue'),
-    meta: { deck: false },
-    alias: localizedPath('/experience', 'es'),
-  },
-  {
-    path: '/contact',
-    name: 'contact',
-    component: () => import('@/views/ContactView.vue'),
-    meta: { deck: false },
-    alias: localizedPath('/contact', 'es'),
   },
   {
     path: '/:pathMatch(.*)*',

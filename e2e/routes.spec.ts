@@ -2,17 +2,11 @@ import { test, expect } from './fixtures'
 
 const routes = [
   { path: '/', heading: /hi, i'm/i },
-  { path: '/skills', heading: /skills/i },
   { path: '/projects', heading: /projects/i },
   { path: '/projects/dark-forest', heading: /dark forest/i },
-  { path: '/experience', heading: /experience/i },
-  { path: '/contact', heading: /contact/i },
   { path: '/es', heading: /hola, soy/i },
-  { path: '/es/skills', heading: /habilidades/i },
   { path: '/es/projects', heading: /proyectos/i },
   { path: '/es/projects/dark-forest', heading: /dark forest/i },
-  { path: '/es/experience', heading: /experiencia/i },
-  { path: '/es/contact', heading: /contacto/i },
 ]
 
 for (const route of routes) {
@@ -20,6 +14,14 @@ for (const route of routes) {
     await page.goto(route.path)
     await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible()
     await expect(page.locator('main')).toBeVisible()
+  })
+}
+
+for (const path of ['/skills', '/experience', '/contact', '/es/skills', '/es/experience', '/es/contact']) {
+  test(`${path} is gone`, async ({ page }) => {
+    const response = await page.goto(path)
+    expect(response?.status(), path).toBe(404)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('404')
   })
 }
 
@@ -46,7 +48,7 @@ test('unknown paths answer 404, not 200', async ({ page }) => {
 })
 
 test('every real route answers 200', async ({ page }) => {
-  for (const path of ['/', '/skills', '/es', '/es/projects', '/es/projects/dark-forest']) {
+  for (const path of ['/', '/projects', '/es', '/es/projects', '/es/projects/dark-forest']) {
     const response = await page.goto(path)
     expect(response?.status(), path).toBe(200)
   }
