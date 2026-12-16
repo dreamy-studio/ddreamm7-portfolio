@@ -35,7 +35,7 @@ const shown = computed(() => (props.limit ? projects.slice(0, props.limit) : pro
           v-if="props.limit && props.limit < projects.length"
           :to="{ name: 'projects' }"
           data-reveal
-          class="text-ctp-subtext1 hover:text-accent inline-flex w-fit items-center gap-1.5 text-sm font-medium transition-colors"
+          class="text-on-surface-variant state-layer inline-flex w-fit items-center gap-1.5 rounded-full px-2 py-1 text-label-large font-medium transition-colors"
         >
           {{ t('projects.viewAll') }}
           <svg

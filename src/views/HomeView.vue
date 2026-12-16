@@ -22,7 +22,7 @@ useScrollReveal(deck)
   >
     <a
       href="#about"
-      class="focus:bg-ctp-mantle focus:text-ctp-text sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:px-3 focus:py-2 focus:text-sm"
+      class="focus:bg-surface-container-high focus:text-on-surface sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:px-3 focus:py-2 focus:text-label-large"
     >
       {{ t('nav.skipToContent') }}
     </a>

@@ -25,7 +25,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span class="text-accent inline font-mono">
+  <span class="text-on-surface inline font-mono">
     {{ text }}<span :class="cursorVisible ? 'opacity-100' : 'opacity-0'">|</span>
   </span>
 </template>
