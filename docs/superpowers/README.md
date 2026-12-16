@@ -18,9 +18,8 @@ docs/superpowers/
 **The rule: if a file is in `plans/` or `specs/`, it is live. Anything under `archive/` is
 finished** — readable for history and the reasoning behind a decision, never for execution.
 
-Both folders are live again: plan 06 is written and queued (`plans/06-home-composition.md` +
-`specs/home-composition.md`). Plan 05 landed — the site now has one Material 3 layer over Catppuccin,
-and `docs/design/style-guide.md` is the rulebook new components follow.
+Nothing is queued. Plans 04, 05 and 06 landed; the only remaining roadmap item is plan 07 (ops), which
+is not written yet. `docs/design/style-guide.md` is the rulebook new components follow.
 
 ## Where the project stands
 
@@ -57,16 +56,11 @@ Known gaps that the roadmap below exists to close:
 | 03 | [Prerender & metadata](archive/plans/03-prerender-and-metadata.md) · [spec](archive/specs/prerender-and-metadata.md) | vite-ssg prerender (22 HTML files), URL-locale (`/` en, `/es/…` es via aliases), per-route translated metadata + JSON-LD, real 404, sitemap/robots, static preview server | `main` (CI green, PR #5) |
 | 04 | [Content & assets](archive/plans/04-content-and-assets.md) · [spec](archive/specs/content-and-assets.md) | Dark Forest reseeded as the in-development project (status model, "next steps" list, no dead links), four labelled concepts, reusable `ProjectsSection` with `limit`/`level`, captioned screenshot grids, honest placeholder art, per-route 1200×630 sharing cards from `scripts/gen-og.ts` | `main` (20 URLs, 20 cards, 113 passed / 7 skipped) |
 | 05 | [Design system](archive/plans/05-design-system.md) · [spec](archive/specs/design-system.md) | Material 3 as the design language over Catppuccin: `src/styles/tokens.css` (color roles, type scale, shape, elevation, state, motion), role-only Tailwind utilities, `AppButton`/`AppIconButton`/`AppChip`/`AppCard`/`AppDialog`/`AppTopBar` replacing the ad-hoc controls, accent demoted to decoration, 28-pair contrast matrix test, `docs/design/style-guide.md`, and `scripts/check-style-tokens.ts` in `pnpm lint:check` | `main` (20 URLs, 20 cards, 129 passed / 7 skipped) |
+| 06 | [Home composition](archive/plans/06-home-composition.md) · [spec](archive/specs/home-composition.md) | All six sections on `/` (Projects capped at 3 with "View all"), `/skills`, `/experience` and `/contact` deleted with real 404s, navigation reduced to four in-page anchors plus `/projects`, one reveal owner per page, `/es` hash-target guard fixed | `main` (14 URLs, 14 cards, 16 HTML, 126 passed / 8 skipped) |
 
 ## In flight
 
-Nothing is in flight. Plan 05 is merged; plan 06 is written and queued below.
-
-## Queued — written, not started
-
-| # | Plan | Spec | Scope | Depends on |
-|---|---|---|---|---|
-| 06 | [Home composition](plans/06-home-composition.md) | [spec](specs/home-composition.md) | All six sections on `/` (Projects as a capped preview with "View all"), `/skills`, `/experience` and `/contact` deleted outright with real 404s, navigation becomes four anchors plus one route, 14 URLs and 14 sharing cards | 04, 05 |
+Nothing is in flight. Plan 06 is merged; nothing is queued.
 
 ## Next — not yet written
 
