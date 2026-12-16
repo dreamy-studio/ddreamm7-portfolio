@@ -18,9 +18,9 @@ docs/superpowers/
 **The rule: if a file is in `plans/` or `specs/`, it is live. Anything under `archive/` is
 finished** — readable for history and the reasoning behind a decision, never for execution.
 
-Both folders are live again: plans 05 and 06 are written and queued (`plans/05-design-system.md` +
-`specs/design-system.md`, `plans/06-home-composition.md` + `specs/home-composition.md`), in that
-execution order, both branching from the `main` plan 04 landed on.
+Both folders are live again: plan 06 is written and queued (`plans/06-home-composition.md` +
+`specs/home-composition.md`). Plan 05 landed — the site now has one Material 3 layer over Catppuccin,
+and `docs/design/style-guide.md` is the rulebook new components follow.
 
 ## Where the project stands
 
@@ -31,10 +31,10 @@ Live site: Vue 3 + vite-ssg prerendered static site, history mode, six routes pl
 | Deck + scroll | Native document scroll, GSAP reveals, desktop-only proximity snap. No scroll hijacking. |
 | Routing | `/`, `/skills`, `/projects`, `/projects/:slug`, `/experience`, `/contact`, in-place 404. Spanish mirrors via route aliases (`/es/…`); locale is URL-derived. |
 | Prerender/SEO | `vite-ssg` emits one HTML per route per locale; per-route translated titles/descriptions/canonical/hreflang/OG, `sitemap.xml`, `robots.txt`, real 404 status. The 404 is `noindex` and carries no canonical, hreflang or `og:url`. Sharing cards (1200×630) are generated at build from each page's own meta. |
-| Theming | Catppuccin flavors, runtime accent — persisted, applied before mount. |
-| Tests | Playwright specs covering routes, history, scroll, i18n, hydration, metadata/SEO. |
+| Theming | Catppuccin Mocha/Latte under a Material 3 token layer (`src/styles/tokens.css`): roles, type scale, shape, elevation, state layers. Runtime accent, persisted and applied before mount. `docs/design/style-guide.md` is the living rulebook. |
+| Tests | Playwright specs covering routes, history, scroll, i18n, hydration, metadata/SEO, the 28-pair accent contrast matrix and the component contracts. `scripts/check-style-tokens.ts` runs inside `pnpm lint:check` and fails on token drift (hex, `ctp-*` utilities, accent-as-text, missing roles). |
 | CI | `.github/workflows/ci.yml`: lint → build → Playwright on every push to `main` and every PR. |
-| **Not done** | Route-aware analytics, the Material 3 design system (plan 05), the one-page composition (plan 06), ops/rename (plan 07). |
+| **Not done** | Route-aware analytics, the one-page composition (plan 06), ops/rename (plan 07). |
 
 Known gaps that the roadmap below exists to close:
 
@@ -55,10 +55,17 @@ Known gaps that the roadmap below exists to close:
 | 02 | [Quality gates (Playwright)](archive/plans/02-quality-gates-playwright.md) · [spec](archive/specs/quality-gates-playwright.md) | Six Playwright specs, pinned-state fixture, CI workflow. WebKit runs in CI only (D2) — its bundle links against libs Arch does not ship | `main`, CI green |
 | 03 | [Prerender & metadata](archive/plans/03-prerender-and-metadata.md) · [spec](archive/specs/prerender-and-metadata.md) | vite-ssg prerender (22 HTML files), URL-locale (`/` en, `/es/…` es via aliases), per-route translated metadata + JSON-LD, real 404, sitemap/robots, static preview server | `main` (CI green, PR #5) |
 | 04 | [Content & assets](archive/plans/04-content-and-assets.md) · [spec](archive/specs/content-and-assets.md) | Dark Forest reseeded as the in-development project (status model, "next steps" list, no dead links), four labelled concepts, reusable `ProjectsSection` with `limit`/`level`, captioned screenshot grids, honest placeholder art, per-route 1200×630 sharing cards from `scripts/gen-og.ts` | `main` (20 URLs, 20 cards, 113 passed / 7 skipped) |
+| 05 | [Design system](archive/plans/05-design-system.md) · [spec](archive/specs/design-system.md) | Material 3 as the design language over Catppuccin: `src/styles/tokens.css` (color roles, type scale, shape, elevation, state, motion), role-only Tailwind utilities, `AppButton`/`AppIconButton`/`AppChip`/`AppCard`/`AppDialog`/`AppTopBar` replacing the ad-hoc controls, accent demoted to decoration, 28-pair contrast matrix test, `docs/design/style-guide.md`, and `scripts/check-style-tokens.ts` in `pnpm lint:check` | `main` (20 URLs, 20 cards, 129 passed / 7 skipped) |
 
 ## In flight
 
-Nothing is in flight. Plan 04 is merged; plans 05 and 06 are written and queued below.
+Nothing is in flight. Plan 05 is merged; plan 06 is written and queued below.
+
+## Queued — written, not started
+
+| # | Plan | Spec | Scope | Depends on |
+|---|---|---|---|---|
+| 06 | [Home composition](plans/06-home-composition.md) | [spec](specs/home-composition.md) | All six sections on `/` (Projects as a capped preview with "View all"), `/skills`, `/experience` and `/contact` deleted outright with real 404s, navigation becomes four anchors plus one route, 14 URLs and 14 sharing cards | 04, 05 |
 
 ## Next — not yet written
 
