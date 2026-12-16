@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { profile } from '@/data/profile'
+import AppIconButton from '@/components/ui/AppIconButton.vue'
 import type { SocialLink } from '@/types'
 
 const { t } = useI18n()
@@ -26,19 +27,16 @@ const iconPaths: Record<SocialLink['id'], string> = {
 function ariaLabel(id: SocialLink['id']) {
   return t(labels[id])
 }
-
-void profile
 </script>
 
 <template>
-  <a
+  <AppIconButton
     v-for="link in profile.socials"
     :key="link.id"
     :href="link.href"
+    :label="ariaLabel(link.id)"
     target="_blank"
     rel="noopener noreferrer"
-    :aria-label="ariaLabel(link.id)"
-    class="group border-ctp-surface1 bg-ctp-surface0/60 text-ctp-subtext1 hover:border-accent hover:text-accent focus-visible:border-accent flex h-12 w-12 items-center justify-center rounded-xl border transition-colors"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -54,5 +52,5 @@ void profile
     >
       <path :d="iconPaths[link.id]" />
     </svg>
-  </a>
+  </AppIconButton>
 </template>

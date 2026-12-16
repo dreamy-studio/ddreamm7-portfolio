@@ -23,7 +23,6 @@ test.describe('design system', () => {
     expect(parseRgb(colors.fg)).toEqual(parseRgb(colors.surface))
 
     await page.keyboard.press('Tab')
-    // Tab until the CTA is focused (it is early in tab order but not first on every page)
     for (let i = 0; i < 12; i++) {
       const focused = await cta.evaluate((el) => el === document.activeElement)
       if (focused) break
@@ -35,5 +34,47 @@ test.describe('design system', () => {
     })
     expect(outline.style).not.toBe('none')
     expect(outline.width).toBeGreaterThanOrEqual(2)
+  })
+
+  test('icon controls meet 44px target and theme toggle updates surface token', async ({ page }) => {
+    await page.goto('/')
+
+    const menuToggle = page.getByTestId('menu-toggle')
+    if (await menuToggle.isVisible()) {
+      await menuToggle.click()
+      const nav = page.locator('#mobile-nav')
+      await expect(nav).toBeVisible()
+      const navButtons = nav.locator('button')
+      const navCount = await navButtons.count()
+      expect(navCount).toBeGreaterThan(0)
+      for (let i = 0; i < navCount; i++) {
+        const box = await navButtons.nth(i).boundingBox()
+        expect(box?.width ?? 0, `mobile-nav button ${i} width`).toBeGreaterThanOrEqual(44)
+        expect(box?.height ?? 0, `mobile-nav button ${i} height`).toBeGreaterThanOrEqual(44)
+      }
+    }
+
+    const headerButtons = page.locator('header button:visible')
+    const count = await headerButtons.count()
+    expect(count).toBeGreaterThan(0)
+    for (let i = 0; i < count; i++) {
+      const box = await headerButtons.nth(i).boundingBox()
+      expect(box?.width ?? 0, `header button ${i} width`).toBeGreaterThanOrEqual(44)
+      expect(box?.height ?? 0, `header button ${i} height`).toBeGreaterThanOrEqual(44)
+    }
+
+    const before = await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-surface').trim(),
+    )
+    const themeButton = page
+      .locator('header button:visible')
+      .filter({ has: page.locator('svg path[d*="12.79"], svg circle[cx="12"][cy="12"]') })
+      .first()
+    await themeButton.click()
+    await expect(page.locator('html')).toHaveClass(/latte/)
+    const after = await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-surface').trim(),
+    )
+    expect(after).not.toBe(before)
   })
 })

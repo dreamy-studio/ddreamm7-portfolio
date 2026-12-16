@@ -4,6 +4,7 @@ import { onClickOutside, onKeyStroke } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { useAccent } from '@/composables/useAccent'
 import { accents } from '@/data/accents'
+import AppIconButton from '@/components/ui/AppIconButton.vue'
 import type { AccentId } from '@/types'
 
 const { t } = useI18n()
@@ -37,21 +38,17 @@ const currentSwatch = computed(() => accents.find((a) => a.id === accent.value)?
     ref="root"
     class="relative"
   >
-    <button
-      type="button"
-      data-cursor-hover
-      :aria-label="t('header.accent')"
-      :title="t('header.accent')"
+    <AppIconButton
+      :label="t('header.accent')"
       :aria-expanded="open"
       aria-haspopup="dialog"
-      class="border-ctp-surface1 bg-ctp-surface0/80 text-ctp-text hover:border-accent hover:text-accent focus-visible:border-accent flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border transition-all"
       @click="open = !open"
     >
       <span
-        class="ring-ctp-base block h-5 w-5 rounded-full ring-2 transition-all duration-300"
+        class="ring-outline-variant block size-5 rounded-full ring-2 transition-all duration-300"
         :style="{ backgroundColor: currentSwatch }"
       />
-    </button>
+    </AppIconButton>
 
     <Transition
       enter-active-class="transition duration-150 ease-out"
@@ -65,9 +62,9 @@ const currentSwatch = computed(() => accents.find((a) => a.id === accent.value)?
         v-if="open"
         role="dialog"
         :aria-label="t('header.accent')"
-        class="border-ctp-overlay0 bg-ctp-mantle absolute top-full right-0 z-[100] mt-2 w-64 origin-top-right rounded-xl border p-3 shadow-2xl shadow-black/20"
+        class="border-outline-variant bg-surface-container-high absolute top-full right-0 z-[100] mt-2 w-64 origin-top-right rounded-md border p-3 shadow-elevation-2"
       >
-        <div class="text-ctp-subtext0 mb-2 px-1 text-xs font-semibold tracking-wider uppercase">
+        <div class="text-on-surface-variant mb-2 px-1 text-label-medium font-semibold tracking-wider uppercase">
           {{ t('header.accent') }}
         </div>
         <div class="grid grid-cols-7 gap-2">
@@ -79,8 +76,8 @@ const currentSwatch = computed(() => accents.find((a) => a.id === accent.value)?
             :aria-label="s.label"
             :aria-pressed="s.isActive"
             :title="s.label"
-            class="group ring-ctp-surface1 relative flex aspect-square cursor-pointer items-center justify-center rounded-full ring-1 transition-transform hover:scale-110 focus-visible:scale-110"
-            :class="s.isActive ? 'ring-accent ring-2' : ''"
+            class="state-layer ring-outline-variant relative flex aspect-square cursor-pointer items-center justify-center rounded-full ring-1 transition-transform hover:scale-110 focus-visible:scale-110"
+            :class="s.isActive ? 'ring-primary ring-2' : ''"
             :style="{ backgroundColor: s.color }"
             @click="pick(s.id)"
           >
@@ -95,7 +92,7 @@ const currentSwatch = computed(() => accents.find((a) => a.id === accent.value)?
               stroke-width="3"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="text-ctp-base"
+              class="text-surface"
               aria-hidden="true"
             >
               <path d="M20 6 9 17l-5-5" />

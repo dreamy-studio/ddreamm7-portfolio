@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLocale } from '@/composables/useLocale'
+import AppIconButton from '@/components/ui/AppIconButton.vue'
 
 const { t } = useI18n()
 const { locale, toggle } = useLocale()
@@ -12,15 +13,10 @@ const label = computed(() =>
 </script>
 
 <template>
-  <button
-    type="button"
-    :aria-label="label"
-    :title="label"
-    class="border-ctp-surface1 bg-ctp-surface0/80 text-ctp-text hover:border-accent focus-visible:border-accent group flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border font-mono text-sm font-bold transition-all"
+  <AppIconButton
+    :label="label"
     @click="toggle"
   >
-    <span class="text-ctp-text group-hover:text-accent transition-colors">
-      {{ locale.toUpperCase() }}
-    </span>
-  </button>
+    <span class="text-label-large font-bold">{{ locale.toUpperCase() }}</span>
+  </AppIconButton>
 </template>

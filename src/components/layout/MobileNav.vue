@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import LocaleSwitcher from '@/components/ui/LocaleSwitcher.vue'
 import ThemeToggle from '@/components/ui/ThemeToggle.vue'
 import AccentPicker from '@/components/ui/AccentPicker.vue'
+import AppIconButton from '@/components/ui/AppIconButton.vue'
 import { NAV_SECTIONS, isNavItemCurrent } from '@/router/nav'
 
 const props = defineProps<{ activeSection?: string }>()
@@ -30,13 +31,11 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 
 <template>
   <div class="md:hidden">
-    <button
-      type="button"
+    <AppIconButton
       data-testid="menu-toggle"
       :aria-expanded="open"
       aria-controls="mobile-nav"
-      :aria-label="open ? t('nav.close') : t('nav.menu')"
-      class="border-ctp-surface1 bg-ctp-surface0/80 text-ctp-text hover:border-accent focus-visible:border-accent flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border transition-colors"
+      :label="open ? t('nav.close') : t('nav.menu')"
       @click="open = !open"
     >
       <span
@@ -44,24 +43,24 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
         aria-hidden="true"
       >
         <span
-          class="bg-ctp-text absolute left-0 h-0.5 w-full rounded-full transition-all"
+          class="bg-on-surface absolute left-0 h-0.5 w-full rounded-full transition-all"
           :class="open ? 'top-2 rotate-45' : 'top-1'"
         />
         <span
-          class="bg-ctp-text absolute top-2 left-0 h-0.5 w-full rounded-full transition-opacity"
+          class="bg-on-surface absolute top-2 left-0 h-0.5 w-full rounded-full transition-opacity"
           :class="open ? 'opacity-0' : 'opacity-100'"
         />
         <span
-          class="bg-ctp-text absolute left-0 h-0.5 w-full rounded-full transition-all"
+          class="bg-on-surface absolute left-0 h-0.5 w-full rounded-full transition-all"
           :class="open ? 'top-2 -rotate-45' : 'top-3'"
         />
       </span>
-    </button>
+    </AppIconButton>
 
     <div
       v-show="open"
       id="mobile-nav"
-      class="border-ctp-surface0/60 bg-ctp-base absolute inset-x-0 top-full z-50 border-b shadow-lg"
+      class="border-outline-variant bg-surface-container-high absolute inset-x-0 top-full z-50 border-b shadow-elevation-2"
     >
       <nav class="flex flex-col p-4">
         <RouterLink
@@ -69,14 +68,15 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
           :key="s.key"
           :to="s.to"
           :aria-current="isNavItemCurrent(route, s.key, props.activeSection) ? 'page' : undefined"
-          class="text-ctp-subtext1 hover:text-accent rounded-md px-3 py-2.5 text-sm font-medium transition-colors"
+          class="text-on-surface-variant state-layer rounded-full px-3 py-2.5 text-label-large font-medium transition-colors"
+          :class="isNavItemCurrent(route, s.key, props.activeSection) ? 'text-on-surface bg-primary-container' : ''"
           @click="open = false"
         >
           {{ t(`nav.items.${s.key}`) }}
         </RouterLink>
       </nav>
 
-      <div class="border-ctp-surface0/60 flex items-center gap-2 border-t p-4">
+      <div class="border-outline-variant flex items-center gap-1 border-t p-4">
         <LocaleSwitcher />
         <ThemeToggle />
         <AccentPicker />
