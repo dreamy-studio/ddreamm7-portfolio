@@ -59,3 +59,19 @@ test('real route keeps canonical and hreflang', async ({ page }) => {
   expect(canonicals).toHaveLength(1)
   expect(hreflangs).toHaveLength(3)
 })
+
+test('no served page still points at the retired host', async ({ page }) => {
+  for (const path of ['/', '/es', '/projects', '/es/projects', '/projects/dark-forest']) {
+    const html = await (await page.request.get(path)).text()
+    expect(html, path).not.toContain('ddreamm7-portfolio.vercel.app')
+  }
+})
+
+test('canonical host matches the sitemap host', async ({ page }) => {
+  const xml = await (await page.request.get('/sitemap.xml')).text()
+  const host = xml.match(/<loc>(https?:\/\/[^/<]+)/)?.[1]
+  expect(host).toBe('https://dreamystudio.vercel.app')
+  const html = await (await page.request.get('/projects')).text()
+  const canonical = html.match(/<link[^>]+rel="canonical"[^>]*>/)?.[0] ?? ''
+  expect(canonical).toContain(`${host}/projects`)
+})

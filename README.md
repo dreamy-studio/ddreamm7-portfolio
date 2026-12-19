@@ -1,4 +1,4 @@
-# ddreamm7-portfolio
+# dreamystudio-portfolio
 
 > A modern, scroll-driven personal portfolio for a game programmer & frontend web developer.
 
